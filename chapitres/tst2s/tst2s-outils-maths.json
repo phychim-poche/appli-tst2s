@@ -1,0 +1,68 @@
+{
+  "id": "tst2s-outils-maths",
+  "parcours": "tst2s",
+  "titre": "Outils maths pour la chimie",
+  "ordre": 0,
+  "version": 1,
+  "pearltrees": "",
+  "reglages": {"nb_questions": {"2": 8}, "tolerance": 0.001},
+  "_note": "MINI-ÉCHANTILLON DE TEST (conversions, puissances de 10) pour les sessions de 2 min. À remplacer par le vrai chapitre transversal.",
+  "savoirs": [
+    {"id": "om-conversions-volume", "titre": "Convertir des volumes (mL, L)", "nature": "procedural", "partie": "I. Unités", "prerequis": []},
+    {"id": "om-puissances", "titre": "Puissances de 10 et affichage de la calculatrice", "nature": "procedural", "partie": "II. Nombres", "prerequis": []}
+  ],
+  "competences": [
+    {"id": "unites", "titre": "Unités et conversions", "transversale": true},
+    {"id": "outils-maths", "titre": "Outils maths", "transversale": true}
+  ],
+  "cartes_cours": [
+    {"savoir": "om-conversions-volume", "titre": "Convertir des volumes",
+     "essentiel": "1 L = [[1000 mL]] et 1 mL = [[0,001 L]]",
+     "unites": "mL → L : [[diviser par 1000]]",
+     "exemple": "250 mL = 250 × 1 mL = 250 × 0,001 L = [[0,250 L]]",
+     "piege": "Un volume en litres est plus petit en nombre qu'en millilitres."},
+    {"savoir": "om-puissances", "titre": "Puissances de 10",
+     "essentiel": "10⁻³ = [[0,001]] ; 10³ = [[1000]]",
+     "unites": "Calculatrice : « 5E-04 » signifie [[5 × 10⁻⁴ = 0,0005]]",
+     "exemple": "2,5 × 10⁻² = [[0,025]]",
+     "piege": "« E-04 » n'est pas une décimale : c'est l'exposant de 10."}
+  ],
+  "cartes": [
+    {"id": "om-k001", "faux": ["1 L = 100 mL"], "savoir": "om-conversions-volume", "competence": "unites", "recto": "1 L = combien de mL ?", "verso": "1 L = 1000 mL", "sessions": [2, 5, 10]},
+    {"id": "om-k002", "faux": ["multiplie par 1000"], "savoir": "om-conversions-volume", "competence": "unites", "recto": "Pour passer de mL à L, on…", "verso": "divise par 1000", "sessions": [2, 5, 10]},
+    {"id": "om-k003", "faux": ["0,0001"], "savoir": "om-puissances", "competence": "outils-maths", "recto": "Que vaut 10⁻³ ?", "verso": "0,001", "sessions": [2, 5, 10]},
+    {"id": "om-k004", "faux": ["3,02"], "savoir": "om-puissances", "competence": "outils-maths", "recto": "La calculatrice affiche 3E-02. Quelle valeur ?", "verso": "3 × 10⁻² = 0,03", "sessions": [2, 5, 10]}
+  ],
+  "exercices": [
+    {"id": "om-e001", "savoir": "om-conversions-volume", "competence": "unites", "type": "conversion", "sessions": [2, 5, 10],
+     "variables": {"V": [25, 950, 25]},
+     "enonce": "Convertir {V} mL en litres.",
+     "reponse": "V / 1000", "unite": "L", "tolerance": 0.001, "chiffres_significatifs": 3,
+     "erreurs": {"U1": ["V * 1000", "V / 100", "V / 10"]},
+     "correction": "{V} mL = {V} × 0,001 L = {reponse} L"},
+    {"id": "om-e002", "savoir": "om-conversions-volume", "competence": "unites", "type": "conversion", "sessions": [2, 5, 10],
+     "variables": {"V": [0.05, 2.0, 0.05]},
+     "enonce": "Convertir {V} L en millilitres.",
+     "reponse": "V * 1000", "unite": "mL", "tolerance": 0.001, "chiffres_significatifs": 3,
+     "erreurs": {"U1": ["V / 1000", "V * 100"]},
+     "correction": "{V} L = {V} × 1000 mL = {reponse} mL"},
+    {"id": "om-e003", "savoir": "om-puissances", "competence": "outils-maths", "type": "qcm", "sessions": [2, 5, 10],
+     "variables": {"a": [2, 9, 1], "e": [2, 3, 1]},
+     "enonce": "La calculatrice affiche {a}E-0{e}. Quelle est la valeur ?",
+     "choix": [
+       {"texte": "{=a/10^e}", "juste": true},
+       {"texte": "{a},0{e}", "erreur": "M5"},
+       {"texte": "{=a*10^e}", "erreur": "M5"}
+     ],
+     "chiffres_significatifs": 1,
+     "correction": "{a}E-0{e} = {a} × 10^-{e} = {=a/10^e}"},
+    {"id": "om-e004", "savoir": "om-puissances", "competence": "outils-maths", "type": "qcm", "sessions": [2, 5, 10],
+     "enonce": "Quelle concentration est la plus grande ?",
+     "choix": [
+       {"texte": "0,3 mol/L", "juste": true},
+       {"texte": "0,25 mol/L", "erreur": "M2"},
+       {"texte": "0,125 mol/L", "erreur": "M2"}
+     ],
+     "correction": "0,3 = 0,300 > 0,250 > 0,125 : on compare chiffre par chiffre."}
+  ]
+}

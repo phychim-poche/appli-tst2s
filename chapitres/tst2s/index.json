@@ -1,0 +1,26 @@
+{
+  "parcours": "tst2s",
+  "titre": "Terminale ST2S",
+  "reglages": {
+    "nb_questions": {
+      "2": 6,
+      "5": 12,
+      "10": 20
+    }
+  },
+  "messages_erreurs": {},
+  "chapitres": [
+    {
+      "id": "tst2s-outils-maths",
+      "titre": "Outils maths pour la chimie",
+      "ordre": 0,
+      "version": 1
+    },
+    {
+      "id": "tst2s-acides-amines",
+      "titre": "Acides aminés",
+      "ordre": 1,
+      "version": 1
+    }
+  ]
+}
