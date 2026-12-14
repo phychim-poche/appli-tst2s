@@ -112,6 +112,14 @@
       "sous_titre": "Additifs alimentaires"
     },
     {
+      "id": "tst2s-ta-titrage",
+      "titre": "Techniques analytiques · Titrage",
+      "ordre": 6,
+      "version": 1,
+      "groupe": "techniques-analytiques",
+      "sous_titre": "Titrage"
+    },
+    {
       "id": "tst2s-ta-ccm",
       "titre": "Techniques analytiques · CCM",
       "ordre": 7,

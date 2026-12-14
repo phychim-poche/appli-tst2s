@@ -1,0 +1,2187 @@
+{
+ "id": "tst2s-ta-titrage",
+ "parcours": "tst2s",
+ "titre": "Techniques analytiques · Titrage",
+ "groupe": "techniques-analytiques",
+ "sous_titre": "Titrage",
+ "ordre": 6,
+ "version": 1,
+ "pearltrees": "",
+ "messages_erreurs": {
+  "T1": "Lequel est dans la burette, et lequel a une concentration connue ?",
+  "A1": "Dans n(titré) / a = n(titrant) / b, le coefficient a va avec quel réactif ?",
+  "A2": "As-tu tenu compte des coefficients de l'équation ?",
+  "F1": "Tu as titré la solution diluée. Le produit de départ est-il plus ou moins concentré ?",
+  "V2": "Tu n'as titré qu'une partie de la solution. Le comprimé (ou l'échantillon) entier en contient-il plus ou moins ?",
+  "P1": "Le résultat est demandé en % : faut-il multiplier par 100 ?",
+  "X1": "Écart relatif : par quelle valeur divise-t-on, la mesure ou la référence ?"
+ },
+ "savoirs": [
+  {
+   "id": "ta-tit-vocabulaire",
+   "titre": "Titré, titrant et montage",
+   "nature": "declaratif",
+   "partie": "1. Le dosage par titrage",
+   "prerequis": []
+  },
+  {
+   "id": "ta-tit-reaction",
+   "titre": "La réaction support du titrage direct",
+   "nature": "declaratif",
+   "partie": "1. Le dosage par titrage",
+   "prerequis": []
+  },
+  {
+   "id": "ta-tit-equivalence",
+   "titre": "L'équivalence",
+   "nature": "declaratif",
+   "partie": "1. Le dosage par titrage",
+   "prerequis": []
+  },
+  {
+   "id": "ta-tit-relation",
+   "titre": "La relation à l'équivalence",
+   "nature": "procedural",
+   "partie": "1. Le dosage par titrage",
+   "prerequis": [
+    "om-conversions-volume",
+    "om-puissances"
+   ]
+  },
+  {
+   "id": "ta-tit-reperage",
+   "titre": "Repérer l'équivalence par la couleur",
+   "nature": "declaratif",
+   "partie": "2. Repérer et exploiter l'équivalence",
+   "prerequis": []
+  },
+  {
+   "id": "ta-tit-exploiter",
+   "titre": "Exploiter un titrage : la méthode en 4 étapes",
+   "nature": "procedural",
+   "partie": "2. Repérer et exploiter l'équivalence",
+   "prerequis": [
+    "cg-dilution"
+   ]
+  }
+ ],
+ "competences": [
+  {
+   "id": "restituer",
+   "titre": "Restituer une connaissance",
+   "transversale": false
+  },
+  {
+   "id": "interpreter",
+   "titre": "Interpréter une observation ou un résultat",
+   "transversale": false
+  },
+  {
+   "id": "calculer",
+   "titre": "Effectuer un calcul",
+   "transversale": false
+  },
+  {
+   "id": "unites",
+   "titre": "Unités et conversions",
+   "transversale": true
+  },
+  {
+   "id": "outils-maths",
+   "titre": "Outils maths",
+   "transversale": true
+  },
+  {
+   "id": "vocabulaire",
+   "titre": "Vocabulaire scientifique",
+   "transversale": true
+  }
+ ],
+ "cartes_cours": [
+  {
+   "savoir": "ta-tit-vocabulaire",
+   "titre": "Titré, titrant : le montage",
+   "essentiel": "Doser une espèce, c'est déterminer sa [[quantité]] (n, m, C ou Cm) dans un échantillon. Le titrant (concentration [[connue]]) est dans la [[burette]] ; le titré (concentration [[inconnue]]) est dans le [[bécher]].",
+   "unites": "Titré : volume V(A) prélevé à la [[pipette jaugée]]. Titrant : C(B) connue, versé à la [[burette graduée]], lecture au bas du ménisque. Volume versé à l'équivalence : [[VE]].",
+   "exemple": "Destop dilué dans le bécher, acide chlorhydrique à 0,100 mol/L dans la burette : le titrant est [[l'acide chlorhydrique]].",
+   "piege": "« Le titrant est dans la burette, il sert à titrer. »",
+   "schema": {
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 460\" font-family=\"Arial, sans-serif\" font-size=\"17\"><rect x=\"40\" y=\"430\" width=\"230\" height=\"10\" fill=\"#999\"/><rect x=\"46\" y=\"10\" width=\"9\" height=\"422\" fill=\"#999\"/><rect x=\"50\" y=\"120\" width=\"85\" height=\"9\" fill=\"#999\"/><rect x=\"125\" y=\"10\" width=\"24\" height=\"250\" rx=\"3\" fill=\"#e8f1fb\" stroke=\"#333\" stroke-width=\"2\"/><rect x=\"127\" y=\"50\" width=\"20\" height=\"208\" fill=\"#90caf9\"/><line x1=\"125\" y1=\"60\" x2=\"136\" y2=\"60\" stroke=\"#333\"/><line x1=\"125\" y1=\"76\" x2=\"136\" y2=\"76\" stroke=\"#333\"/><line x1=\"125\" y1=\"92\" x2=\"136\" y2=\"92\" stroke=\"#333\"/><line x1=\"125\" y1=\"108\" x2=\"136\" y2=\"108\" stroke=\"#333\"/><line x1=\"125\" y1=\"124\" x2=\"136\" y2=\"124\" stroke=\"#333\"/><line x1=\"125\" y1=\"140\" x2=\"136\" y2=\"140\" stroke=\"#333\"/><line x1=\"125\" y1=\"156\" x2=\"136\" y2=\"156\" stroke=\"#333\"/><line x1=\"125\" y1=\"172\" x2=\"136\" y2=\"172\" stroke=\"#333\"/><line x1=\"125\" y1=\"188\" x2=\"136\" y2=\"188\" stroke=\"#333\"/><line x1=\"125\" y1=\"204\" x2=\"136\" y2=\"204\" stroke=\"#333\"/><line x1=\"125\" y1=\"220\" x2=\"136\" y2=\"220\" stroke=\"#333\"/><line x1=\"125\" y1=\"236\" x2=\"136\" y2=\"236\" stroke=\"#333\"/><line x1=\"125\" y1=\"252\" x2=\"136\" y2=\"252\" stroke=\"#333\"/><rect x=\"117\" y=\"260\" width=\"40\" height=\"11\" fill=\"#666\"/><polygon points=\"131,271 143,271 138,298 136,298\" fill=\"#e8f1fb\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M85 320 L85 398 Q85 405 92 405 L182 405 Q189 405 189 398 L189 320\" fill=\"none\" stroke=\"#333\" stroke-width=\"2.5\"/><rect x=\"87\" y=\"348\" width=\"100\" height=\"55\" fill=\"#c8e6c9\"/><rect x=\"124\" y=\"390\" width=\"26\" height=\"7\" rx=\"3\" fill=\"#444\"/><rect x=\"70\" y=\"407\" width=\"134\" height=\"22\" rx=\"4\" fill=\"#ccc\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"152\" y1=\"110\" x2=\"215\" y2=\"110\" stroke=\"#555\" stroke-width=\"1.5\"/><text x=\"220\" y=\"95\" font-weight=\"bold\" fill=\"#1565C0\" font-size=\"19\">Burette graduée</text><text x=\"220\" y=\"118\">titrant : C(B) connue</text><text x=\"220\" y=\"140\">volume versé V lu ici,</text><text x=\"220\" y=\"162\">au bas du ménisque</text><line x1=\"192\" y1=\"365\" x2=\"215\" y2=\"345\" stroke=\"#555\" stroke-width=\"1.5\"/><text x=\"220\" y=\"300\" font-weight=\"bold\" fill=\"#2E7D32\" font-size=\"19\">Bécher</text><text x=\"220\" y=\"323\">titré : C(A) inconnue</text><text x=\"220\" y=\"345\">V(A) prélevé à la</text><text x=\"220\" y=\"367\">pipette jaugée</text><text x=\"220\" y=\"389\">+ indicateur coloré</text><line x1=\"206\" y1=\"420\" x2=\"220\" y2=\"428\" stroke=\"#555\" stroke-width=\"1.5\"/><text x=\"225\" y=\"434\">Agitateur magnétique</text></svg>",
+    "alt": "Montage d'un titrage : burette graduée contenant le titrant de concentration connue, au-dessus d'un bécher contenant le titré prélevé à la pipette jaugée avec un indicateur coloré, posé sur un agitateur magnétique.",
+    "legende": "Le montage d'un titrage direct (vert : titré ; bleu : titrant)",
+    "masquer_en_partiel": false
+   }
+  },
+  {
+   "savoir": "ta-tit-reaction",
+   "titre": "La réaction support",
+   "essentiel": "Titrage direct : titré et titrant réagissent ensemble par [[une seule réaction]], qui doit être [[rapide]], [[totale]] et [[unique]].",
+   "unites": "Acide-base : [[H₃O⁺ + HO⁻ → 2 H₂O]]. Oxydoréduction : [[C₆H₈O₆ + I₂ → C₆H₆O₆ + 2 I⁻ + 2 H⁺]] (vitamine C par le diiode).",
+   "exemple": "La vitamine C est un acide : on peut aussi la titrer par la soude : [[C₆H₈O₆ + HO⁻ → C₆H₇O₆⁻ + H₂O]] (TP).",
+   "piege": "Rapide : chaque goutte réagit tout de suite. Totale : le réactif limitant disparaît. Unique : le titrant ne réagit qu'avec l'espèce dosée.",
+   "schema": {
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 340\" font-family=\"Arial, sans-serif\"><rect x=\"5\" y=\"8\" width=\"150\" height=\"92\" rx=\"10\" fill=\"#f3f0e6\" stroke=\"#999\"/><text x=\"80\" y=\"42\" text-anchor=\"middle\" font-size=\"24\">⚡</text><text x=\"80\" y=\"68\" text-anchor=\"middle\" font-weight=\"bold\" font-size=\"18\">Rapide</text><text x=\"80\" y=\"90\" text-anchor=\"middle\" font-size=\"14\">chaque goutte réagit</text><rect x=\"165\" y=\"8\" width=\"150\" height=\"92\" rx=\"10\" fill=\"#f3f0e6\" stroke=\"#999\"/><text x=\"240\" y=\"42\" text-anchor=\"middle\" font-size=\"24\">✅</text><text x=\"240\" y=\"68\" text-anchor=\"middle\" font-weight=\"bold\" font-size=\"18\">Totale</text><text x=\"240\" y=\"90\" text-anchor=\"middle\" font-size=\"14\">le limitant disparaît</text><rect x=\"325\" y=\"8\" width=\"150\" height=\"92\" rx=\"10\" fill=\"#f3f0e6\" stroke=\"#999\"/><text x=\"400\" y=\"42\" text-anchor=\"middle\" font-size=\"24\">🎯</text><text x=\"400\" y=\"68\" text-anchor=\"middle\" font-weight=\"bold\" font-size=\"18\">Unique</text><text x=\"400\" y=\"90\" text-anchor=\"middle\" font-size=\"14\">rien d'autre ne réagit</text><text x=\"240\" y=\"134\" text-anchor=\"middle\" font-size=\"16\" font-style=\"italic\">Deux réactions support du cours :</text><rect x=\"4\" y=\"146\" width=\"472\" height=\"92\" rx=\"10\" fill=\"#ffffff\" stroke=\"#999\"/><text x=\"18\" y=\"172\" font-weight=\"bold\" font-size=\"17\">Acide-base</text><text x=\"18\" y=\"200\" font-size=\"17\">H₃O⁺ + HO⁻ → 2 H₂O</text><text x=\"18\" y=\"225\" font-size=\"15\" font-style=\"italic\">🧴 soude du Destop titrée par l'acide chlorhydrique</text><rect x=\"4\" y=\"246\" width=\"472\" height=\"92\" rx=\"10\" fill=\"#ffffff\" stroke=\"#999\"/><text x=\"18\" y=\"272\" font-weight=\"bold\" font-size=\"17\">Oxydoréduction</text><text x=\"18\" y=\"300\" font-size=\"17\">C₆H₈O₆ + I₂ → C₆H₆O₆ + 2 I⁻ + 2 H⁺</text><text x=\"18\" y=\"325\" font-size=\"15\" font-style=\"italic\">💊 vitamine C titrée par le diiode</text></svg>",
+    "alt": "Trois qualités de la réaction support : rapide, totale, unique. Deux réactions support du cours : acide-base, H₃O⁺ + HO⁻ → 2 H₂O, soude du Destop titrée par l'acide chlorhydrique ; oxydoréduction, C₆H₈O₆ + I₂ → C₆H₆O₆ + 2 I⁻ + 2 H⁺, vitamine C titrée par le diiode.",
+    "legende": "La réaction support d'un titrage direct",
+    "masquer_en_partiel": false
+   }
+  },
+  {
+   "savoir": "ta-tit-equivalence",
+   "titre": "L'équivalence",
+   "essentiel": "À l'équivalence, titré et titrant ont été introduits dans les [[proportions stœchiométriques]] : ils sont [[entièrement consommés]] tous les deux. Le [[réactif limitant change]].",
+   "unites": "V < VE : il reste du [[titré]], le titrant est limitant. V > VE : le [[titrant]] est en excès, le titré est limitant.",
+   "exemple": "Avant l'équivalence, chaque goutte de titrant versée est [[entièrement consommée]].",
+   "piege": "L'équivalence n'est pas « quand la couleur change » : la couleur ne fait que la signaler.",
+   "schema": {
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 210\" font-family=\"Arial, sans-serif\"><rect x=\"2\" y=\"10\" width=\"152\" height=\"190\" rx=\"10\" fill=\"#fdebd0\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"78\" y=\"44\" text-anchor=\"middle\" font-weight=\"bold\" font-size=\"20\">V &lt; VE</text><text x=\"78\" y=\"68\" text-anchor=\"middle\" font-size=\"16\" font-style=\"italic\">avant</text><text x=\"78\" y=\"108\" text-anchor=\"middle\" font-size=\"16\">reste du titré</text><text x=\"78\" y=\"132\" text-anchor=\"middle\" font-size=\"16\">limitant :</text><text x=\"78\" y=\"156\" text-anchor=\"middle\" font-size=\"16\">le titrant</text><rect x=\"164\" y=\"10\" width=\"152\" height=\"190\" rx=\"10\" fill=\"#d5f5e3\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"240\" y=\"44\" text-anchor=\"middle\" font-weight=\"bold\" font-size=\"20\">V = VE</text><text x=\"240\" y=\"68\" text-anchor=\"middle\" font-size=\"16\" font-style=\"italic\">équivalence</text><text x=\"240\" y=\"108\" text-anchor=\"middle\" font-size=\"16\">plus de titré,</text><text x=\"240\" y=\"132\" text-anchor=\"middle\" font-size=\"16\">pas de titrant</text><text x=\"240\" y=\"156\" text-anchor=\"middle\" font-size=\"16\">en excès</text><rect x=\"326\" y=\"10\" width=\"152\" height=\"190\" rx=\"10\" fill=\"#d6eaf8\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"402\" y=\"44\" text-anchor=\"middle\" font-weight=\"bold\" font-size=\"20\">V &gt; VE</text><text x=\"402\" y=\"68\" text-anchor=\"middle\" font-size=\"16\" font-style=\"italic\">après</text><text x=\"402\" y=\"108\" text-anchor=\"middle\" font-size=\"16\">titrant</text><text x=\"402\" y=\"132\" text-anchor=\"middle\" font-size=\"16\">en excès ;</text><text x=\"402\" y=\"156\" text-anchor=\"middle\" font-size=\"16\">limitant : le titré</text></svg>",
+    "alt": "Trois cases : V inférieur à VE, il reste du titré et le titrant est limitant ; V égal à VE, plus de titré et pas de titrant en excès ; V supérieur à VE, titrant en excès et titré limitant.",
+    "legende": "Avant, à et après l'équivalence",
+    "masquer_en_partiel": true
+   }
+  },
+  {
+   "savoir": "ta-tit-relation",
+   "titre": "La relation à l'équivalence",
+   "essentiel": "Pour a A (titré) + b B (titrant) → produits : n(A) / a = [[n(B versé) / b]], soit C(A) × V(A) / a = [[C(B) × VE / b]].",
+   "unites": "C en [[mol/L]], V en [[L]] pour calculer n. Dans le rapport VE / V(A), les mL peuvent rester.",
+   "exemple": "H₂SO₄ + 2 HO⁻ → … ; V(A) = 10,0 mL, C(B) = 1,00×10⁻¹ mol/L, VE = 12,0 mL : C(A) = C(B) × VE / (2 × V(A)) = [[6,0×10⁻² mol/L]].",
+   "piege": "a va avec le titré, b avec le titrant. Oublier le 2 de l'acide sulfurique donne un résultat 2 fois trop grand.",
+   "schema": {
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 370\" font-family=\"Arial, sans-serif\" font-size=\"18\"><text x=\"240\" y=\"34\" text-anchor=\"middle\" font-size=\"22\"><tspan fill=\"#2E7D32\" font-weight=\"bold\">a A</tspan>  +  <tspan fill=\"#1565C0\" font-weight=\"bold\">b B</tspan>  →  produits</text><text x=\"120\" y=\"62\" text-anchor=\"middle\" fill=\"#2E7D32\" font-size=\"16\">A : titré (bécher)</text><text x=\"330\" y=\"62\" text-anchor=\"middle\" fill=\"#1565C0\" font-size=\"16\">B : titrant (burette)</text><text x=\"240\" y=\"96\" text-anchor=\"middle\" font-size=\"16\">À l'équivalence :</text><rect x=\"70\" y=\"108\" width=\"340\" height=\"46\" rx=\"8\" fill=\"#fff8e1\" stroke=\"#f9a825\" stroke-width=\"2\"/><text x=\"240\" y=\"138\" text-anchor=\"middle\" font-size=\"20\"><tspan fill=\"#2E7D32\">n(A) / a</tspan>  =  <tspan fill=\"#1565C0\">n(B versé) / b</tspan></text><text x=\"240\" y=\"180\" text-anchor=\"middle\" font-size=\"16\">avec n = C × V :</text><text x=\"240\" y=\"212\" text-anchor=\"middle\" font-size=\"19\"><tspan fill=\"#2E7D32\">C(A) × V(A) / a</tspan>  =  <tspan fill=\"#1565C0\">C(B) × VE / b</tspan></text><rect x=\"10\" y=\"236\" width=\"460\" height=\"124\" rx=\"8\" fill=\"#f3f0e6\" stroke=\"#999\"/><text x=\"22\" y=\"262\" font-weight=\"bold\" font-size=\"16\">Exemple : acide sulfurique titré par la soude</text><text x=\"22\" y=\"290\" font-size=\"17\"><tspan fill=\"#2E7D32\">1 H₂SO₄</tspan> + <tspan fill=\"#1565C0\">2 HO⁻</tspan> → SO₄²⁻ + 2 H₂O</text><text x=\"22\" y=\"318\" font-size=\"17\">C(A) = C(B) × VE / (2 × V(A)) = 6,0×10⁻² mol/L</text><text x=\"22\" y=\"346\" font-size=\"16\" fill=\"#b71c1c\">⚠ Sans le 2 : 0,12 mol/L, 2 fois trop.</text></svg>",
+    "alt": "Équation a A + b B donne produits, A titré en vert, B titrant en bleu. À l'équivalence n(A)/a = n(B versé)/b, soit C(A) × V(A)/a = C(B) × VE/b. Exemple : H₂SO₄ + 2 HO⁻, C(A) = C(B) × VE / (2 × V(A)) = 6,0×10⁻² mol/L ; sans le 2 on trouve 0,12 mol/L.",
+    "legende": "De l'équation à la relation d'équivalence",
+    "masquer_en_partiel": true
+   }
+  },
+  {
+   "savoir": "ta-tit-reperage",
+   "titre": "Repérer l'équivalence par la couleur",
+   "essentiel": "On note VE à la première goutte qui donne un changement de couleur [[persistant]] sous agitation : soit un réactif est lui-même [[coloré]], soit on ajoute [[quelques gouttes]] d'un indicateur coloré.",
+   "unites": "Bon indicateur : virage [[net]], au voisinage de l'équivalence, en [[très petite quantité]] (il ne consomme qu'une part négligeable du titrant). BBT : jaune < pH 6,0 < [[vert]] < pH 7,6 < bleu.",
+   "exemple": "Vitamine C titrée par le diiode, avec l'empois d'amidon : à l'équivalence, la solution devient [[bleu nuit]].",
+   "piege": "Autres suivis possibles : pH-métrie (saut de pH) et conductimétrie (rupture de pente), non développés ici.",
+   "schema": {
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 392\" font-family=\"Arial, sans-serif\" font-size=\"16\"><rect x=\"0\" y=\"0\" width=\"480\" height=\"34\" fill=\"#e0e0e0\"/><text x=\"6\" y=\"23\" font-weight=\"bold\">Titrage · ce qui signale VE</text><text x=\"318\" y=\"23\" font-weight=\"bold\" font-size=\"15\">avant</text><text x=\"398\" y=\"23\" font-weight=\"bold\" font-size=\"15\">après</text><rect x=\"0\" y=\"34\" width=\"480\" height=\"59\" fill=\"#ffffff\"/><text x=\"6\" y=\"58\" font-weight=\"bold\">Acide titré par la soude</text><text x=\"6\" y=\"81\" font-size=\"15\">phénolphtaléine · 🍶 vinaigre</text><rect x=\"318\" y=\"42\" width=\"26\" height=\"22\" rx=\"4\" fill=\"#ffffff\" stroke=\"#555\"/><text x=\"318\" y=\"83\" font-size=\"14\">incolore</text><rect x=\"398\" y=\"42\" width=\"26\" height=\"22\" rx=\"4\" fill=\"#f48fb1\" stroke=\"#555\"/><text x=\"398\" y=\"83\" font-size=\"14\">rose</text><rect x=\"0\" y=\"93\" width=\"480\" height=\"59\" fill=\"#f7f7f2\"/><text x=\"6\" y=\"117\" font-weight=\"bold\">Base titrée par un acide</text><text x=\"6\" y=\"140\" font-size=\"15\">BBT (vert à VE) · 🧴 Destop</text><rect x=\"318\" y=\"101\" width=\"26\" height=\"22\" rx=\"4\" fill=\"#5b8fd6\" stroke=\"#555\"/><text x=\"318\" y=\"142\" font-size=\"14\">bleu</text><rect x=\"398\" y=\"101\" width=\"26\" height=\"22\" rx=\"4\" fill=\"#f2d64b\" stroke=\"#555\"/><text x=\"398\" y=\"142\" font-size=\"14\">jaune</text><rect x=\"0\" y=\"152\" width=\"480\" height=\"59\" fill=\"#ffffff\"/><text x=\"6\" y=\"176\" font-weight=\"bold\">Vitamine C par le diiode</text><text x=\"6\" y=\"199\" font-size=\"15\">empois d'amidon · 💊</text><rect x=\"318\" y=\"160\" width=\"26\" height=\"22\" rx=\"4\" fill=\"#ffffff\" stroke=\"#555\"/><text x=\"318\" y=\"201\" font-size=\"14\">incolore</text><rect x=\"398\" y=\"160\" width=\"26\" height=\"22\" rx=\"4\" fill=\"#1a237e\" stroke=\"#555\"/><text x=\"398\" y=\"201\" font-size=\"14\">bleu nuit</text><rect x=\"0\" y=\"211\" width=\"480\" height=\"59\" fill=\"#f7f7f2\"/><text x=\"6\" y=\"235\" font-weight=\"bold\">Diiode par le thiosulfate</text><text x=\"6\" y=\"258\" font-size=\"15\">couleur du diiode · 🧴</text><rect x=\"318\" y=\"219\" width=\"26\" height=\"22\" rx=\"4\" fill=\"#8a5a1f\" stroke=\"#555\"/><text x=\"318\" y=\"260\" font-size=\"14\">brun</text><rect x=\"398\" y=\"219\" width=\"26\" height=\"22\" rx=\"4\" fill=\"#ffffff\" stroke=\"#555\"/><text x=\"398\" y=\"260\" font-size=\"14\">incolore</text><rect x=\"0\" y=\"270\" width=\"480\" height=\"59\" fill=\"#ffffff\"/><text x=\"6\" y=\"294\" font-weight=\"bold\">Titrage par MnO₄⁻</text><text x=\"6\" y=\"317\" font-size=\"15\">MnO₄⁻ lui-même · 💊 fer</text><rect x=\"318\" y=\"278\" width=\"26\" height=\"22\" rx=\"4\" fill=\"#ffffff\" stroke=\"#555\"/><text x=\"318\" y=\"319\" font-size=\"14\">incolore</text><rect x=\"398\" y=\"278\" width=\"26\" height=\"22\" rx=\"4\" fill=\"#ad1457\" stroke=\"#555\"/><text x=\"398\" y=\"319\" font-size=\"14\">rose-violet</text><rect x=\"0\" y=\"329\" width=\"480\" height=\"59\" fill=\"#f7f7f2\"/><text x=\"6\" y=\"353\" font-weight=\"bold\">Cl⁻ titrés par Ag⁺</text><text x=\"6\" y=\"376\" font-size=\"15\">chromate · 💧 sérum</text><rect x=\"318\" y=\"337\" width=\"26\" height=\"22\" rx=\"4\" fill=\"#f4f4f4\" stroke=\"#555\"/><text x=\"318\" y=\"378\" font-size=\"14\">blanc</text><rect x=\"398\" y=\"337\" width=\"26\" height=\"22\" rx=\"4\" fill=\"#b5462a\" stroke=\"#555\"/><text x=\"398\" y=\"378\" font-size=\"14\">rouge brique</text></svg>",
+    "alt": "Tableau des indicateurs : acide titré par la soude, phénolphtaléine, incolore puis rose ; base titrée par un acide, BBT, bleu puis jaune, vert à l'équivalence ; réducteur titré par le diiode, empois d'amidon, incolore puis bleu nuit ; diiode titré par le thiosulfate, couleur du diiode, brun puis incolore ; titrage par le permanganate, le permanganate lui-même, incolore puis rose-violet ; ions chlorure titrés par Ag⁺, chromate, précipité blanc puis précipité rouge brique.",
+    "legende": "Ce qui signale l'équivalence",
+    "masquer_en_partiel": true
+   }
+  },
+  {
+   "savoir": "ta-tit-exploiter",
+   "titre": "Exploiter un titrage en 4 étapes",
+   "essentiel": "1. [[Équation]] : titré, titrant, a et b. 2. [[Relation]] : n(titré) / a = n(titrant versé) / b. 3. [[Calcul]] : n, puis C, Cm ou m. 4. [[Conclusion]] : comparer à la référence.",
+   "unites": "Dilué F fois : C = [[F × C(S)]]. 20,0 mL titrés sur 100,0 mL : × [[5]]. Cm = [[C × M]]. Écart relatif = |mesuré − référence| / [[référence]].",
+   "exemple": "Destop dilué 100 fois : C(S) = 3,1×10⁻² mol/L, donc C = [[3,1 mol/L]] ; étiquette 3,08 mol/L : écart ≈ 0,7 %, conforme.",
+   "piege": "Erreurs fréquentes : garder les mL, oublier la dilution ou le volume total, confondre mol/L et g/L.",
+   "schema": {
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 440\" font-family=\"Arial, sans-serif\" font-size=\"16\"><text x=\"240\" y=\"24\" text-anchor=\"middle\" font-weight=\"bold\" font-size=\"18\">🧴 Le Destop contient-il 3,08 mol/L de soude ?</text><text x=\"240\" y=\"48\" text-anchor=\"middle\" font-size=\"15\">dilué 100 fois · V(A) = 20,0 mL · C(B) = 0,100 mol/L · VE = 6,2 mL</text><rect x=\"4\" y=\"62\" width=\"472\" height=\"84\" rx=\"10\" fill=\"#f3f0e6\" stroke=\"#999\"/><circle cx=\"34\" cy=\"104\" r=\"18\" fill=\"#E07A5F\"/><text x=\"34\" y=\"111\" text-anchor=\"middle\" fill=\"#fff\" font-weight=\"bold\" font-size=\"19\">1</text><text x=\"64\" y=\"88\" font-weight=\"bold\" font-size=\"18\">Équation</text><text x=\"64\" y=\"112\" font-size=\"15\">H₃O⁺ + HO⁻ → 2 H₂O  ·  a = b = 1</text><text x=\"64\" y=\"134\" font-size=\"15\">titré : HO⁻ (Destop) · titrant : H₃O⁺</text><rect x=\"4\" y=\"156\" width=\"472\" height=\"84\" rx=\"10\" fill=\"#f3f0e6\" stroke=\"#999\"/><circle cx=\"34\" cy=\"198\" r=\"18\" fill=\"#E07A5F\"/><text x=\"34\" y=\"205\" text-anchor=\"middle\" fill=\"#fff\" font-weight=\"bold\" font-size=\"19\">2</text><text x=\"64\" y=\"182\" font-weight=\"bold\" font-size=\"18\">Relation</text><text x=\"64\" y=\"206\" font-size=\"15\">n(HO⁻) = n(H₃O⁺ versé) = C(B) × VE</text><rect x=\"4\" y=\"250\" width=\"472\" height=\"84\" rx=\"10\" fill=\"#f3f0e6\" stroke=\"#999\"/><circle cx=\"34\" cy=\"292\" r=\"18\" fill=\"#E07A5F\"/><text x=\"34\" y=\"299\" text-anchor=\"middle\" fill=\"#fff\" font-weight=\"bold\" font-size=\"19\">3</text><text x=\"64\" y=\"276\" font-weight=\"bold\" font-size=\"18\">Calcul</text><text x=\"64\" y=\"300\" font-size=\"15\">n = 0,100 × 6,2×10⁻³ = 6,2×10⁻⁴ mol</text><text x=\"64\" y=\"322\" font-size=\"15\">C(S) = 3,1×10⁻² mol/L → × 100 → 3,1 mol/L</text><rect x=\"4\" y=\"344\" width=\"472\" height=\"84\" rx=\"10\" fill=\"#f3f0e6\" stroke=\"#999\"/><circle cx=\"34\" cy=\"386\" r=\"18\" fill=\"#E07A5F\"/><text x=\"34\" y=\"393\" text-anchor=\"middle\" fill=\"#fff\" font-weight=\"bold\" font-size=\"19\">4</text><text x=\"64\" y=\"370\" font-weight=\"bold\" font-size=\"18\">Conclusion</text><text x=\"64\" y=\"394\" font-size=\"15\">écart = |3,10 − 3,08| / 3,08 ≈ 0,7 %</text><text x=\"64\" y=\"416\" font-size=\"15\">✅ l'étiquette est vérifiée</text></svg>",
+    "alt": "Destop, étiquette 3,08 mol/L, dilué 100 fois, 20,0 mL titrés, acide à 0,100 mol/L, VE = 6,2 mL. 1 équation H₃O⁺ + HO⁻ → 2 H₂O, a = b = 1. 2 relation n(HO⁻) = C(B) × VE. 3 calcul n = 6,2×10⁻⁴ mol, C(S) = 3,1×10⁻² mol/L, ×100 : 3,1 mol/L. 4 conclusion écart 0,7 %, étiquette vérifiée.",
+    "legende": "La méthode en 4 étapes sur l'exemple du Destop",
+    "masquer_en_partiel": true
+   }
+  }
+ ],
+ "cartes": [
+  {
+   "id": "ta-k201",
+   "savoir": "ta-tit-vocabulaire",
+   "competence": "vocabulaire",
+   "recto": "Doser une espèce chimique, c'est…",
+   "verso": "déterminer sa quantité dans un échantillon",
+   "faux": [
+    "déterminer sa formule chimique"
+   ],
+   "sessions": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "id": "ta-k202",
+   "savoir": "ta-tit-vocabulaire",
+   "competence": "vocabulaire",
+   "recto": "Le réactif titré est…",
+   "verso": "l'espèce dosée, de concentration inconnue",
+   "faux": [
+    "la solution de concentration connue"
+   ],
+   "sessions": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "id": "ta-k203",
+   "savoir": "ta-tit-vocabulaire",
+   "competence": "vocabulaire",
+   "recto": "Le réactif titrant est…",
+   "verso": "la solution de concentration connue",
+   "faux": [
+    "l'espèce dosée, de concentration inconnue"
+   ],
+   "sessions": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "id": "ta-k204",
+   "savoir": "ta-tit-vocabulaire",
+   "competence": "restituer",
+   "recto": "Où place-t-on le titrant ?",
+   "verso": "Dans la burette graduée",
+   "faux": [
+    "Dans le bécher"
+   ],
+   "sessions": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "id": "ta-k205",
+   "savoir": "ta-tit-vocabulaire",
+   "competence": "restituer",
+   "recto": "Avec quoi prélève-t-on le volume V(A) de titré ?",
+   "verso": "Une pipette jaugée",
+   "faux": [
+    "Une éprouvette graduée",
+    "Un bécher"
+   ],
+   "sessions": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "id": "ta-k206",
+   "savoir": "ta-tit-vocabulaire",
+   "competence": "vocabulaire",
+   "recto": "Que désigne VE ?",
+   "verso": "Le volume de titrant versé à l'équivalence",
+   "faux": [
+    "Le volume de titré prélevé"
+   ],
+   "sessions": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "id": "ta-k207",
+   "savoir": "ta-tit-vocabulaire",
+   "competence": "restituer",
+   "recto": "Où lit-on le volume sur la burette ?",
+   "verso": "Au bas du ménisque",
+   "faux": [
+    "Au haut du ménisque"
+   ],
+   "sessions": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "id": "ta-k208",
+   "savoir": "ta-tit-vocabulaire",
+   "competence": "restituer",
+   "recto": "Les deux grandes familles de dosages ?",
+   "verso": "Titrage (réaction) et étalonnage (mesure physique)",
+   "faux": [
+    "Titrage direct et titrage indirect"
+   ],
+   "sessions": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "id": "ta-k209",
+   "savoir": "ta-tit-vocabulaire",
+   "competence": "restituer",
+   "recto": "Quelle méthode consomme l'espèce dosée ?",
+   "verso": "Le titrage",
+   "faux": [
+    "Le dosage par étalonnage"
+   ],
+   "sessions": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "id": "ta-k210",
+   "savoir": "ta-tit-reaction",
+   "competence": "vocabulaire",
+   "recto": "Titrage direct : combien de réactions support ?",
+   "verso": "Une seule",
+   "faux": [
+    "Deux, avec un intermédiaire"
+   ],
+   "sessions": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "id": "ta-k211",
+   "savoir": "ta-tit-reaction",
+   "competence": "restituer",
+   "recto": "Les 3 qualités de la réaction support ?",
+   "verso": "Rapide, totale et unique",
+   "faux": [
+    "Lente, totale et unique",
+    "Rapide, limitée et unique"
+   ],
+   "sessions": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "id": "ta-k212",
+   "savoir": "ta-tit-reaction",
+   "competence": "vocabulaire",
+   "recto": "Réaction « totale » signifie…",
+   "verso": "le réactif limitant est entièrement consommé",
+   "faux": [
+    "tous les réactifs sont en excès"
+   ],
+   "sessions": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "id": "ta-k213",
+   "savoir": "ta-tit-reaction",
+   "competence": "vocabulaire",
+   "recto": "Réaction « unique » signifie…",
+   "verso": "le titrant ne réagit qu'avec l'espèce dosée",
+   "faux": [
+    "la réaction ne se fait qu'une fois"
+   ],
+   "sessions": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "id": "ta-k214",
+   "savoir": "ta-tit-reaction",
+   "competence": "restituer",
+   "recto": "Réaction support du titrage acide-base ?",
+   "verso": "H₃O⁺ + HO⁻ → 2 H₂O",
+   "faux": [
+    "H₃O⁺ + HO⁻ → H₂O"
+   ],
+   "sessions": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "id": "ta-k215",
+   "savoir": "ta-tit-reaction",
+   "competence": "restituer",
+   "recto": "Avec quoi titre-t-on la vitamine C (2 possibilités) ?",
+   "verso": "Le diiode ou la soude",
+   "faux": [
+    "Le permanganate ou le BBT"
+   ],
+   "sessions": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "id": "ta-k216",
+   "savoir": "ta-tit-equivalence",
+   "competence": "restituer",
+   "recto": "Définition de l'équivalence ?",
+   "verso": "Réactifs introduits dans les proportions stœchiométriques",
+   "faux": [
+    "Moment où la couleur change",
+    "Moment où le titrant est en excès"
+   ],
+   "sessions": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "id": "ta-k217",
+   "savoir": "ta-tit-equivalence",
+   "competence": "restituer",
+   "recto": "Avant l'équivalence, que reste-t-il dans le bécher ?",
+   "verso": "Du titré",
+   "faux": [
+    "Du titrant"
+   ],
+   "sessions": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "id": "ta-k218",
+   "savoir": "ta-tit-equivalence",
+   "competence": "restituer",
+   "recto": "Après l'équivalence, quel réactif est en excès ?",
+   "verso": "Le titrant",
+   "faux": [
+    "Le titré"
+   ],
+   "sessions": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "id": "ta-k219",
+   "savoir": "ta-tit-equivalence",
+   "competence": "restituer",
+   "recto": "Avant l'équivalence, le réactif limitant est…",
+   "verso": "le titrant versé",
+   "faux": [
+    "le titré"
+   ],
+   "sessions": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "id": "ta-k220",
+   "savoir": "ta-tit-equivalence",
+   "competence": "restituer",
+   "recto": "À l'équivalence, que se passe-t-il pour le réactif limitant ?",
+   "verso": "Il change",
+   "faux": [
+    "Il reste le même"
+   ],
+   "sessions": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "id": "ta-k221",
+   "savoir": "ta-tit-relation",
+   "competence": "restituer",
+   "recto": "Relation à l'équivalence pour a A + b B (A titré) ?",
+   "verso": "n(A) / a = n(B versé) / b",
+   "faux": [
+    "n(A) × a = n(B versé) × b",
+    "n(A) / b = n(B versé) / a"
+   ],
+   "sessions": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "id": "ta-k222",
+   "savoir": "ta-tit-relation",
+   "competence": "restituer",
+   "recto": "Avec n = C × V, la relation devient…",
+   "verso": "C(A) × V(A) / a = C(B) × VE / b",
+   "faux": [
+    "C(A) × VE / a = C(B) × V(A) / b"
+   ],
+   "sessions": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "id": "ta-k223",
+   "savoir": "ta-tit-relation",
+   "competence": "outils-maths",
+   "recto": "Si a = b = 1, n(titré) = ?",
+   "verso": "C(B) × VE",
+   "faux": [
+    "C(B) / VE"
+   ],
+   "sessions": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "id": "ta-k224",
+   "savoir": "ta-tit-relation",
+   "competence": "restituer",
+   "recto": "H₂SO₄ + 2 HO⁻ → … : n(H₂SO₄) = ?",
+   "verso": "n(HO⁻ versé) / 2",
+   "faux": [
+    "2 × n(HO⁻ versé)"
+   ],
+   "sessions": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "id": "ta-k225",
+   "savoir": "ta-tit-relation",
+   "competence": "unites",
+   "recto": "12,4 mL en L ?",
+   "verso": "12,4×10⁻³ L",
+   "faux": [
+    "12,4×10³ L",
+    "1,24 L"
+   ],
+   "sessions": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "id": "ta-k226",
+   "savoir": "ta-tit-relation",
+   "competence": "unites",
+   "recto": "Pour calculer n = C × V, V doit être en…",
+   "verso": "litres",
+   "faux": [
+    "millilitres"
+   ],
+   "sessions": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "id": "ta-k227",
+   "savoir": "ta-tit-reperage",
+   "competence": "restituer",
+   "recto": "Quand note-t-on VE ?",
+   "verso": "Au premier changement de couleur persistant",
+   "faux": [
+    "Dès qu'une couleur apparaît puis disparaît"
+   ],
+   "sessions": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "id": "ta-k228",
+   "savoir": "ta-tit-reperage",
+   "competence": "restituer",
+   "recto": "Pourquoi n'ajoute-t-on que quelques gouttes d'indicateur ?",
+   "verso": "Pour qu'il consomme très peu de titrant",
+   "faux": [
+    "Pour que la couleur soit plus foncée"
+   ],
+   "sessions": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "id": "ta-k229",
+   "savoir": "ta-tit-reperage",
+   "competence": "restituer",
+   "recto": "Couleur du BBT en milieu basique ?",
+   "verso": "Bleu",
+   "faux": [
+    "Jaune"
+   ],
+   "sessions": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "id": "ta-k230",
+   "savoir": "ta-tit-reperage",
+   "competence": "restituer",
+   "recto": "Soude titrée par l'acide + BBT : couleur à l'équivalence ?",
+   "verso": "Vert",
+   "faux": [
+    "Jaune",
+    "Bleu"
+   ],
+   "sessions": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "id": "ta-k231",
+   "savoir": "ta-tit-reperage",
+   "competence": "restituer",
+   "recto": "Acide titré par la soude + phénolphtaléine : après VE ?",
+   "verso": "Rose",
+   "faux": [
+    "Incolore"
+   ],
+   "sessions": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "id": "ta-k232",
+   "savoir": "ta-tit-reperage",
+   "competence": "restituer",
+   "recto": "Vitamine C + diiode : indicateur ?",
+   "verso": "L'empois d'amidon",
+   "faux": [
+    "Le BBT"
+   ],
+   "sessions": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "id": "ta-k233",
+   "savoir": "ta-tit-reperage",
+   "competence": "restituer",
+   "recto": "Vitamine C + diiode + amidon : couleur après VE ?",
+   "verso": "Bleu nuit",
+   "faux": [
+    "Incolore"
+   ],
+   "sessions": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "id": "ta-k234",
+   "savoir": "ta-tit-reperage",
+   "competence": "interpreter",
+   "recto": "Pourquoi pas d'indicateur avec le permanganate ?",
+   "verso": "Il est coloré : il sert lui-même d'indicateur",
+   "faux": [
+    "Il ne réagit pas avec l'indicateur"
+   ],
+   "sessions": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "id": "ta-k235",
+   "savoir": "ta-tit-reperage",
+   "competence": "restituer",
+   "recto": "Deux autres suivis d'un titrage ?",
+   "verso": "pH-métrie et conductimétrie",
+   "faux": [
+    "Spectrophotométrie et CCM"
+   ],
+   "sessions": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "id": "ta-k236",
+   "savoir": "ta-tit-exploiter",
+   "competence": "restituer",
+   "recto": "Les 4 étapes de la méthode ?",
+   "verso": "Équation, relation, calcul, conclusion",
+   "faux": [
+    "Équation, calcul, relation, conclusion"
+   ],
+   "sessions": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "id": "ta-k237",
+   "savoir": "ta-tit-exploiter",
+   "competence": "outils-maths",
+   "recto": "Échantillon dilué 10 fois : C(échantillon) = ?",
+   "verso": "10 × C(solution titrée)",
+   "faux": [
+    "C(solution titrée) / 10"
+   ],
+   "sessions": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "id": "ta-k238",
+   "savoir": "ta-tit-exploiter",
+   "competence": "outils-maths",
+   "recto": "20,0 mL titrés sur 100,0 mL : on multiplie n par…",
+   "verso": "5",
+   "faux": [
+    "20",
+    "1/5"
+   ],
+   "sessions": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "id": "ta-k239",
+   "savoir": "ta-tit-exploiter",
+   "competence": "outils-maths",
+   "recto": "Écart relatif = ?",
+   "verso": "|mesuré − référence| / référence",
+   "faux": [
+    "|mesuré − référence| / mesuré"
+   ],
+   "sessions": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "id": "ta-k240",
+   "savoir": "ta-tit-exploiter",
+   "competence": "unites",
+   "recto": "Passer de mol/L à g/L ?",
+   "verso": "Cm = C × M",
+   "faux": [
+    "Cm = C / M"
+   ],
+   "sessions": [
+    2,
+    5,
+    10
+   ]
+  }
+ ],
+ "exercices": [
+  {
+   "savoir": "ta-tit-vocabulaire",
+   "competence": "vocabulaire",
+   "type": "qcm",
+   "sessions": [
+    2,
+    5,
+    10
+   ],
+   "enonce": "On titre 20,0 mL de Destop dilué par de l'acide chlorhydrique à 0,100 mol/L versé à la burette. Quel est le réactif titrant ?",
+   "choix": [
+    {
+     "texte": "L'acide chlorhydrique",
+     "juste": true
+    },
+    {
+     "texte": "La soude du Destop",
+     "erreur": "T1"
+    },
+    {
+     "texte": "L'indicateur coloré"
+    }
+   ],
+   "correction": "Le titrant a une concentration connue et se trouve dans la burette : c'est l'acide chlorhydrique.",
+   "id": "ta-e201"
+  },
+  {
+   "savoir": "ta-tit-vocabulaire",
+   "competence": "restituer",
+   "type": "qcm",
+   "sessions": [
+    2,
+    5,
+    10
+   ],
+   "enonce": "Quelle verrerie choisir pour prélever précisément le volume V(A) de solution titrée ?",
+   "choix": [
+    {
+     "texte": "Une pipette jaugée",
+     "juste": true
+    },
+    {
+     "texte": "Une éprouvette graduée"
+    },
+    {
+     "texte": "Un bécher gradué"
+    }
+   ],
+   "correction": "La pipette jaugée est la verrerie de précision pour prélever un volume.",
+   "messages": {
+    "faux": "Quelle verrerie est la plus précise pour un volume fixé ?"
+   },
+   "id": "ta-e202"
+  },
+  {
+   "savoir": "ta-tit-reaction",
+   "competence": "restituer",
+   "type": "qcm",
+   "sessions": [
+    2,
+    5,
+    10
+   ],
+   "enonce": "Laquelle de ces propriétés n'est PAS exigée pour une réaction support de titrage ?",
+   "choix": [
+    {
+     "texte": "Être lente",
+     "juste": true
+    },
+    {
+     "texte": "Être totale"
+    },
+    {
+     "texte": "Être unique"
+    },
+    {
+     "texte": "Être rapide"
+    }
+   ],
+   "correction": "La réaction support doit être rapide, totale et unique.",
+   "id": "ta-e203"
+  },
+  {
+   "savoir": "ta-tit-equivalence",
+   "competence": "restituer",
+   "type": "qcm",
+   "sessions": [
+    2,
+    5,
+    10
+   ],
+   "enonce": "Au cours d'un titrage, on a versé V = 5,0 mL alors que VE = 12,0 mL. Que contient le bécher, en plus des produits ?",
+   "choix": [
+    {
+     "texte": "Du titré",
+     "juste": true
+    },
+    {
+     "texte": "Du titrant en excès"
+    },
+    {
+     "texte": "Ni titré, ni titrant"
+    }
+   ],
+   "correction": "Avant l'équivalence, le titrant versé est entièrement consommé : il reste du titré.",
+   "messages": {
+    "faux": "V est-il avant ou après l'équivalence ?"
+   },
+   "id": "ta-e204"
+  },
+  {
+   "savoir": "ta-tit-equivalence",
+   "competence": "restituer",
+   "type": "qcm",
+   "sessions": [
+    2,
+    5,
+    10
+   ],
+   "enonce": "Quelle phrase définit l'équivalence ?",
+   "choix": [
+    {
+     "texte": "Titré et titrant ont été introduits dans les proportions stœchiométriques",
+     "juste": true
+    },
+    {
+     "texte": "C'est le moment où la couleur change"
+    },
+    {
+     "texte": "C'est le moment où le titrant est en excès"
+    }
+   ],
+   "correction": "À l'équivalence, les réactifs sont dans les proportions stœchiométriques ; le changement de couleur ne fait que la signaler.",
+   "id": "ta-e205"
+  },
+  {
+   "savoir": "ta-tit-relation",
+   "competence": "outils-maths",
+   "type": "isoler",
+   "sessions": [
+    2,
+    5,
+    10
+   ],
+   "enonce": "C(A) × V(A) / a = C(B) × VE / b. Exprimer C(A).",
+   "choix": [
+    {
+     "texte": "C(A) = a × C(B) × VE / (b × V(A))",
+     "juste": true
+    },
+    {
+     "texte": "C(A) = b × C(B) × VE / (a × V(A))",
+     "erreur": "A1"
+    },
+    {
+     "texte": "C(A) = C(B) × V(A) / VE",
+     "erreur": "K1"
+    },
+    {
+     "texte": "C(A) = C(B) × VE / V(A)",
+     "erreur": "A2"
+    }
+   ],
+   "correction": "On multiplie les deux membres par a, puis on divise par V(A) : C(A) = a × C(B) × VE / (b × V(A)).",
+   "id": "ta-e206"
+  },
+  {
+   "savoir": "ta-tit-relation",
+   "competence": "restituer",
+   "type": "qcm",
+   "sessions": [
+    2,
+    5,
+    10
+   ],
+   "enonce": "Réaction support : MnO₄⁻ + 5 Fe²⁺ + 8 H⁺ → Mn²⁺ + 5 Fe³⁺ + 4 H₂O. Les ions Fe²⁺ sont titrés par MnO₄⁻. Quelle relation écrire à l'équivalence ?",
+   "choix": [
+    {
+     "texte": "n(Fe²⁺) / 5 = n(MnO₄⁻ versé) / 1",
+     "juste": true
+    },
+    {
+     "texte": "n(Fe²⁺) / 1 = n(MnO₄⁻ versé) / 5",
+     "erreur": "A1"
+    },
+    {
+     "texte": "n(Fe²⁺) = n(MnO₄⁻ versé)",
+     "erreur": "A2"
+    }
+   ],
+   "correction": "Fe²⁺ est le titré (a = 5), MnO₄⁻ le titrant (b = 1) : n(Fe²⁺) = 5 × n(MnO₄⁻ versé).",
+   "id": "ta-e207"
+  },
+  {
+   "savoir": "ta-tit-relation",
+   "competence": "restituer",
+   "type": "qcm",
+   "sessions": [
+    2,
+    5,
+    10
+   ],
+   "enonce": "Réaction support : 2 MnO₄⁻ + 5 H₂O₂ + 6 H⁺ → 2 Mn²⁺ + 5 O₂ + 8 H₂O. H₂O₂ est titré par MnO₄⁻. Quelle relation écrire ?",
+   "choix": [
+    {
+     "texte": "n(H₂O₂) = 5/2 × n(MnO₄⁻ versé)",
+     "juste": true
+    },
+    {
+     "texte": "n(H₂O₂) = 2/5 × n(MnO₄⁻ versé)",
+     "erreur": "A1"
+    },
+    {
+     "texte": "n(H₂O₂) = n(MnO₄⁻ versé)",
+     "erreur": "A2"
+    }
+   ],
+   "correction": "H₂O₂ est le titré (a = 5), MnO₄⁻ le titrant (b = 2), même s'il est écrit en premier : n(H₂O₂) / 5 = n(MnO₄⁻) / 2.",
+   "id": "ta-e208"
+  },
+  {
+   "savoir": "ta-tit-relation",
+   "competence": "unites",
+   "type": "numerique",
+   "sessions": [
+    2,
+    5,
+    10
+   ],
+   "variables": {
+    "VE": [
+     5.0,
+     18.0,
+     0.1
+    ]
+   },
+   "enonce": "Titrant : C(B) = 1,00×10⁻¹ mol/L. Volume équivalent : VE = {VE} mL. Les coefficients valent 1. Calculer la quantité de titrant versée à l'équivalence.",
+   "reponse": "0.1 * VE / 1000",
+   "unite": "mol",
+   "chiffres_significatifs": 3,
+   "tolerance": 0.02,
+   "erreurs": {
+    "U1": "0.1 * VE",
+    "K1": "VE / 1000 / 0.1"
+   },
+   "correction": "n = C(B) × VE = 1,00×10⁻¹ × {=VE/1000} L = {reponse} mol",
+   "id": "ta-e209"
+  },
+  {
+   "savoir": "ta-tit-relation",
+   "competence": "calculer",
+   "type": "numerique",
+   "sessions": [
+    2,
+    5,
+    10
+   ],
+   "variables": {
+    "VE": [
+     8.0,
+     16.0,
+     0.2
+    ]
+   },
+   "enonce": "On titre V(A) = 20,0 mL de soude par de l'acide chlorhydrique à C(B) = 1,00×10⁻¹ mol/L (H₃O⁺ + HO⁻ → 2 H₂O). VE = {VE} mL. Calculer C(A).",
+   "reponse": "0.1 * VE / 20",
+   "unite": "mol/L",
+   "chiffres_significatifs": 2,
+   "tolerance": 0.02,
+   "erreurs": {
+    "K1": [
+     "0.1 * 20 / VE",
+     "VE / (0.1 * 20)"
+    ]
+   },
+   "correction": "C(A) = C(B) × VE / V(A) = 1,00×10⁻¹ × {VE} / 20,0 = {reponse} mol/L",
+   "id": "ta-e210"
+  },
+  {
+   "savoir": "ta-tit-relation",
+   "competence": "calculer",
+   "type": "numerique",
+   "sessions": [
+    2,
+    5,
+    10
+   ],
+   "variables": {
+    "VE": [
+     9.0,
+     15.0,
+     0.2
+    ]
+   },
+   "enonce": "On titre V(A) = 10,0 mL d'acide sulfurique par de la soude à C(B) = 1,00×10⁻¹ mol/L : H₂SO₄ + 2 HO⁻ → SO₄²⁻ + 2 H₂O. VE = {VE} mL. Calculer C(A).",
+   "reponse": "0.1 * VE / (2 * 10)",
+   "unite": "mol/L",
+   "chiffres_significatifs": 2,
+   "tolerance": 0.02,
+   "erreurs": {
+    "A2": "0.1 * VE / 10",
+    "A1": "2 * 0.1 * VE / 10"
+   },
+   "correction": "n(H₂SO₄) / 1 = n(HO⁻) / 2, donc C(A) = C(B) × VE / (2 × V(A)) = 1,00×10⁻¹ × {VE} / (2 × 10,0) = {reponse} mol/L",
+   "id": "ta-e211"
+  },
+  {
+   "savoir": "ta-tit-reperage",
+   "competence": "interpreter",
+   "type": "qcm",
+   "sessions": [
+    2,
+    5,
+    10
+   ],
+   "enonce": "On titre de la soude (dans le bécher) par de l'acide chlorhydrique, avec du BBT. Quelles couleurs observe-t-on ?",
+   "choix": [
+    {
+     "texte": "Bleu, puis vert à l'équivalence, puis jaune",
+     "juste": true
+    },
+    {
+     "texte": "Jaune, puis vert à l'équivalence, puis bleu"
+    },
+    {
+     "texte": "Incolore, puis rose"
+    }
+   ],
+   "correction": "Au départ la soude est en excès (milieu basique : bleu) ; à l'équivalence le BBT vire au vert ; après, l'acide est en excès (jaune).",
+   "messages": {
+    "faux": "Au début, le bécher contient de la soude : le milieu est-il acide ou basique ?"
+   },
+   "id": "ta-e212"
+  },
+  {
+   "savoir": "ta-tit-reperage",
+   "competence": "interpreter",
+   "type": "qcm",
+   "sessions": [
+    2,
+    5,
+    10
+   ],
+   "enonce": "On titre un vinaigre (acide) par la soude, avec de la phénolphtaléine. Comment repère-t-on l'équivalence ?",
+   "choix": [
+    {
+     "texte": "La solution devient rose et le reste",
+     "juste": true
+    },
+    {
+     "texte": "La solution devient incolore"
+    },
+    {
+     "texte": "La solution devient bleu nuit"
+    }
+   ],
+   "correction": "La phénolphtaléine est incolore en milieu acide et rose en milieu basique : la première goutte de soude en excès donne un rose persistant.",
+   "id": "ta-e213"
+  },
+  {
+   "savoir": "ta-tit-reperage",
+   "competence": "interpreter",
+   "type": "qcm",
+   "sessions": [
+    2,
+    5,
+    10
+   ],
+   "enonce": "Vitamine C titrée par le diiode, en présence d'empois d'amidon. Que se passe-t-il à l'équivalence ?",
+   "choix": [
+    {
+     "texte": "Une couleur bleu nuit apparaît et persiste",
+     "juste": true
+    },
+    {
+     "texte": "La solution se décolore"
+    },
+    {
+     "texte": "La solution devient rose"
+    }
+   ],
+   "correction": "Tant qu'il reste de la vitamine C, le diiode est consommé (incolore). La première goutte en excès forme avec l'amidon une couleur bleu nuit.",
+   "id": "ta-e214"
+  },
+  {
+   "savoir": "ta-tit-reperage",
+   "competence": "interpreter",
+   "type": "qcm",
+   "sessions": [
+    2,
+    5,
+    10
+   ],
+   "enonce": "Fe²⁺ titré par le permanganate MnO₄⁻ (violet). Pourquoi n'ajoute-t-on pas d'indicateur coloré ?",
+   "choix": [
+    {
+     "texte": "Le titrant est coloré : sa couleur persiste dès qu'il est en excès",
+     "juste": true
+    },
+    {
+     "texte": "Les ions Fe²⁺ sont violets"
+    },
+    {
+     "texte": "On repère l'équivalence au pH-mètre"
+    }
+   ],
+   "correction": "Avant l'équivalence, chaque goutte violette se décolore ; la première teinte rose-violette qui persiste signale l'équivalence.",
+   "id": "ta-e215"
+  },
+  {
+   "savoir": "ta-tit-reperage",
+   "competence": "interpreter",
+   "type": "qcm",
+   "sessions": [
+    2,
+    5,
+    10
+   ],
+   "enonce": "Solution iodée (brune) titrée par le thiosulfate. Comment repère-t-on l'équivalence ?",
+   "choix": [
+    {
+     "texte": "La couleur brune du diiode disparaît",
+     "juste": true
+    },
+    {
+     "texte": "Une couleur brune apparaît"
+    },
+    {
+     "texte": "Une couleur rose apparaît"
+    }
+   ],
+   "correction": "Le titré (I₂) est coloré : à l'équivalence, il a entièrement disparu et la solution devient incolore.",
+   "id": "ta-e216"
+  },
+  {
+   "savoir": "ta-tit-reperage",
+   "competence": "restituer",
+   "type": "qcm",
+   "sessions": [
+    2,
+    5,
+    10
+   ],
+   "enonce": "Pourquoi ne verse-t-on que quelques gouttes d'indicateur coloré ?",
+   "choix": [
+    {
+     "texte": "Il réagit aussi avec le titrant : il doit en consommer une part négligeable",
+     "juste": true
+    },
+    {
+     "texte": "Pour économiser le produit"
+    },
+    {
+     "texte": "Pour que la couleur soit plus foncée"
+    }
+   ],
+   "correction": "L'indicateur de pH est lui-même un couple acide/base : on en met très peu pour qu'il ne fausse pas VE.",
+   "id": "ta-e217"
+  },
+  {
+   "savoir": "ta-tit-exploiter",
+   "competence": "calculer",
+   "type": "numerique",
+   "sessions": [
+    2,
+    5,
+    10
+   ],
+   "variables": {
+    "mes": [
+     460,
+     540,
+     5
+    ]
+   },
+   "enonce": "Un titrage donne {mes} mg de vitamine C par comprimé ; l'étiquette indique 500 mg. Calculer l'écart relatif en %.",
+   "reponse": "abs(mes - 500) / 500 * 100",
+   "unite": "%",
+   "chiffres_significatifs": 2,
+   "tolerance": 0.03,
+   "erreurs": {
+    "X1": "abs(mes - 500) / mes * 100",
+    "P1": "abs(mes - 500) / 500"
+   },
+   "correction": "Écart relatif = |{mes} − 500| / 500 × 100 = {reponse} %",
+   "id": "ta-e218"
+  },
+  {
+   "savoir": "ta-tit-exploiter",
+   "competence": "calculer",
+   "type": "enchainement",
+   "sessions": [
+    5,
+    10
+   ],
+   "variables": {
+    "VE": [
+     5.8,
+     6.6,
+     0.1
+    ]
+   },
+   "enonce": "🧴 Destop (étiquette : 3,08 mol/L de soude) dilué 100 fois : solution S. On titre V(A) = 20,0 mL de S par de l'acide chlorhydrique à 1,00×10⁻¹ mol/L, avec du BBT : H₃O⁺ + HO⁻ → 2 H₂O. Virage au vert pour VE = {VE} mL.",
+   "etapes": [
+    {
+     "titre": "Quantité de soude titrée",
+     "question": "Calculer n(HO⁻) dans le bécher.",
+     "nom": "n",
+     "reponse": "0.1 * VE / 1000",
+     "unite": "mol",
+     "erreurs": {
+      "U1": "0.1 * VE"
+     }
+    },
+    {
+     "titre": "Concentration de S",
+     "question": "Calculer C(S).",
+     "nom": "CS",
+     "reponse": "n / 0.020",
+     "unite": "mol/L",
+     "erreurs": {
+      "U1": "n / 20",
+      "K1": "0.020 / n"
+     }
+    },
+    {
+     "titre": "Concentration du Destop",
+     "question": "En déduire la concentration du Destop.",
+     "nom": "C",
+     "reponse": "100 * CS",
+     "unite": "mol/L",
+     "erreurs": {
+      "F1": "CS",
+      "K3": "CS / 100"
+     }
+    }
+   ],
+   "leurres": [
+    "Multiplier par 2 le volume équivalent",
+    "Diviser par la masse molaire de la soude"
+   ],
+   "question_finale": "Donne directement la concentration en soude du Destop.",
+   "chiffres_significatifs": 2,
+   "tolerance": 0.02,
+   "correction": "n = 1,00×10⁻¹ × {=VE/1000} = {=0.1*VE/1000} mol ; C(S) = {=0.1*VE/1000} / 20,0×10⁻³ = {=0.1*VE/20} mol/L ; C = 100 × C(S) = {reponse} mol/L, à comparer aux 3,08 mol/L de l'étiquette.",
+   "id": "ta-e219"
+  },
+  {
+   "savoir": "ta-tit-exploiter",
+   "competence": "calculer",
+   "type": "enchainement",
+   "sessions": [
+    5,
+    10
+   ],
+   "variables": {
+    "VE": [
+     9.0,
+     10.6,
+     0.1
+    ]
+   },
+   "enonce": "🍶 Vinaigre annoncé à 60 g/L d'acide éthanoïque, dilué 10 fois : solution S. On titre 10,0 mL de S par de la soude à 1,00×10⁻¹ mol/L avec de la phénolphtaléine : CH₃COOH + HO⁻ → CH₃COO⁻ + H₂O. Rose persistant pour VE = {VE} mL. M = 60,0 g/mol.",
+   "etapes": [
+    {
+     "titre": "Quantité d'acide titrée",
+     "question": "Calculer n(CH₃COOH) dans les 10,0 mL.",
+     "nom": "n",
+     "reponse": "0.1 * VE / 1000",
+     "unite": "mol",
+     "erreurs": {
+      "U1": "0.1 * VE"
+     }
+    },
+    {
+     "titre": "Concentration de S",
+     "question": "Calculer C(S).",
+     "nom": "CS",
+     "reponse": "n / 0.010",
+     "unite": "mol/L",
+     "erreurs": {
+      "U1": "n / 10"
+     }
+    },
+    {
+     "titre": "Concentration du vinaigre",
+     "question": "En déduire C du vinaigre.",
+     "nom": "C",
+     "reponse": "10 * CS",
+     "unite": "mol/L",
+     "erreurs": {
+      "F1": "CS"
+     }
+    },
+    {
+     "titre": "Concentration massique",
+     "question": "Calculer Cm du vinaigre.",
+     "nom": "Cm",
+     "reponse": "C * 60",
+     "unite": "g/L",
+     "erreurs": {
+      "C5": "C / 60",
+      "F1": "CS * 60"
+     }
+    }
+   ],
+   "leurres": [
+    "Diviser par 3 la quantité de soude",
+    "Multiplier par 100 la concentration de S"
+   ],
+   "question_finale": "Donne directement la concentration massique du vinaigre en acide éthanoïque.",
+   "chiffres_significatifs": 3,
+   "tolerance": 0.02,
+   "correction": "n = 1,00×10⁻¹ × {=VE/1000} = {=0.1*VE/1000} mol ; C(S) = {=0.1*VE/1000} / 10,0×10⁻³ = {=VE/100} mol/L ; C = 10 × C(S) = {=VE/10} mol/L ; Cm = {=VE/10} × 60,0 = {reponse} g/L, à comparer à 60 g/L.",
+   "id": "ta-e220"
+  },
+  {
+   "savoir": "ta-tit-exploiter",
+   "competence": "calculer",
+   "type": "enchainement",
+   "sessions": [
+    5,
+    10
+   ],
+   "variables": {
+    "VE": [
+     10.6,
+     12.2,
+     0.1
+    ]
+   },
+   "enonce": "💊 Un comprimé (notice : 80 mg de fer) est dissous dans 100,0 mL : solution S. On titre 20,0 mL de S par du permanganate à 5,00×10⁻³ mol/L : MnO₄⁻ + 5 Fe²⁺ + 8 H⁺ → Mn²⁺ + 5 Fe³⁺ + 4 H₂O. VE = {VE} mL. M(Fe) = 55,8 g/mol.",
+   "etapes": [
+    {
+     "titre": "Permanganate versé",
+     "question": "Calculer n(MnO₄⁻) versé à l'équivalence.",
+     "nom": "nM",
+     "reponse": "0.005 * VE / 1000",
+     "unite": "mol",
+     "erreurs": {
+      "U1": "0.005 * VE"
+     }
+    },
+    {
+     "titre": "Fe²⁺ titrés",
+     "question": "Calculer n(Fe²⁺) dans les 20,0 mL.",
+     "nom": "nF",
+     "reponse": "5 * nM",
+     "unite": "mol",
+     "erreurs": {
+      "A2": "nM",
+      "A1": "nM / 5"
+     }
+    },
+    {
+     "titre": "Fe²⁺ du comprimé",
+     "question": "Calculer n(Fe²⁺) dans le comprimé entier.",
+     "nom": "nT",
+     "reponse": "5 * nF",
+     "unite": "mol",
+     "erreurs": {
+      "V2": "nF"
+     }
+    },
+    {
+     "titre": "Masse de fer",
+     "question": "Calculer la masse de fer du comprimé, en mg.",
+     "nom": "m",
+     "reponse": "nT * 55.8 * 1000",
+     "unite": "mg",
+     "erreurs": {
+      "U1": "nT * 55.8",
+      "K1": "nT / 55.8 * 1000"
+     }
+    }
+   ],
+   "leurres": [
+    "Diviser par 8 à cause des ions H⁺",
+    "Multiplier par 100 pour la fiole"
+   ],
+   "question_finale": "Donne directement la masse de fer d'un comprimé, en mg.",
+   "chiffres_significatifs": 3,
+   "tolerance": 0.02,
+   "correction": "n(MnO₄⁻) = 5,00×10⁻³ × {=VE/1000} = {=0.005*VE/1000} mol ; n(Fe²⁺) = 5 × n(MnO₄⁻) = {=0.025*VE/1000} mol dans 20,0 mL ; × 5 pour 100,0 mL : {=0.125*VE/1000} mol ; m = {=0.125*VE/1000} × 55,8 = {reponse} mg, à comparer à 80 mg.",
+   "id": "ta-e221"
+  },
+  {
+   "savoir": "ta-tit-exploiter",
+   "competence": "calculer",
+   "type": "enchainement",
+   "sessions": [
+    5,
+    10
+   ],
+   "variables": {
+    "VE": [
+     12.8,
+     14.6,
+     0.1
+    ]
+   },
+   "enonce": "💊 Un comprimé d'aspirine (boîte : 500 mg) est dissous dans 200,0 mL. On titre 20,0 mL de cette solution par de la soude à 2,00×10⁻² mol/L avec de la phénolphtaléine : C₉H₈O₄ + HO⁻ → C₉H₇O₄⁻ + H₂O. VE = {VE} mL. M = 180 g/mol.",
+   "etapes": [
+    {
+     "titre": "Aspirine titrée",
+     "question": "Calculer n(aspirine) dans les 20,0 mL.",
+     "nom": "n",
+     "reponse": "0.02 * VE / 1000",
+     "unite": "mol",
+     "erreurs": {
+      "U1": "0.02 * VE"
+     }
+    },
+    {
+     "titre": "Aspirine du comprimé",
+     "question": "Calculer n(aspirine) dans le comprimé.",
+     "nom": "nT",
+     "reponse": "10 * n",
+     "unite": "mol",
+     "erreurs": {
+      "V2": "n"
+     }
+    },
+    {
+     "titre": "Masse d'aspirine",
+     "question": "Calculer la masse d'aspirine du comprimé, en mg.",
+     "nom": "m",
+     "reponse": "nT * 180 * 1000",
+     "unite": "mg",
+     "erreurs": {
+      "U1": "nT * 180",
+      "K1": "nT / 180 * 1000"
+     }
+    }
+   ],
+   "leurres": [
+    "Multiplier par 2 à cause du coefficient de la soude"
+   ],
+   "question_finale": "Donne directement la masse d'aspirine d'un comprimé, en mg.",
+   "chiffres_significatifs": 3,
+   "tolerance": 0.02,
+   "correction": "n = 2,00×10⁻² × {=VE/1000} = {=0.02*VE/1000} mol dans 20,0 mL ; × 10 pour 200,0 mL : {=0.2*VE/1000} mol ; m = {=0.2*VE/1000} × 180 = {reponse} mg, à comparer à 500 mg.",
+   "id": "ta-e222"
+  },
+  {
+   "savoir": "ta-tit-exploiter",
+   "competence": "calculer",
+   "type": "enchainement",
+   "sessions": [
+    5,
+    10
+   ],
+   "variables": {
+    "VE": [
+     14.6,
+     16.6,
+     0.1
+    ]
+   },
+   "enonce": "On titre 10,0 mL de solution iodée (annoncée à 1,0 g de diiode pour 100 mL) par du thiosulfate à 5,00×10⁻² mol/L : I₂ + 2 S₂O₃²⁻ → 2 I⁻ + S₄O₆²⁻. La couleur brune disparaît pour VE = {VE} mL. M(I₂) = 253,8 g/mol.",
+   "etapes": [
+    {
+     "titre": "Thiosulfate versé",
+     "question": "Calculer n(S₂O₃²⁻) versé.",
+     "nom": "nT",
+     "reponse": "0.05 * VE / 1000",
+     "unite": "mol",
+     "erreurs": {
+      "U1": "0.05 * VE"
+     }
+    },
+    {
+     "titre": "Diiode titré",
+     "question": "Calculer n(I₂) dans les 10,0 mL.",
+     "nom": "nI",
+     "reponse": "nT / 2",
+     "unite": "mol",
+     "erreurs": {
+      "A2": "nT",
+      "A1": "2 * nT"
+     }
+    },
+    {
+     "titre": "Concentration massique",
+     "question": "Calculer Cm(I₂) de la solution.",
+     "nom": "Cm",
+     "reponse": "nI / 0.010 * 253.8",
+     "unite": "g/L",
+     "erreurs": {
+      "U1": "nI / 10 * 253.8",
+      "C5": "nI / 0.010 / 253.8"
+     }
+    },
+    {
+     "titre": "Masse pour 100 mL",
+     "question": "Calculer la masse de diiode dans 100 mL.",
+     "nom": "m",
+     "reponse": "Cm * 0.100",
+     "unite": "g",
+     "erreurs": {
+      "U1": "Cm * 100",
+      "K1": "Cm / 0.100"
+     }
+    }
+   ],
+   "leurres": [
+    "Multiplier par 2 la quantité de thiosulfate"
+   ],
+   "question_finale": "Donne directement la masse de diiode pour 100 mL de solution.",
+   "chiffres_significatifs": 3,
+   "tolerance": 0.02,
+   "correction": "n(S₂O₃²⁻) = 5,00×10⁻² × {=VE/1000} = {=0.05*VE/1000} mol ; n(I₂) = n(S₂O₃²⁻) / 2 = {=0.025*VE/1000} mol ; Cm = {=0.025*VE/1000} / 10,0×10⁻³ × 253,8 = {=2.5*VE/1000*253.8} g/L ; pour 100 mL : {reponse} g, à comparer à 1,0 g.",
+   "id": "ta-e223"
+  },
+  {
+   "savoir": "ta-tit-exploiter",
+   "competence": "calculer",
+   "type": "enchainement",
+   "sessions": [
+    5,
+    10
+   ],
+   "variables": {
+    "VE": [
+     7.0,
+     8.4,
+     0.1
+    ]
+   },
+   "enonce": "🍋 Jus de citron (annoncé à 50 g/L d'acide citrique) dilué 10 fois. On titre 10,0 mL de jus dilué par de la soude à 1,00×10⁻¹ mol/L : C₆H₈O₇ + 3 HO⁻ → C₆H₅O₇³⁻ + 3 H₂O. VE = {VE} mL. M = 192 g/mol.",
+   "etapes": [
+    {
+     "titre": "Soude versée",
+     "question": "Calculer n(HO⁻) versé.",
+     "nom": "nH",
+     "reponse": "0.1 * VE / 1000",
+     "unite": "mol",
+     "erreurs": {
+      "U1": "0.1 * VE"
+     }
+    },
+    {
+     "titre": "Acide citrique titré",
+     "question": "Calculer n(acide citrique) dans les 10,0 mL.",
+     "nom": "nA",
+     "reponse": "nH / 3",
+     "unite": "mol",
+     "erreurs": {
+      "A2": "nH",
+      "A1": "3 * nH"
+     }
+    },
+    {
+     "titre": "Concentration du jus",
+     "question": "Calculer C du jus (non dilué).",
+     "nom": "C",
+     "reponse": "nA / 0.010 * 10",
+     "unite": "mol/L",
+     "erreurs": {
+      "F1": "nA / 0.010"
+     }
+    },
+    {
+     "titre": "Concentration massique",
+     "question": "Calculer Cm du jus.",
+     "nom": "Cm",
+     "reponse": "C * 192",
+     "unite": "g/L",
+     "erreurs": {
+      "C5": "C / 192"
+     }
+    }
+   ],
+   "leurres": [
+    "Multiplier par 3 la quantité de soude"
+   ],
+   "question_finale": "Donne directement la concentration massique du jus en acide citrique.",
+   "chiffres_significatifs": 3,
+   "tolerance": 0.02,
+   "correction": "n(HO⁻) = {=0.1*VE/1000} mol ; n(acide) = n(HO⁻) / 3 = {=0.1*VE/3000} mol ; jus dilué : {=VE/300} mol/L ; jus : {=VE/30} mol/L ; Cm = {=VE/30} × 192 = {reponse} g/L, à comparer à 50 g/L.",
+   "id": "ta-e224"
+  },
+  {
+   "savoir": "ta-tit-exploiter",
+   "competence": "calculer",
+   "type": "enchainement",
+   "sessions": [
+    5,
+    10
+   ],
+   "variables": {
+    "VE": [
+     11.0,
+     11.8,
+     0.1
+    ]
+   },
+   "enonce": "0,500 g de bicarbonate de sodium (annoncé pur à 99 %) sont dissous dans 100,0 mL. On titre 20,0 mL par de l'acide chlorhydrique à 1,00×10⁻¹ mol/L : HCO₃⁻ + H₃O⁺ → CO₂ + 2 H₂O. VE = {VE} mL. M(NaHCO₃) = 84,0 g/mol.",
+   "etapes": [
+    {
+     "titre": "HCO₃⁻ titrés",
+     "question": "Calculer n(HCO₃⁻) dans les 20,0 mL.",
+     "nom": "n",
+     "reponse": "0.1 * VE / 1000",
+     "unite": "mol",
+     "erreurs": {
+      "U1": "0.1 * VE"
+     }
+    },
+    {
+     "titre": "HCO₃⁻ de la poudre",
+     "question": "Calculer n dans les 100,0 mL.",
+     "nom": "nT",
+     "reponse": "5 * n",
+     "unite": "mol",
+     "erreurs": {
+      "V2": "n"
+     }
+    },
+    {
+     "titre": "Masse de NaHCO₃",
+     "question": "Calculer la masse de NaHCO₃ réellement présente.",
+     "nom": "m",
+     "reponse": "nT * 84",
+     "unite": "g",
+     "erreurs": {
+      "K1": "nT / 84"
+     }
+    },
+    {
+     "titre": "Pureté",
+     "question": "Calculer la pureté en %.",
+     "nom": "p",
+     "reponse": "m / 0.500 * 100",
+     "unite": "%",
+     "erreurs": {
+      "P1": "m / 0.500"
+     }
+    }
+   ],
+   "leurres": [
+    "Diviser la masse de poudre par 5"
+   ],
+   "question_finale": "Donne directement la pureté de la poudre, en %.",
+   "chiffres_significatifs": 3,
+   "tolerance": 0.02,
+   "correction": "n = {=0.1*VE/1000} mol dans 20,0 mL ; × 5 : {=0.5*VE/1000} mol ; m = {=0.5*VE/1000} × 84,0 = {=42*VE/1000} g ; pureté = {=42*VE/1000} / 0,500 × 100 = {reponse} %, à comparer à 99 %.",
+   "id": "ta-e225"
+  },
+  {
+   "savoir": "ta-tit-exploiter",
+   "competence": "calculer",
+   "type": "enchainement",
+   "sessions": [
+    5,
+    10
+   ],
+   "variables": {
+    "VE": [
+     11.0,
+     12.2,
+     0.1
+    ]
+   },
+   "enonce": "💧 On titre 20,0 mL d'eau minérale (étiquette : 470 mg/L de calcium) par de l'EDTA à 2,00×10⁻² mol/L : Ca²⁺ + Y⁴⁻ → CaY²⁻. Virage du rose au bleu pour VE = {VE} mL. M(Ca) = 40,1 g/mol.",
+   "etapes": [
+    {
+     "titre": "Calcium titré",
+     "question": "Calculer n(Ca²⁺) dans les 20,0 mL.",
+     "nom": "n",
+     "reponse": "0.02 * VE / 1000",
+     "unite": "mol",
+     "erreurs": {
+      "U1": "0.02 * VE"
+     }
+    },
+    {
+     "titre": "Concentration",
+     "question": "Calculer C(Ca²⁺) de l'eau.",
+     "nom": "C",
+     "reponse": "n / 0.020",
+     "unite": "mol/L",
+     "erreurs": {
+      "U1": "n / 20"
+     }
+    },
+    {
+     "titre": "Concentration massique",
+     "question": "Calculer Cm du calcium, en mg/L.",
+     "nom": "Cm",
+     "reponse": "C * 40.1 * 1000",
+     "unite": "mg/L",
+     "erreurs": {
+      "U1": "C * 40.1",
+      "C5": "C / 40.1 * 1000"
+     }
+    }
+   ],
+   "leurres": [
+    "Multiplier par 10 pour une dilution"
+   ],
+   "question_finale": "Donne directement la concentration massique en calcium, en mg/L.",
+   "chiffres_significatifs": 3,
+   "tolerance": 0.02,
+   "correction": "n = 2,00×10⁻² × {=VE/1000} = {=0.02*VE/1000} mol ; C = {=0.02*VE/1000} / 20,0×10⁻³ = {=VE/1000} mol/L (pas de dilution) ; Cm = {=VE/1000} × 40,1 = {reponse} mg/L, à comparer à 470 mg/L.",
+   "id": "ta-e226"
+  },
+  {
+   "savoir": "ta-tit-exploiter",
+   "competence": "calculer",
+   "type": "enchainement",
+   "sessions": [
+    5,
+    10
+   ],
+   "variables": {
+    "VE": [
+     6.0,
+     10.4,
+     0.2
+    ]
+   },
+   "enonce": "🥛 Exercice : acidité d'un lait. on titre 20,0 mL de lait par de la soude à 5,00×10⁻² mol/L avec de la phénolphtaléine (acide lactique + HO⁻, coefficients 1). VE = {VE} mL. M(acide lactique) = 90,0 g/mol ; 1 °D = 0,1 g/L ; lait frais : 15 à 18 °D.",
+   "etapes": [
+    {
+     "titre": "Acide lactique titré",
+     "question": "Calculer n(acide lactique).",
+     "nom": "n",
+     "reponse": "0.05 * VE / 1000",
+     "unite": "mol",
+     "erreurs": {
+      "U1": "0.05 * VE"
+     }
+    },
+    {
+     "titre": "Concentration",
+     "question": "Calculer C(acide lactique).",
+     "nom": "C",
+     "reponse": "n / 0.020",
+     "unite": "mol/L",
+     "erreurs": {
+      "U1": "n / 20"
+     }
+    },
+    {
+     "titre": "Concentration massique",
+     "question": "Calculer Cm.",
+     "nom": "Cm",
+     "reponse": "C * 90",
+     "unite": "g/L",
+     "erreurs": {
+      "C5": "C / 90"
+     }
+    },
+    {
+     "titre": "Acidité Dornic",
+     "question": "Exprimer l'acidité en °D.",
+     "nom": "D",
+     "reponse": "Cm * 10",
+     "unite": "°D",
+     "erreurs": {
+      "K3": "Cm / 10"
+     }
+    }
+   ],
+   "leurres": [
+    "Multiplier par 10 pour une dilution"
+   ],
+   "question_finale": "Donne directement l'acidité du lait en degrés Dornic.",
+   "chiffres_significatifs": 3,
+   "tolerance": 0.02,
+   "correction": "n = 5,00×10⁻² × {=VE/1000} = {=0.05*VE/1000} mol ; C = {=0.05*VE/1000} / 20,0×10⁻³ = {=0.0025*VE} mol/L ; Cm = {=0.0025*VE} × 90,0 = {=0.225*VE} g/L ; acidité = {reponse} °D (frais entre 15 et 18 °D).",
+   "id": "ta-e227"
+  },
+  {
+   "savoir": "ta-tit-exploiter",
+   "competence": "calculer",
+   "type": "enchainement",
+   "sessions": [
+    5,
+    10
+   ],
+   "variables": {
+    "VE": [
+     7.0,
+     8.2,
+     0.1
+    ]
+   },
+   "enonce": "💧 Sérum physiologique (étiquette : 9,0 g/L de NaCl) dilué 10 fois : solution S. On titre 10,0 mL de S par du nitrate d'argent à 2,00×10⁻² mol/L : Ag⁺ + Cl⁻ → AgCl. VE = {VE} mL. M(NaCl) = 58,5 g/mol.",
+   "etapes": [
+    {
+     "titre": "Chlorure titré",
+     "question": "Calculer n(Cl⁻) dans les 10,0 mL de S.",
+     "nom": "n",
+     "reponse": "0.02 * VE / 1000",
+     "unite": "mol",
+     "erreurs": {
+      "U1": "0.02 * VE"
+     }
+    },
+    {
+     "titre": "Concentration de S",
+     "question": "Calculer C(S).",
+     "nom": "CS",
+     "reponse": "n / 0.010",
+     "unite": "mol/L",
+     "erreurs": {
+      "U1": "n / 10"
+     }
+    },
+    {
+     "titre": "Concentration du sérum",
+     "question": "En déduire C du sérum.",
+     "nom": "C",
+     "reponse": "10 * CS",
+     "unite": "mol/L",
+     "erreurs": {
+      "F1": "CS"
+     }
+    },
+    {
+     "titre": "Concentration massique",
+     "question": "Calculer Cm(NaCl) du sérum.",
+     "nom": "Cm",
+     "reponse": "C * 58.5",
+     "unite": "g/L",
+     "erreurs": {
+      "C5": "C / 58.5",
+      "F1": "CS * 58.5"
+     }
+    }
+   ],
+   "leurres": [
+    "Diviser par 2 à cause du précipité"
+   ],
+   "question_finale": "Donne directement la concentration massique du sérum en NaCl.",
+   "chiffres_significatifs": 2,
+   "tolerance": 0.02,
+   "correction": "n = 2,00×10⁻² × {=VE/1000} = {=0.02*VE/1000} mol ; C(S) = {=0.002*VE} mol/L ; C = 10 × C(S) = {=0.02*VE} mol/L ; Cm = {=0.02*VE} × 58,5 = {reponse} g/L, à comparer à 9,0 g/L.",
+   "id": "ta-e228"
+  },
+  {
+   "savoir": "ta-tit-exploiter",
+   "competence": "calculer",
+   "type": "enchainement",
+   "sessions": [
+    5,
+    10
+   ],
+   "variables": {
+    "VE": [
+     16.6,
+     18.6,
+     0.1
+    ]
+   },
+   "enonce": "Eau oxygénée (annoncée à 0,89 mol/L) diluée 10 fois : solution S'. On titre 10,0 mL de S' par du permanganate à 2,00×10⁻² mol/L : 2 MnO₄⁻ + 5 H₂O₂ + 6 H⁺ → 2 Mn²⁺ + 5 O₂ + 8 H₂O. VE = {VE} mL.",
+   "etapes": [
+    {
+     "titre": "Permanganate versé",
+     "question": "Calculer n(MnO₄⁻) versé.",
+     "nom": "nM",
+     "reponse": "0.02 * VE / 1000",
+     "unite": "mol",
+     "erreurs": {
+      "U1": "0.02 * VE"
+     }
+    },
+    {
+     "titre": "H₂O₂ titré",
+     "question": "Calculer n(H₂O₂) dans les 10,0 mL.",
+     "nom": "nH",
+     "reponse": "5 / 2 * nM",
+     "unite": "mol",
+     "erreurs": {
+      "A1": "2 / 5 * nM",
+      "A2": "nM"
+     }
+    },
+    {
+     "titre": "Concentration de S'",
+     "question": "Calculer C(S').",
+     "nom": "CS",
+     "reponse": "nH / 0.010",
+     "unite": "mol/L",
+     "erreurs": {
+      "U1": "nH / 10"
+     }
+    },
+    {
+     "titre": "Concentration de l'eau oxygénée",
+     "question": "En déduire C.",
+     "nom": "C",
+     "reponse": "10 * CS",
+     "unite": "mol/L",
+     "erreurs": {
+      "F1": "CS"
+     }
+    }
+   ],
+   "leurres": [
+    "Multiplier par 6 à cause des ions H⁺"
+   ],
+   "question_finale": "Donne directement la concentration de l'eau oxygénée.",
+   "chiffres_significatifs": 3,
+   "tolerance": 0.02,
+   "correction": "n(MnO₄⁻) = {=0.02*VE/1000} mol ; n(H₂O₂) = 5/2 × n(MnO₄⁻) = {=0.05*VE/1000} mol ; C(S') = {=0.005*VE} mol/L ; C = 10 × C(S') = {reponse} mol/L, à comparer à 0,89 mol/L.",
+   "id": "ta-e229"
+  },
+  {
+   "savoir": "ta-tit-exploiter",
+   "competence": "calculer",
+   "type": "enchainement",
+   "sessions": [
+    5,
+    10
+   ],
+   "variables": {
+    "VE": [
+     10.6,
+     12.2,
+     0.1
+    ]
+   },
+   "enonce": "💊 TP : une gélule « Vitamine C 1000 mg, 100 % acide L-ascorbique » est vidée dans une fiole de 100,0 mL. On titre 10,0 mL par de la soude à 5,00×10⁻² mol/L avec de la phénolphtaléine : C₆H₈O₆ + HO⁻ → C₆H₇O₆⁻ + H₂O. VE = {VE} mL. M = 176 g/mol.",
+   "etapes": [
+    {
+     "titre": "Vitamine C titrée",
+     "question": "Calculer n(C₆H₈O₆) dans les 10,0 mL.",
+     "nom": "n",
+     "reponse": "0.05 * VE / 1000",
+     "unite": "mol",
+     "erreurs": {
+      "U1": "0.05 * VE"
+     }
+    },
+    {
+     "titre": "Concentration",
+     "question": "Calculer C de la solution de la fiole.",
+     "nom": "C",
+     "reponse": "n / 0.010",
+     "unite": "mol/L",
+     "erreurs": {
+      "U1": "n / 10"
+     }
+    },
+    {
+     "titre": "Vitamine C de la gélule",
+     "question": "Calculer n dans la fiole de 100,0 mL.",
+     "nom": "nT",
+     "reponse": "C * 0.100",
+     "unite": "mol",
+     "erreurs": {
+      "U1": "C * 100",
+      "V2": "n"
+     }
+    },
+    {
+     "titre": "Masse de vitamine C",
+     "question": "Calculer la masse de vitamine C de la gélule, en mg.",
+     "nom": "m",
+     "reponse": "nT * 176 * 1000",
+     "unite": "mg",
+     "erreurs": {
+      "U1": "nT * 176",
+      "K1": "nT / 176 * 1000"
+     }
+    }
+   ],
+   "leurres": [
+    "Diviser par 2 à cause de la phénolphtaléine"
+   ],
+   "question_finale": "Donne directement la masse de vitamine C d'une gélule, en mg.",
+   "chiffres_significatifs": 3,
+   "tolerance": 0.02,
+   "correction": "n = 5,00×10⁻² × {=VE/1000} = {=0.05*VE/1000} mol ; C = {=0.05*VE/1000} / 10,0×10⁻³ = {=0.005*VE} mol/L ; n(gélule) = {=0.005*VE} × 0,1000 = {=0.0005*VE} mol ; m = {=0.0005*VE} × 176 = {reponse} mg, à comparer à 1000 mg.",
+   "id": "ta-e230"
+  },
+  {
+   "savoir": "ta-tit-exploiter",
+   "competence": "calculer",
+   "type": "enchainement",
+   "sessions": [
+    5,
+    10
+   ],
+   "variables": {
+    "VE": [
+     13.2,
+     14.8,
+     0.1
+    ]
+   },
+   "enonce": "💊 Un comprimé de vitamine C (étiquette : 500 mg) est dissous dans 100,0 mL. On titre 10,0 mL par du diiode à 2,00×10⁻² mol/L avec de l'empois d'amidon : C₆H₈O₆ + I₂ → C₆H₆O₆ + 2 I⁻ + 2 H⁺. Bleu nuit persistant pour VE = {VE} mL. M = 176 g/mol.",
+   "etapes": [
+    {
+     "titre": "Vitamine C titrée",
+     "question": "Calculer n(C₆H₈O₆) dans les 10,0 mL.",
+     "nom": "n",
+     "reponse": "0.02 * VE / 1000",
+     "unite": "mol",
+     "erreurs": {
+      "U1": "0.02 * VE"
+     }
+    },
+    {
+     "titre": "Vitamine C du comprimé",
+     "question": "Calculer n dans le comprimé entier.",
+     "nom": "nT",
+     "reponse": "10 * n",
+     "unite": "mol",
+     "erreurs": {
+      "V2": "n"
+     }
+    },
+    {
+     "titre": "Masse de vitamine C",
+     "question": "Calculer la masse de vitamine C, en mg.",
+     "nom": "m",
+     "reponse": "nT * 176 * 1000",
+     "unite": "mg",
+     "erreurs": {
+      "U1": "nT * 176",
+      "K1": "nT / 176 * 1000"
+     }
+    }
+   ],
+   "leurres": [
+    "Multiplier par 2 à cause des ions I⁻"
+   ],
+   "question_finale": "Donne directement la masse de vitamine C d'un comprimé, en mg.",
+   "chiffres_significatifs": 3,
+   "tolerance": 0.02,
+   "correction": "n = 2,00×10⁻² × {=VE/1000} = {=0.02*VE/1000} mol dans 10,0 mL ; × 10 : {=0.2*VE/1000} mol ; m = {=0.2*VE/1000} × 176 = {reponse} mg, à comparer à 500 mg.",
+   "id": "ta-e231"
+  },
+  {
+   "savoir": "ta-tit-reperage",
+   "competence": "interpreter",
+   "type": "qcm",
+   "sessions": [
+    2,
+    5,
+    10
+   ],
+   "enonce": "💊 TP : la vitamine C est titrée par la soude ; à l'équivalence, le pH vaut environ 8,3. Quel indicateur choisir ? BBT : virage de 6,0 à 7,6 ; phénolphtaléine : de 8,2 à 10,0.",
+   "choix": [
+    {
+     "texte": "La phénolphtaléine",
+     "juste": true
+    },
+    {
+     "texte": "Le BBT"
+    },
+    {
+     "texte": "L'empois d'amidon"
+    }
+   ],
+   "correction": "Le pH à l'équivalence (≈ 8,3) doit être dans la zone de virage : c'est le cas de la phénolphtaléine (8,2 à 10,0), pas du BBT.",
+   "messages": {
+    "faux": "Dans quelle zone de virage se trouve le pH à l'équivalence ?"
+   },
+   "id": "ta-e232"
+  },
+  {
+   "savoir": "ta-tit-reaction",
+   "competence": "interpreter",
+   "type": "qcm",
+   "sessions": [
+    2,
+    5,
+    10
+   ],
+   "enonce": "💊 Pourquoi le TP utilise-t-il une gélule « 100 % acide L-ascorbique » plutôt qu'un comprimé à croquer ?",
+   "choix": [
+    {
+     "texte": "Le comprimé contient de l'ascorbate de sodium, que la soude ne titre pas",
+     "juste": true
+    },
+    {
+     "texte": "Le comprimé se dissout mal dans l'eau"
+    },
+    {
+     "texte": "La gélule contient un indicateur coloré"
+    }
+   ],
+   "correction": "La soude ne titre que l'acide ascorbique. L'ascorbate de sodium des comprimés à croquer n'est pas un acide : il ne serait pas compté.",
+   "id": "ta-e233"
+  }
+ ]
+}
