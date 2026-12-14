@@ -3,7 +3,7 @@
   "parcours": "tst2s",
   "titre": "Vitamines",
   "ordre": 3,
-  "version": 1,
+  "version": 2,
   "pearltrees": "",
   "messages_erreurs": {
     "S1": "Les groupes –OH sont polaires, comme l'eau. Beaucoup de –OH : la molécule va-t-elle vers l'eau ou vers les graisses ?",
@@ -24,14 +24,18 @@
       "titre": "Lire la structure : vitamines liposolubles",
       "nature": "declaratif",
       "partie": "II. Structure et solubilité",
-      "prerequis": []
+      "prerequis": [
+        "pol-zones"
+      ]
     },
     {
       "id": "vit-hydrosoluble",
       "titre": "Lire la structure : vitamines hydrosolubles",
       "nature": "declaratif",
       "partie": "II. Structure et solubilité",
-      "prerequis": []
+      "prerequis": [
+        "pol-zones"
+      ]
     },
     {
       "id": "vit-besoins",

@@ -80,10 +80,26 @@
       "sous_titre": "Dilution d'une solution"
     },
     {
+      "id": "tst2s-polarite",
+      "titre": "Cours général · Polarité des molécules",
+      "ordre": 2.2,
+      "version": 1,
+      "groupe": "cours-general",
+      "sous_titre": "Polarité des molécules"
+    },
+    {
+      "id": "tst2s-lipides",
+      "titre": "Lipides",
+      "ordre": 2.5,
+      "version": 1,
+      "groupe": "theme-3",
+      "sous_titre": "Lipides"
+    },
+    {
       "id": "tst2s-vitamines",
       "titre": "Vitamines",
       "ordre": 3,
-      "version": 1,
+      "version": 2,
       "groupe": "theme-3",
       "sous_titre": "Vitamines"
     },

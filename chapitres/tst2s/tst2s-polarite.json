@@ -1,0 +1,1007 @@
+{
+  "id": "tst2s-polarite",
+  "parcours": "tst2s",
+  "titre": "Cours général · Polarité des molécules",
+  "ordre": 2.2,
+  "version": 1,
+  "pearltrees": "",
+  "messages_erreurs": {
+    "E1": "Le doublet est attiré par l'atome au χ le plus grand. Lequel est-ce ici ?",
+    "E2": "Les deux atomes ont-ils la même électronégativité, ou des valeurs voisines comme C et H ?",
+    "S1": "Polaire va avec l'eau, apolaire avec les graisses. As-tu inversé ?",
+    "Z1": "Repère la zone polaire et la zone apolaire : laquelle est la plus grande ?",
+    "I1": "Qu'est-ce qui fuit l'eau : la tête polaire ou la queue apolaire ?"
+  },
+  "savoirs": [
+    {
+      "id": "pol-liaison",
+      "titre": "Électronégativité et liaison polarisée",
+      "nature": "declaratif",
+      "partie": "I. La liaison polarisée",
+      "prerequis": []
+    },
+    {
+      "id": "pol-molecule",
+      "titre": "Molécule polaire ou apolaire",
+      "nature": "declaratif",
+      "partie": "II. Molécules polaires et apolaires",
+      "prerequis": []
+    },
+    {
+      "id": "pol-zones",
+      "titre": "Zones polaires et apolaires : hydrophile, lipophile, amphiphile",
+      "nature": "declaratif",
+      "partie": "III. Hydrophile, lipophile, amphiphile",
+      "prerequis": []
+    },
+    {
+      "id": "pol-savon",
+      "titre": "Le savon : micelle et action sur les microbes",
+      "nature": "declaratif",
+      "partie": "IV. Le savon",
+      "prerequis": []
+    }
+  ],
+  "competences": [
+    {
+      "id": "restituer",
+      "titre": "Restituer une connaissance",
+      "transversale": false
+    },
+    {
+      "id": "analyser",
+      "titre": "Analyser une structure moléculaire",
+      "transversale": false
+    },
+    {
+      "id": "expliquer",
+      "titre": "Expliquer un phénomène",
+      "transversale": false
+    }
+  ],
+  "cartes_cours": [
+    {
+      "savoir": "pol-liaison",
+      "titre": "La liaison polarisée",
+      "essentiel": "L'électronégativité χ est la tendance d'un atome à [[attirer le doublet liant]]. Si les deux atomes d'une liaison ont des χ [[différents]], le doublet est attiré par le [[plus électronégatif]] : la liaison est polarisée.",
+      "unites": "Le plus électronégatif porte une charge partielle [[δ−]], l'autre [[δ+]]. χ : H 2,20 · C 2,55 · N 3,04 · Cl 3,16 · O 3,44. Liaisons formées : H 1, O 2, N 3, C 4.",
+      "exemple": "H—Cl : χ(Cl) = 3,16 > χ(H) = 2,20 → doublet attiré vers Cl : [[δ− sur Cl]], δ+ sur H. H—H : même χ → [[non polarisée]].",
+      "piege": "Pas de calcul à retenir : on compare seulement les deux χ. C—H et C—C sont considérées comme non polarisées (χ voisins).",
+      "schema": {
+        "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 560 250'>\n<text x='140' y='30' font-family='Arial, sans-serif' font-size='22' font-weight='bold' text-anchor='middle'>H — H</text>\n<text x='420' y='30' font-family='Arial, sans-serif' font-size='22' font-weight='bold' text-anchor='middle'>H — Cl</text>\n<line x1='280' y1='10' x2='280' y2='240' stroke='#999' stroke-dasharray='6,6'/>\n<circle cx='95' cy='110' r='32' fill='#ddd'/><circle cx='185' cy='110' r='32' fill='#ddd'/>\n<text x='95' y='119' font-family='Arial, sans-serif' font-size='26' text-anchor='middle'>H</text><text x='185' y='119' font-family='Arial, sans-serif' font-size='26' text-anchor='middle'>H</text>\n<circle cx='135' cy='110' r='7' fill='#2E86AB'/><circle cx='145' cy='110' r='7' fill='#2E86AB'/>\n<text x='95' y='180' font-family='Arial, sans-serif' font-size='17' text-anchor='middle'>χ = 2,20</text><text x='185' y='180' font-family='Arial, sans-serif' font-size='17' text-anchor='middle'>χ = 2,20</text>\n<text x='140' y='210' font-family='Arial, sans-serif' font-size='17' text-anchor='middle'>doublet partagé à égalité</text>\n<circle cx='370' cy='110' r='30' fill='#ddd'/><circle cx='465' cy='110' r='40' fill='#f6d2c8'/>\n<text x='370' y='119' font-family='Arial, sans-serif' font-size='26' text-anchor='middle'>H</text><text x='465' y='119' font-family='Arial, sans-serif' font-size='26' text-anchor='middle'>Cl</text>\n<circle cx='418' cy='110' r='7' fill='#E07A5F'/><circle cx='428' cy='110' r='7' fill='#E07A5F'/>\n<text x='370' y='68' font-family='Arial, sans-serif' font-size='24' text-anchor='middle' fill='#2E86AB'>δ+</text>\n<text x='465' y='60' font-family='Arial, sans-serif' font-size='24' text-anchor='middle' fill='#E07A5F'>δ−</text>\n<text x='370' y='180' font-family='Arial, sans-serif' font-size='17' text-anchor='middle'>χ = 2,20</text><text x='465' y='180' font-family='Arial, sans-serif' font-size='17' text-anchor='middle'>χ = 3,16</text>\n<text x='420' y='210' font-family='Arial, sans-serif' font-size='17' text-anchor='middle'>doublet attiré vers Cl</text>\n</svg>",
+        "alt": "Liaison H—H, doublet au milieu ; liaison H—Cl, doublet déplacé vers Cl qui porte δ−",
+        "legende": "Le doublet liant se rapproche de l'atome le plus électronégatif.",
+        "masquer_en_partiel": false
+      }
+    },
+    {
+      "savoir": "pol-molecule",
+      "titre": "Molécule polaire, molécule apolaire",
+      "essentiel": "Une molécule qui possède une liaison polarisée (O—H par exemple) est [[polaire]]. Une molécule sans liaison polarisée est [[apolaire]].",
+      "unites": "Polaires : eau H₂O ([[deux liaisons O—H]], molécule coudée), éthanol C₂H₆O. Apolaires : H₂, hexane C₆H₁₄, chaînes des huiles et graisses : [[uniquement C—C et C—H]].",
+      "exemple": "Liaison O—H : χ(O) = 3,44 > χ(H) = 2,20 → doublet attiré par O : [[δ− sur O]], δ+ sur H. L'eau est donc polaire.",
+      "piege": "Une longue chaîne carbonée est apolaire même si elle contient beaucoup d'atomes : seules les liaisons comptent.",
+      "schema": {
+        "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 560 230'>\n<text x='140' y='30' font-family='Arial, sans-serif' font-size='22' font-weight='bold' text-anchor='middle'>Eau : polaire</text>\n<text x='420' y='30' font-family='Arial, sans-serif' font-size='22' font-weight='bold' text-anchor='middle'>Hexane : apolaire</text>\n<line x1='280' y1='10' x2='280' y2='220' stroke='#999' stroke-dasharray='6,6'/>\n<line x1='140' y1='95' x2='85' y2='150' stroke='#E07A5F' stroke-width='8'/><line x1='140' y1='95' x2='195' y2='150' stroke='#E07A5F' stroke-width='8'/>\n<text x='140' y='103' font-family='Arial, sans-serif' font-size='30' text-anchor='middle' font-weight='bold'>O</text>\n<text x='78' y='172' font-family='Arial, sans-serif' font-size='26' text-anchor='middle'>H</text><text x='202' y='172' font-family='Arial, sans-serif' font-size='26' text-anchor='middle'>H</text>\n<text x='140' y='68' font-family='Arial, sans-serif' font-size='22' text-anchor='middle' fill='#E07A5F'>δ−</text>\n<text x='55' y='150' font-family='Arial, sans-serif' font-size='22' fill='#2E86AB'>δ+</text><text x='212' y='150' font-family='Arial, sans-serif' font-size='22' fill='#2E86AB'>δ+</text>\n<text x='140' y='210' font-family='Arial, sans-serif' font-size='16' text-anchor='middle'>2 liaisons O—H polarisées</text>\n<polyline points='325,140 360,110 395,140 430,110 465,140 500,110' fill='none' stroke='#2E86AB' stroke-width='8' stroke-linejoin='round'/>\n<text x='420' y='190' font-family='Arial, sans-serif' font-size='16' text-anchor='middle'>uniquement des liaisons C—C et C—H</text>\n<text x='420' y='212' font-family='Arial, sans-serif' font-size='16' text-anchor='middle'>(χ de C et de H voisins)</text>\n</svg>",
+        "alt": "Molécule d'eau coudée avec δ− sur O et δ+ sur les H ; chaîne de l'hexane en zigzag",
+        "legende": "Corail : polaire. Bleu : apolaire.",
+        "masquer_en_partiel": false
+      }
+    },
+    {
+      "savoir": "pol-zones",
+      "titre": "Hydrophile, lipophile, amphiphile",
+      "essentiel": "Une molécule (ou une zone) polaire se mélange à l'eau : [[hydrophile]]. Apolaire, elle se mélange aux graisses : [[lipophile]] (hydrophobe). Les deux à la fois : [[amphiphile]].",
+      "unites": "On repère la [[zone polaire]] (OH, COOH, COO⁻) et la [[zone apolaire]] (chaîne C—C et C—H), puis on compare leurs [[tailles]] : la plus grande l'emporte.",
+      "exemple": "Acide stéarique CH₃—(CH₂)₁₆—COOH : tête COOH polaire, longue queue apolaire qui [[domine]] → [[lipophile]]. Propan-1-ol : chaîne courte, se mélange bien à l'eau.",
+      "piege": "Avoir un groupe polaire ne suffit pas pour être hydrophile : s'il est petit à côté d'une longue chaîne, la molécule reste lipophile.",
+      "schema": {
+        "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 560 200'><text x='10' y='28' font-family='Arial, sans-serif' font-size='22' font-weight='bold'>Acide stéarique · C₁₈H₃₆O₂</text><g transform='translate(0,40)'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-0 atom-1' d='M 56.9,81.3 L 56.9,95.1 L 34.0,108.4 L 28.0,98.0 Z' style='fill:#2E86AB;fill-rule:evenodd;fill-opacity:1;stroke:#2E86AB;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='bond-1 atom-1 atom-2' d='M 56.9,81.3 L 82.9,96.2 L 82.9,110.0 L 56.9,95.1 Z' style='fill:#2E86AB;fill-rule:evenodd;fill-opacity:1;stroke:#2E86AB;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='bond-2 atom-2 atom-3' d='M 108.8,81.2 L 108.8,95.0 L 82.9,110.0 L 82.9,96.2 Z' style='fill:#2E86AB;fill-rule:evenodd;fill-opacity:1;stroke:#2E86AB;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='bond-3 atom-3 atom-4' d='M 108.8,81.2 L 134.8,96.1 L 134.8,109.9 L 108.8,95.0 Z' style='fill:#2E86AB;fill-rule:evenodd;fill-opacity:1;stroke:#2E86AB;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='bond-4 atom-4 atom-5' d='M 160.7,81.1 L 160.7,94.9 L 134.8,109.9 L 134.8,96.1 Z' style='fill:#2E86AB;fill-rule:evenodd;fill-opacity:1;stroke:#2E86AB;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='bond-5 atom-5 atom-6' d='M 160.7,81.1 L 186.7,96.0 L 186.7,109.8 L 160.7,94.9 Z' style='fill:#2E86AB;fill-rule:evenodd;fill-opacity:1;stroke:#2E86AB;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='bond-6 atom-6 atom-7' d='M 212.6,81.0 L 212.6,94.8 L 186.7,109.8 L 186.7,96.0 Z' style='fill:#2E86AB;fill-rule:evenodd;fill-opacity:1;stroke:#2E86AB;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='bond-7 atom-7 atom-8' d='M 212.6,81.0 L 238.5,95.9 L 238.6,109.7 L 212.6,94.8 Z' style='fill:#2E86AB;fill-rule:evenodd;fill-opacity:1;stroke:#2E86AB;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='bond-8 atom-8 atom-9' d='M 264.5,80.9 L 264.5,94.7 L 238.6,109.7 L 238.5,95.9 Z' style='fill:#2E86AB;fill-rule:evenodd;fill-opacity:1;stroke:#2E86AB;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='bond-9 atom-9 atom-10' d='M 264.5,80.9 L 290.4,95.8 L 290.5,109.6 L 264.5,94.7 Z' style='fill:#2E86AB;fill-rule:evenodd;fill-opacity:1;stroke:#2E86AB;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='bond-10 atom-10 atom-11' d='M 316.3,80.8 L 316.4,94.6 L 290.5,109.6 L 290.4,95.8 Z' style='fill:#2E86AB;fill-rule:evenodd;fill-opacity:1;stroke:#2E86AB;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='bond-11 atom-11 atom-12' d='M 316.3,80.8 L 342.3,95.7 L 342.3,109.5 L 316.4,94.6 Z' style='fill:#2E86AB;fill-rule:evenodd;fill-opacity:1;stroke:#2E86AB;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='bond-12 atom-12 atom-13' d='M 368.2,80.7 L 368.3,94.5 L 342.3,109.5 L 342.3,95.7 Z' style='fill:#2E86AB;fill-rule:evenodd;fill-opacity:1;stroke:#2E86AB;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='bond-13 atom-13 atom-14' d='M 368.2,80.7 L 394.2,95.6 L 394.2,109.4 L 368.3,94.5 Z' style='fill:#2E86AB;fill-rule:evenodd;fill-opacity:1;stroke:#2E86AB;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='bond-14 atom-14 atom-15' d='M 420.1,80.6 L 420.1,94.4 L 394.2,109.4 L 394.2,95.6 Z' style='fill:#2E86AB;fill-rule:evenodd;fill-opacity:1;stroke:#2E86AB;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='bond-15 atom-15 atom-16' d='M 420.1,80.6 L 446.1,95.5 L 446.1,109.3 L 420.1,94.4 Z' style='fill:#2E86AB;fill-rule:evenodd;fill-opacity:1;stroke:#2E86AB;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='bond-16 atom-16 atom-17' d='M 466.0,83.9 L 472.0,87.4 L 472.0,94.3 L 446.1,109.3 L 446.1,95.5 Z' style='fill:#E07A5F;fill-rule:evenodd;fill-opacity:1;stroke:#E07A5F;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='bond-17 atom-17 atom-18' d='M 477.9,57.4 L 478.0,83.9 L 472.0,87.4 L 466.0,83.9 L 466.0,57.4 Z' style='fill:#E07A5F;fill-rule:evenodd;fill-opacity:1;stroke:#E07A5F;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='bond-18 atom-17 atom-19' d='M 478.0,83.9 L 501.0,97.1 L 495.0,107.5 L 472.0,94.3 L 472.0,87.4 Z' style='fill:#E07A5F;fill-rule:evenodd;fill-opacity:1;stroke:#E07A5F;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<ellipse cx='472.0' cy='87.4' rx='13.5' ry='13.5' class='atom-17'  style='fill:#E07A5F;fill-rule:evenodd;stroke:#E07A5F;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<ellipse cx='472.0' cy='57.6' rx='13.5' ry='13.9' class='atom-18'  style='fill:#E07A5F;fill-rule:evenodd;stroke:#E07A5F;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<ellipse cx='506.9' cy='102.4' rx='25.1' ry='13.9' class='atom-19'  style='fill:#E07A5F;fill-rule:evenodd;stroke:#E07A5F;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-0 atom-0 atom-1' d='M 31.0,103.2 L 56.9,88.2' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 56.9,88.2 L 82.9,103.1' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 82.9,103.1 L 108.8,88.1' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 108.8,88.1 L 134.8,103.0' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-4 atom-5' d='M 134.8,103.0 L 160.7,88.0' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-5 atom-5 atom-6' d='M 160.7,88.0 L 186.7,102.9' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-6 atom-6 atom-7' d='M 186.7,102.9 L 212.6,87.9' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-7 atom-7 atom-8' d='M 212.6,87.9 L 238.6,102.8' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-8 atom-8 atom-9' d='M 238.6,102.8 L 264.5,87.8' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-9 atom-9 atom-10' d='M 264.5,87.8 L 290.4,102.7' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-10 atom-10 atom-11' d='M 290.4,102.7 L 316.4,87.7' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-11 atom-11 atom-12' d='M 316.4,87.7 L 342.3,102.6' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-12 atom-12 atom-13' d='M 342.3,102.6 L 368.2,87.6' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-13 atom-13 atom-14' d='M 368.2,87.6 L 394.2,102.5' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-14 atom-14 atom-15' d='M 394.2,102.5 L 420.1,87.5' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-15 atom-15 atom-16' d='M 420.1,87.5 L 446.1,102.4' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-16 atom-16 atom-17' d='M 446.1,102.4 L 472.0,87.4' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-17 atom-17 atom-18' d='M 474.3,88.7 L 474.2,68.3' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-17 atom-17 atom-18' d='M 469.8,88.7 L 469.7,68.4' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-18 atom-17 atom-19' d='M 472.0,87.4 L 488.2,96.7' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path d='M 55.6,88.9 L 56.9,88.2 L 58.2,88.9' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 81.6,102.4 L 82.9,103.1 L 84.2,102.4' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 107.5,88.8 L 108.8,88.1 L 110.1,88.8' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 133.5,102.3 L 134.8,103.0 L 136.1,102.3' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 159.4,88.7 L 160.7,88.0 L 162.0,88.7' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 185.4,102.2 L 186.7,102.9 L 188.0,102.2' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 211.3,88.6 L 212.6,87.9 L 213.9,88.6' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 237.3,102.1 L 238.6,102.8 L 239.9,102.1' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 263.2,88.5 L 264.5,87.8 L 265.8,88.5' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 289.1,102.0 L 290.4,102.7 L 291.7,102.0' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 315.1,88.4 L 316.4,87.7 L 317.7,88.4' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 341.0,101.9 L 342.3,102.6 L 343.6,101.9' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 366.9,88.3 L 368.2,87.6 L 369.5,88.3' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 392.9,101.8 L 394.2,102.5 L 395.5,101.7' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 418.8,88.2 L 420.1,87.5 L 421.4,88.2' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 444.8,101.6 L 446.1,102.4 L 447.4,101.6' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 470.7,88.1 L 472.0,87.4 L 472.8,87.8' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='atom-18' d='M 463.2 57.5\nQ 463.2 52.9, 465.5 50.3\nQ 467.7 47.8, 472.0 47.8\nQ 476.2 47.8, 478.5 50.3\nQ 480.7 52.9, 480.7 57.5\nQ 480.7 62.1, 478.4 64.7\nQ 476.1 67.4, 472.0 67.4\nQ 467.8 67.4, 465.5 64.7\nQ 463.2 62.1, 463.2 57.5\nM 472.0 65.2\nQ 474.9 65.2, 476.4 63.3\nQ 478.0 61.3, 478.0 57.5\nQ 478.0 53.7, 476.4 51.8\nQ 474.9 49.9, 472.0 49.9\nQ 469.0 49.9, 467.5 51.8\nQ 465.9 53.7, 465.9 57.5\nQ 465.9 61.3, 467.5 63.3\nQ 469.0 65.2, 472.0 65.2\n' fill='#000000'/>\n<path class='atom-19' d='M 489.2 102.3\nQ 489.2 97.8, 491.5 95.2\nQ 493.8 92.6, 498.0 92.6\nQ 502.2 92.6, 504.5 95.2\nQ 506.8 97.8, 506.8 102.3\nQ 506.8 107.0, 504.5 109.6\nQ 502.2 112.2, 498.0 112.2\nQ 493.8 112.2, 491.5 109.6\nQ 489.2 107.0, 489.2 102.3\nM 498.0 110.1\nQ 500.9 110.1, 502.5 108.1\nQ 504.1 106.2, 504.1 102.3\nQ 504.1 98.6, 502.5 96.7\nQ 500.9 94.8, 498.0 94.8\nQ 495.1 94.8, 493.5 96.7\nQ 491.9 98.6, 491.9 102.3\nQ 491.9 106.2, 493.5 108.1\nQ 495.1 110.1, 498.0 110.1\n' fill='#000000'/>\n<path class='atom-19' d='M 509.7 92.9\nL 512.3 92.9\nL 512.3 101.0\nL 522.1 101.0\nL 522.1 92.9\nL 524.7 92.9\nL 524.7 111.9\nL 522.1 111.9\nL 522.1 103.1\nL 512.3 103.1\nL 512.3 111.9\nL 509.7 111.9\nL 509.7 92.9\n' fill='#000000'/>\n</g></svg>",
+        "alt": "Formule topologique de l'acide stéarique : groupe COOH en corail, longue chaîne en bleu",
+        "legende": "Corail : zone polaire (COOH). Bleu : zone apolaire.",
+        "masquer_en_partiel": false
+      }
+    },
+    {
+      "savoir": "pol-savon",
+      "titre": "Le savon : micelle et action sur les microbes",
+      "essentiel": "La molécule de savon est [[amphiphile]] : tête [[ion carboxylate COO⁻]] (polaire, hydrophile) et longue queue carbonée (apolaire, lipophile).",
+      "unites": "Dans l'eau, les molécules de savon forment des [[micelles]] : têtes [[vers l'eau]], queues [[à l'intérieur]], où elles emprisonnent les graisses, ensuite rincées.",
+      "exemple": "Sur un microbe : la membrane est une bicouche de molécules amphiphiles. Les queues du savon [[s'y insèrent]], la membrane se désorganise, [[se déchire]] et le microbe est détruit (d'où 20 s de lavage des mains).",
+      "piege": "Dans une micelle, ce sont les queues apolaires qui fuient l'eau : elles sont à l'intérieur, pas à l'extérieur.",
+      "schema": {
+        "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 560 320'><rect x='0' y='0' width='560' height='320' fill='#e8f3fa'/><text x='15' y='30' font-family='Arial, sans-serif' font-size='18'>eau</text><ellipse cx='280' cy='150' rx='38' ry='30' fill='#c9a227' opacity='0.85'/><text x='280' y='156' font-family='Arial, sans-serif' font-size='16' text-anchor='middle'>graisse</text><line x1='375.0' y1='150.0' x2='328.0' y2='150.0' stroke='#2E86AB' stroke-width='5'/><circle cx='375.0' cy='150.0' r='11' fill='#E07A5F'/><line x1='367.8' y1='186.4' x2='324.3' y2='168.4' stroke='#2E86AB' stroke-width='5'/><circle cx='367.8' cy='186.4' r='11' fill='#E07A5F'/><line x1='347.2' y1='217.2' x2='313.9' y2='183.9' stroke='#2E86AB' stroke-width='5'/><circle cx='347.2' cy='217.2' r='11' fill='#E07A5F'/><line x1='316.4' y1='237.8' x2='298.4' y2='194.3' stroke='#2E86AB' stroke-width='5'/><circle cx='316.4' cy='237.8' r='11' fill='#E07A5F'/><line x1='280.0' y1='245.0' x2='280.0' y2='198.0' stroke='#2E86AB' stroke-width='5'/><circle cx='280.0' cy='245.0' r='11' fill='#E07A5F'/><line x1='243.6' y1='237.8' x2='261.6' y2='194.3' stroke='#2E86AB' stroke-width='5'/><circle cx='243.6' cy='237.8' r='11' fill='#E07A5F'/><line x1='212.8' y1='217.2' x2='246.1' y2='183.9' stroke='#2E86AB' stroke-width='5'/><circle cx='212.8' cy='217.2' r='11' fill='#E07A5F'/><line x1='192.2' y1='186.4' x2='235.7' y2='168.4' stroke='#2E86AB' stroke-width='5'/><circle cx='192.2' cy='186.4' r='11' fill='#E07A5F'/><line x1='185.0' y1='150.0' x2='232.0' y2='150.0' stroke='#2E86AB' stroke-width='5'/><circle cx='185.0' cy='150.0' r='11' fill='#E07A5F'/><line x1='192.2' y1='113.6' x2='235.7' y2='131.6' stroke='#2E86AB' stroke-width='5'/><circle cx='192.2' cy='113.6' r='11' fill='#E07A5F'/><line x1='212.8' y1='82.8' x2='246.1' y2='116.1' stroke='#2E86AB' stroke-width='5'/><circle cx='212.8' cy='82.8' r='11' fill='#E07A5F'/><line x1='243.6' y1='62.2' x2='261.6' y2='105.7' stroke='#2E86AB' stroke-width='5'/><circle cx='243.6' cy='62.2' r='11' fill='#E07A5F'/><line x1='280.0' y1='55.0' x2='280.0' y2='102.0' stroke='#2E86AB' stroke-width='5'/><circle cx='280.0' cy='55.0' r='11' fill='#E07A5F'/><line x1='316.4' y1='62.2' x2='298.4' y2='105.7' stroke='#2E86AB' stroke-width='5'/><circle cx='316.4' cy='62.2' r='11' fill='#E07A5F'/><line x1='347.2' y1='82.8' x2='313.9' y2='116.1' stroke='#2E86AB' stroke-width='5'/><circle cx='347.2' cy='82.8' r='11' fill='#E07A5F'/><line x1='367.8' y1='113.6' x2='324.3' y2='131.6' stroke='#2E86AB' stroke-width='5'/><circle cx='367.8' cy='113.6' r='11' fill='#E07A5F'/><circle cx='470' cy='265' r='11' fill='#E07A5F'/><text x='488' y='271' font-family='Arial, sans-serif' font-size='15'>tête polaire</text><line x1='20' y1='280' x2='70' y2='280' stroke='#2E86AB' stroke-width='5'/><text x='80' y='286' font-family='Arial, sans-serif' font-size='15'>queue apolaire</text></svg>",
+        "alt": "Micelle : sphère de molécules de savon, têtes polaires vers l'eau, queues apolaires vers la goutte de graisse au centre",
+        "legende": "Une micelle de savon autour d'une goutte de graisse.",
+        "masquer_en_partiel": true
+      }
+    }
+  ],
+  "cartes": [
+    {
+      "id": "pol-k001",
+      "savoir": "pol-liaison",
+      "competence": "restituer",
+      "recto": "Qu'est-ce que l'électronégativité χ ?",
+      "verso": "La tendance d'un atome à attirer vers lui le doublet liant",
+      "faux": [
+        "La charge électrique portée par un atome",
+        "Le nombre de liaisons qu'un atome peut former"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "pol-k002",
+      "savoir": "pol-liaison",
+      "competence": "restituer",
+      "recto": "Qu'est-ce qu'une liaison covalente ?",
+      "verso": "Un doublet d'électrons mis en commun par deux atomes",
+      "faux": [
+        "Un électron donné par un atome à l'autre",
+        "Deux ions de charges opposées qui s'attirent"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "pol-k003",
+      "savoir": "pol-liaison",
+      "competence": "restituer",
+      "recto": "Nombre de liaisons formées par H, O, N et C ?",
+      "verso": "H : 1 · O : 2 · N : 3 · C : 4",
+      "faux": [
+        "H : 1 · O : 3 · N : 2 · C : 4",
+        "H : 2 · O : 2 · N : 3 · C : 4"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "pol-k004",
+      "savoir": "pol-liaison",
+      "competence": "restituer",
+      "recto": "Qu'est-ce qu'une liaison polarisée ?",
+      "verso": "Une liaison entre deux atomes de χ différents : le doublet est attiré par le plus électronégatif",
+      "faux": [
+        "Une liaison entre deux atomes identiques : le doublet est partagé à égalité",
+        "Une liaison double entre deux atomes de carbone"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "pol-k005",
+      "savoir": "pol-liaison",
+      "competence": "restituer",
+      "recto": "Dans une liaison polarisée, quel atome porte δ− ?",
+      "verso": "Le plus électronégatif",
+      "faux": [
+        "Le moins électronégatif",
+        "Toujours l'atome d'hydrogène"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "pol-k006",
+      "savoir": "pol-liaison",
+      "competence": "analyser",
+      "recto": "Liaison O—H : où est δ− ?",
+      "verso": "Sur O (χ = 3,44 > 2,20)",
+      "faux": [
+        "Sur H (χ = 2,20 < 3,44)",
+        "Nulle part : la liaison n'est pas polarisée"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "pol-k007",
+      "savoir": "pol-liaison",
+      "competence": "analyser",
+      "recto": "La liaison C—H est-elle polarisée ?",
+      "verso": "Non : χ(C) et χ(H) sont voisins",
+      "faux": [
+        "Oui : δ− sur C",
+        "Oui : δ− sur H"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "pol-k008",
+      "savoir": "pol-liaison",
+      "competence": "analyser",
+      "recto": "La liaison H—H est-elle polarisée ?",
+      "verso": "Non : deux atomes identiques, même χ",
+      "faux": [
+        "Oui : δ− sur l'un des deux H",
+        "Oui, comme toutes les liaisons"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "pol-k009",
+      "savoir": "pol-liaison",
+      "competence": "restituer",
+      "recto": "Que représentent δ+ et δ− ?",
+      "verso": "Des charges partielles, plus petites que celles d'un ion",
+      "faux": [
+        "Des charges entières, comme dans un ion",
+        "Le nombre d'électrons de chaque atome"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "pol-k010",
+      "savoir": "pol-liaison",
+      "competence": "restituer",
+      "recto": "Lequel est le plus électronégatif : O, N, C ou H ?",
+      "verso": "O",
+      "faux": [
+        "H",
+        "C"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "pol-k011",
+      "savoir": "pol-molecule",
+      "competence": "restituer",
+      "recto": "Quand une molécule est-elle polaire ?",
+      "verso": "Quand elle possède une liaison polarisée, comme O—H",
+      "faux": [
+        "Quand elle ne contient que des liaisons C—C et C—H",
+        "Quand elle porte une charge entière"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "pol-k012",
+      "savoir": "pol-molecule",
+      "competence": "restituer",
+      "recto": "Quand une molécule est-elle apolaire ?",
+      "verso": "Quand elle ne possède aucune liaison polarisée",
+      "faux": [
+        "Quand elle possède au moins une liaison O—H",
+        "Quand elle contient un atome d'oxygène"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "pol-k013",
+      "savoir": "pol-molecule",
+      "competence": "analyser",
+      "recto": "L'eau H₂O est-elle polaire ?",
+      "verso": "Oui : deux liaisons O—H polarisées, molécule coudée",
+      "faux": [
+        "Non : elle ne contient pas de carbone",
+        "Non : elle ne contient que des liaisons simples"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "pol-k014",
+      "savoir": "pol-molecule",
+      "competence": "analyser",
+      "recto": "L'éthanol C₂H₆O est-il polaire ?",
+      "verso": "Oui : il possède une liaison O—H polarisée",
+      "faux": [
+        "Non : il possède une chaîne carbonée",
+        "Non : C et H ont des χ voisins"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "pol-k015",
+      "savoir": "pol-molecule",
+      "competence": "analyser",
+      "recto": "L'hexane C₆H₁₄ est-il polaire ?",
+      "verso": "Non : uniquement des liaisons C—C et C—H",
+      "faux": [
+        "Oui : il possède 14 liaisons C—H polarisées",
+        "Oui : toute molécule à 6 carbones est polaire"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "pol-k016",
+      "savoir": "pol-molecule",
+      "competence": "restituer",
+      "recto": "Pourquoi les huiles et les graisses sont-elles apolaires ?",
+      "verso": "Leurs longues chaînes n'ont que des liaisons C—C et C—H",
+      "faux": [
+        "Elles contiennent de nombreuses liaisons O—H",
+        "Elles sont liquides à température ambiante"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "pol-k017",
+      "savoir": "pol-zones",
+      "competence": "restituer",
+      "recto": "Que veut dire hydrophile ?",
+      "verso": "Qui se mélange facilement à l'eau (polaire)",
+      "faux": [
+        "Qui se mélange facilement aux graisses (apolaire)",
+        "Qui ne se mélange ni à l'eau ni aux graisses"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "pol-k018",
+      "savoir": "pol-zones",
+      "competence": "restituer",
+      "recto": "Que veut dire lipophile ?",
+      "verso": "Qui se mélange aux graisses, pas à l'eau (apolaire)",
+      "faux": [
+        "Qui se mélange à l'eau, pas aux graisses (polaire)",
+        "Qui se mélange aussi bien à l'eau qu'aux graisses"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "pol-k019",
+      "savoir": "pol-zones",
+      "competence": "restituer",
+      "recto": "Que veut dire amphiphile ?",
+      "verso": "Qui possède à la fois une partie polaire et une partie apolaire",
+      "faux": [
+        "Qui est entièrement polaire",
+        "Qui est entièrement apolaire"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "pol-k020",
+      "savoir": "pol-zones",
+      "competence": "analyser",
+      "recto": "Acide gras : où est la zone polaire ?",
+      "verso": "Le groupe COOH",
+      "faux": [
+        "La longue chaîne carbonée",
+        "Les liaisons C—H du bout de chaîne"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "pol-k021",
+      "savoir": "pol-zones",
+      "competence": "analyser",
+      "recto": "Un acide gras est-il hydrophile ou lipophile ?",
+      "verso": "Lipophile : sa longue zone apolaire domine",
+      "faux": [
+        "Hydrophile : il possède un groupe COOH",
+        "Hydrophile : sa chaîne est très longue"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "pol-k022",
+      "savoir": "pol-zones",
+      "competence": "analyser",
+      "recto": "Pourquoi le propan-1-ol se mélange-t-il bien à l'eau ?",
+      "verso": "Sa chaîne apolaire est courte : le groupe OH pèse beaucoup",
+      "faux": [
+        "Il ne contient aucune liaison polarisée",
+        "Sa chaîne apolaire est très longue"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "pol-k023",
+      "savoir": "pol-zones",
+      "competence": "restituer",
+      "recto": "Avec quoi se mélange une molécule polaire ?",
+      "verso": "Avec l'eau, pas avec les graisses",
+      "faux": [
+        "Avec les graisses, pas avec l'eau",
+        "Avec rien : elle reste seule"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "pol-k024",
+      "savoir": "pol-savon",
+      "competence": "restituer",
+      "recto": "La tête de la molécule de savon ?",
+      "verso": "L'ion carboxylate COO⁻ : polaire, hydrophile",
+      "faux": [
+        "La chaîne carbonée : apolaire, lipophile",
+        "Le groupe OH : apolaire, lipophile"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "pol-k025",
+      "savoir": "pol-savon",
+      "competence": "restituer",
+      "recto": "La queue de la molécule de savon ?",
+      "verso": "Une longue chaîne carbonée : apolaire, lipophile",
+      "faux": [
+        "L'ion carboxylate : polaire, hydrophile",
+        "Une courte chaîne : polaire, hydrophile"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "pol-k026",
+      "savoir": "pol-savon",
+      "competence": "restituer",
+      "recto": "Qu'est-ce qu'une micelle ?",
+      "verso": "Une sphère de molécules de savon : têtes vers l'eau, queues à l'intérieur",
+      "faux": [
+        "Une sphère de molécules de savon : queues vers l'eau, têtes à l'intérieur",
+        "Une goutte de graisse dissoute dans l'eau, sans savon"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "pol-k027",
+      "savoir": "pol-savon",
+      "competence": "restituer",
+      "recto": "Dans une micelle, où sont les graisses ?",
+      "verso": "Au centre, avec les queues apolaires",
+      "faux": [
+        "À l'extérieur, au contact de l'eau",
+        "Dissoutes dans l'eau autour de la micelle"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "pol-k028",
+      "savoir": "pol-savon",
+      "competence": "expliquer",
+      "recto": "Comment le savon détruit-il un microbe ?",
+      "verso": "Ses queues s'insèrent dans la membrane, qui se désorganise et se déchire",
+      "faux": [
+        "Il dissout l'eau contenue dans le microbe",
+        "Il réagit avec l'ADN du microbe"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "pol-k029",
+      "savoir": "pol-savon",
+      "competence": "expliquer",
+      "recto": "Pourquoi le savon peut-il s'insérer dans la membrane d'un microbe ?",
+      "verso": "La membrane est elle-même faite de molécules amphiphiles",
+      "faux": [
+        "La membrane est entièrement polaire",
+        "La membrane ne contient que de l'eau"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "pol-k030",
+      "savoir": "pol-savon",
+      "competence": "expliquer",
+      "recto": "Pourquoi se laver les mains environ 20 secondes ?",
+      "verso": "Pour laisser au savon le temps d'agir sur les microbes",
+      "faux": [
+        "Pour réchauffer l'eau sur la peau",
+        "Pour que le savon devienne polaire"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    }
+  ],
+  "exercices": [
+    {
+      "id": "pol-e001",
+      "savoir": "pol-liaison",
+      "competence": "analyser",
+      "type": "qcm",
+      "sessions": [
+        2,
+        5,
+        10
+      ],
+      "enonce": "Liaison N—H : χ(N) = 3,04 et χ(H) = 2,20. Où sont les charges partielles ?",
+      "choix": [
+        {
+          "texte": "δ− sur N, δ+ sur H",
+          "juste": true
+        },
+        {
+          "texte": "δ− sur H, δ+ sur N",
+          "erreur": "E1"
+        },
+        {
+          "texte": "Aucune : la liaison n'est pas polarisée",
+          "erreur": "E2"
+        },
+        {
+          "texte": "δ− sur les deux atomes",
+          "erreur": "faux"
+        }
+      ],
+      "correction": "N est plus électronégatif que H : il attire le doublet et porte δ−, H porte δ+."
+    },
+    {
+      "id": "pol-e002",
+      "savoir": "pol-liaison",
+      "competence": "analyser",
+      "type": "qcm",
+      "sessions": [
+        2,
+        5,
+        10
+      ],
+      "enonce": "Laquelle de ces liaisons n'est pas polarisée ?",
+      "choix": [
+        {
+          "texte": "C—H",
+          "juste": true
+        },
+        {
+          "texte": "O—H",
+          "erreur": "E2"
+        },
+        {
+          "texte": "H—Cl",
+          "erreur": "E2"
+        },
+        {
+          "texte": "N—H",
+          "erreur": "E2"
+        }
+      ],
+      "correction": "χ(C) = 2,55 et χ(H) = 2,20 sont voisins : on considère C—H non polarisée. Les autres relient des atomes de χ bien différents."
+    },
+    {
+      "id": "pol-e003",
+      "savoir": "pol-liaison",
+      "competence": "analyser",
+      "type": "qcm",
+      "sessions": [
+        2,
+        5,
+        10
+      ],
+      "enonce": "Liaison C—Cl : χ(C) = 2,55 et χ(Cl) = 3,16. Quel atome attire le doublet liant ?",
+      "choix": [
+        {
+          "texte": "Cl, qui porte δ−",
+          "juste": true
+        },
+        {
+          "texte": "C, qui porte δ−",
+          "erreur": "E1"
+        },
+        {
+          "texte": "Aucun : le doublet est partagé à égalité",
+          "erreur": "E2"
+        }
+      ],
+      "correction": "Cl est plus électronégatif que C : le doublet est attiré vers Cl (δ−), C porte δ+."
+    },
+    {
+      "id": "pol-e004",
+      "savoir": "pol-liaison",
+      "competence": "analyser",
+      "type": "qcm",
+      "sessions": [
+        2,
+        5,
+        10
+      ],
+      "enonce": "Liaison Cl—Cl dans le dichlore Cl₂ : est-elle polarisée ?",
+      "choix": [
+        {
+          "texte": "Non : deux atomes identiques, même χ",
+          "juste": true
+        },
+        {
+          "texte": "Oui : δ− sur l'un des deux Cl",
+          "erreur": "E2"
+        },
+        {
+          "texte": "Oui : Cl est très électronégatif",
+          "erreur": "E2"
+        }
+      ],
+      "correction": "Les deux atomes ont la même électronégativité : le doublet est partagé à égalité.",
+      "messages": {
+        "E2": "Les deux atomes sont identiques : l'un peut-il attirer le doublet plus que l'autre ?"
+      }
+    },
+    {
+      "id": "pol-e005",
+      "savoir": "pol-molecule",
+      "competence": "analyser",
+      "type": "qcm",
+      "sessions": [
+        2,
+        5,
+        10
+      ],
+      "enonce": "Laquelle de ces molécules est apolaire ?",
+      "choix": [
+        {
+          "texte": "Hexane C₆H₁₄",
+          "juste": true
+        },
+        {
+          "texte": "Eau H₂O",
+          "erreur": "S1"
+        },
+        {
+          "texte": "Éthanol C₂H₆O",
+          "erreur": "S1"
+        },
+        {
+          "texte": "Méthanol CH₃—OH",
+          "erreur": "S1"
+        }
+      ],
+      "correction": "L'hexane ne contient que des liaisons C—C et C—H, non polarisées. Les trois autres ont une liaison O—H polarisée.",
+      "messages": {
+        "S1": "Cherche une liaison O—H : la molécule choisie en contient-elle une ?"
+      }
+    },
+    {
+      "id": "pol-e006",
+      "savoir": "pol-molecule",
+      "competence": "analyser",
+      "type": "qcm",
+      "sessions": [
+        2,
+        5,
+        10
+      ],
+      "enonce": "Le méthanol CH₃—OH est-il polaire ?",
+      "choix": [
+        {
+          "texte": "Oui : il possède une liaison O—H polarisée",
+          "juste": true
+        },
+        {
+          "texte": "Non : il possède surtout des liaisons C—H",
+          "erreur": "E2"
+        },
+        {
+          "texte": "Non : il est trop petit",
+          "erreur": "faux"
+        }
+      ],
+      "correction": "La liaison O—H est polarisée (δ− sur O) : la molécule est polaire."
+    },
+    {
+      "id": "pol-e007",
+      "savoir": "pol-zones",
+      "competence": "analyser",
+      "type": "qcm",
+      "sessions": [
+        2,
+        5,
+        10
+      ],
+      "enonce": "Acide stéarique CH₃—(CH₂)₁₆—COOH : quelle est sa zone polaire ?",
+      "choix": [
+        {
+          "texte": "Le groupe COOH",
+          "juste": true
+        },
+        {
+          "texte": "La chaîne CH₃—(CH₂)₁₆",
+          "erreur": "S1"
+        },
+        {
+          "texte": "Le groupe CH₃ du bout de chaîne",
+          "erreur": "S1"
+        }
+      ],
+      "correction": "COOH contient des liaisons O—H et C=O polarisées. La chaîne ne contient que C—C et C—H."
+    },
+    {
+      "id": "pol-e008",
+      "savoir": "pol-zones",
+      "competence": "analyser",
+      "type": "qcm",
+      "sessions": [
+        2,
+        5,
+        10
+      ],
+      "enonce": "Une molécule a un grand squelette de C et de H et un seul groupe OH. Elle est :",
+      "choix": [
+        {
+          "texte": "Lipophile : la zone apolaire domine",
+          "juste": true
+        },
+        {
+          "texte": "Hydrophile : elle possède un groupe OH",
+          "erreur": "Z1"
+        },
+        {
+          "texte": "Amphiphile et donc très soluble dans l'eau",
+          "erreur": "Z1"
+        }
+      ],
+      "correction": "Un seul OH, petit à côté d'un grand squelette apolaire : la molécule se mélange aux graisses, pas à l'eau (exemples : cholestérol, vitamine A)."
+    },
+    {
+      "id": "pol-e009",
+      "savoir": "pol-zones",
+      "competence": "analyser",
+      "type": "qcm",
+      "sessions": [
+        2,
+        5,
+        10
+      ],
+      "enonce": "Le glycérol C₃H₈O₃ possède trois groupes OH sur une chaîne de trois carbones. Il est :",
+      "choix": [
+        {
+          "texte": "Hydrophile",
+          "juste": true
+        },
+        {
+          "texte": "Lipophile",
+          "erreur": "S1"
+        },
+        {
+          "texte": "Apolaire",
+          "erreur": "S1"
+        }
+      ],
+      "correction": "Trois groupes OH polaires pour une chaîne très courte : la zone polaire domine, le glycérol se mélange à l'eau."
+    },
+    {
+      "id": "pol-e010",
+      "savoir": "pol-zones",
+      "competence": "analyser",
+      "type": "qcm",
+      "sessions": [
+        2,
+        5,
+        10
+      ],
+      "enonce": "Laquelle de ces espèces est amphiphile ?",
+      "choix": [
+        {
+          "texte": "L'ion stéarate C₁₇H₃₅—COO⁻",
+          "juste": true
+        },
+        {
+          "texte": "L'hexane C₆H₁₄",
+          "erreur": "Z1"
+        },
+        {
+          "texte": "L'eau H₂O",
+          "erreur": "Z1"
+        },
+        {
+          "texte": "Le dihydrogène H₂",
+          "erreur": "Z1"
+        }
+      ],
+      "correction": "L'ion stéarate a une tête polaire (COO⁻) et une longue queue apolaire (C₁₇H₃₅) : il est amphiphile. C'est un savon.",
+      "messages": {
+        "Z1": "Amphiphile : il faut une partie polaire ET une partie apolaire. Ta réponse a-t-elle les deux ?"
+      }
+    },
+    {
+      "id": "pol-e011",
+      "savoir": "pol-savon",
+      "competence": "expliquer",
+      "type": "qcm",
+      "sessions": [
+        2,
+        5,
+        10
+      ],
+      "enonce": "Ion stéarate C₁₇H₃₅—COO⁻ : quelle partie est hydrophile ?",
+      "choix": [
+        {
+          "texte": "COO⁻, chargé et polaire",
+          "juste": true
+        },
+        {
+          "texte": "C₁₇H₃₅, la longue chaîne",
+          "erreur": "S1"
+        },
+        {
+          "texte": "Aucune : le savon est entièrement lipophile",
+          "erreur": "Z1"
+        }
+      ],
+      "correction": "La tête COO⁻ est polaire : hydrophile. La chaîne C₁₇H₃₅ n'a que des liaisons C—C et C—H : hydrophobe (lipophile)."
+    },
+    {
+      "id": "pol-e012",
+      "savoir": "pol-savon",
+      "competence": "expliquer",
+      "type": "qcm",
+      "sessions": [
+        2,
+        5,
+        10
+      ],
+      "enonce": "Dans de l'eau savonneuse, où se retrouve une goutte d'huile ?",
+      "choix": [
+        {
+          "texte": "Au centre d'une micelle, entourée des queues apolaires",
+          "juste": true
+        },
+        {
+          "texte": "À l'extérieur des micelles, entre les têtes",
+          "erreur": "I1"
+        },
+        {
+          "texte": "Dissoute dans l'eau, sans micelle",
+          "erreur": "S1"
+        }
+      ],
+      "correction": "L'huile est apolaire : elle rejoint les queues apolaires au centre de la micelle. Les têtes polaires, à l'extérieur, permettent de rincer l'ensemble."
+    },
+    {
+      "id": "pol-e013",
+      "savoir": "pol-savon",
+      "competence": "expliquer",
+      "type": "qcm",
+      "sessions": [
+        2,
+        5,
+        10
+      ],
+      "enonce": "Dans quel ordre le savon agit-il sur un microbe ?",
+      "choix": [
+        {
+          "texte": "Le savon s'approche, ses queues s'insèrent dans la membrane, la membrane se déchire",
+          "juste": true
+        },
+        {
+          "texte": "La membrane se déchire, puis le savon s'approche et s'insère",
+          "erreur": "faux"
+        },
+        {
+          "texte": "Les têtes polaires s'insèrent au cœur de la membrane, qui durcit",
+          "erreur": "I1"
+        }
+      ],
+      "correction": "Les queues apolaires rejoignent le cœur de la bicouche : la membrane se désorganise, se déchire, et le microbe est détruit."
+    },
+    {
+      "id": "pol-e014",
+      "savoir": "pol-savon",
+      "competence": "expliquer",
+      "type": "qcm",
+      "sessions": [
+        2,
+        5,
+        10
+      ],
+      "enonce": "Pourquoi le cholestérol, comme les graisses, se mélange-t-il mal au sang ?",
+      "choix": [
+        {
+          "texte": "Le sang est aqueux et le cholestérol est surtout apolaire",
+          "juste": true
+        },
+        {
+          "texte": "Le cholestérol est trop polaire",
+          "erreur": "S1"
+        },
+        {
+          "texte": "Le sang ne contient pas d'eau",
+          "erreur": "faux"
+        }
+      ],
+      "correction": "Le sang est un milieu aqueux (polaire) ; le cholestérol a une très grande zone apolaire et un seul OH : il est lipophile."
+    }
+  ]
+}

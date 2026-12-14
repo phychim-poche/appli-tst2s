@@ -1,0 +1,1708 @@
+{
+  "id": "tst2s-lipides",
+  "parcours": "tst2s",
+  "titre": "Lipides",
+  "ordre": 2.5,
+  "version": 1,
+  "pearltrees": "",
+  "messages_erreurs": {
+    "S2": "Chaque double liaison C=C retire combien d'atomes H par rapport à CₙH₂ₙO₂ ?",
+    "H1": "Avec la soude, obtient-on un acide gras (–COOH) ou un ion carboxylate (–COO⁻) ? Et avec l'eau ?",
+    "C4": "n se mesure en mol, m en g : quelle grandeur relie les deux ?",
+    "Q1": "Relis l'équation : 1 triglycéride donne combien de savons ? As-tu utilisé le coefficient ?",
+    "Q2": "1 triglycéride donne 3 savons : y a-t-il plus ou moins de savon que de triglycéride ?",
+    "R1": "Un rendement peut-il dépasser 100 % ? Quelle masse va au numérateur ?",
+    "P1": "Un pourcentage s'applique à quoi, et faut-il multiplier ou diviser par 100 ?",
+    "K3": "Le rapport oméga-6 / oméga-3 : quelle masse va en haut ?",
+    "G1": "Relis le cours : quels acides gras faut-il limiter, lesquels faut-il privilégier ?"
+  },
+  "savoirs": [
+    {
+      "id": "lip-triglyceride",
+      "titre": "Triglycéride : un triester",
+      "nature": "declaratif",
+      "partie": "I. Acides gras et triglycérides",
+      "prerequis": []
+    },
+    {
+      "id": "lip-acides-gras",
+      "titre": "Acides gras saturés et insaturés",
+      "nature": "declaratif",
+      "partie": "I. Acides gras et triglycérides",
+      "prerequis": []
+    },
+    {
+      "id": "lip-reactions",
+      "titre": "Hydrolyse et saponification",
+      "nature": "declaratif",
+      "partie": "II. Hydrolyse et saponification",
+      "prerequis": []
+    },
+    {
+      "id": "lip-bilan",
+      "titre": "Bilan de matière et rendement",
+      "nature": "procedural",
+      "partie": "III. Bilan de matière",
+      "prerequis": [
+        "aa-quantite"
+      ]
+    },
+    {
+      "id": "lip-sante",
+      "titre": "Acides gras et santé",
+      "nature": "declaratif",
+      "partie": "IV. Lipides et santé",
+      "prerequis": []
+    },
+    {
+      "id": "lip-cholesterol",
+      "titre": "Le cholestérol",
+      "nature": "declaratif",
+      "partie": "IV. Lipides et santé",
+      "prerequis": [
+        "pol-zones"
+      ]
+    }
+  ],
+  "competences": [
+    {
+      "id": "restituer",
+      "titre": "Restituer une connaissance",
+      "transversale": false
+    },
+    {
+      "id": "analyser",
+      "titre": "Analyser une structure moléculaire",
+      "transversale": false
+    },
+    {
+      "id": "calculer",
+      "titre": "Effectuer un calcul",
+      "transversale": false
+    },
+    {
+      "id": "extraire",
+      "titre": "Extraire une information d'un document",
+      "transversale": false
+    },
+    {
+      "id": "argumenter",
+      "titre": "Argumenter un choix de santé",
+      "transversale": false
+    }
+  ],
+  "cartes_cours": [
+    {
+      "savoir": "lip-triglyceride",
+      "titre": "Le triglycéride",
+      "essentiel": "Un triglycéride est un [[triester]] du [[glycérol]] et de [[trois acides gras]]. Il se forme par [[estérification]].",
+      "unites": "Groupe caractéristique [[ester –COO–]], présent [[3 fois]]. Environ 97 % des lipides alimentaires sont des triglycérides : ils servent de [[réserve d'énergie]].",
+      "exemple": "Glycérol C₃H₈O₃ + 3 acides stéariques → [[tristéarine C₅₇H₁₁₀O₆]] + [[3 H₂O]].",
+      "piege": "« Tri » compte les groupes ester et les acides gras : il n'y a qu'un seul glycérol.",
+      "schema": {
+        "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 560 330'><rect x='22' y='35' width='80' height='230' rx='35' fill='#f6d2c8'/><line x1='60' y1='85' x2='60' y2='128' stroke='#000' stroke-width='2'/><line x1='60' y1='165' x2='60' y2='208' stroke='#000' stroke-width='2'/><text x='60' y='78' font-family='Arial, sans-serif' font-size='24' text-anchor='middle'>H₂C</text><rect x='118' y='25' width='420' height='72' rx='8' fill='#d6e9f3'/><text x='130' y='78' font-family='Arial, sans-serif' font-size='24'>— O — C — R1</text><text x='207' y='48' font-family='Arial, sans-serif' font-size='22'>O</text><text x='209' y='65' font-family='Arial, sans-serif' font-size='20'>‖</text><text x='310' y='78' font-family='Arial, sans-serif' font-size='17' fill='#2E86AB'>(longue chaîne carbonée)</text><text x='60' y='158' font-family='Arial, sans-serif' font-size='24' text-anchor='middle'>HC</text><rect x='118' y='105' width='420' height='72' rx='8' fill='#d6e9f3'/><text x='130' y='158' font-family='Arial, sans-serif' font-size='24'>— O — C — R2</text><text x='207' y='128' font-family='Arial, sans-serif' font-size='22'>O</text><text x='209' y='145' font-family='Arial, sans-serif' font-size='20'>‖</text><text x='310' y='158' font-family='Arial, sans-serif' font-size='17' fill='#2E86AB'>(longue chaîne carbonée)</text><text x='60' y='238' font-family='Arial, sans-serif' font-size='24' text-anchor='middle'>H₂C</text><rect x='118' y='185' width='420' height='72' rx='8' fill='#d6e9f3'/><text x='130' y='238' font-family='Arial, sans-serif' font-size='24'>— O — C — R3</text><text x='207' y='208' font-family='Arial, sans-serif' font-size='22'>O</text><text x='209' y='225' font-family='Arial, sans-serif' font-size='20'>‖</text><text x='310' y='238' font-family='Arial, sans-serif' font-size='17' fill='#2E86AB'>(longue chaîne carbonée)</text><text x='62' y='300' font-family='Arial, sans-serif' font-size='17' text-anchor='middle' fill='#E07A5F' font-weight='bold'>glycérol</text><text x='330' y='300' font-family='Arial, sans-serif' font-size='17' text-anchor='middle' fill='#2E86AB' font-weight='bold'>3 acides gras (3 groupes ester)</text></svg>",
+        "alt": "Triglycéride : squelette du glycérol en rose relié par trois groupes ester à trois longues chaînes carbonées en bleu",
+        "legende": "Rose : partie glycérol. Bleu : les trois acides gras.",
+        "masquer_en_partiel": false
+      }
+    },
+    {
+      "savoir": "lip-acides-gras",
+      "titre": "Acides gras saturés et insaturés",
+      "essentiel": "Un acide gras est un acide carboxylique (groupe [[carboxyle –COOH]]) à longue chaîne carbonée. [[Saturé]] : uniquement des liaisons C—C simples. [[Insaturé]] : au moins une double liaison [[C=C]].",
+      "unites": "Saturé : formule [[CₙH₂ₙO₂]]. Chaque C=C retire [[2 atomes H]]. Une C=C : mono-insaturé ; plusieurs : poly-insaturé.",
+      "exemple": "Acide oléique C₁₈H₃₄O₂. Saturé, il serait C₁₈H₃₆O₂ : il manque [[2 H]], donc [[1 C=C]] : il est insaturé.",
+      "piege": "On compare le nombre de H à 2 × n (le double du nombre de C), pas à n.",
+      "schema": {
+        "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 560 410'><text x='10' y='28' font-family='Arial, sans-serif' font-size='22' font-weight='bold'>Saturé : acide stéarique C₁₈H₃₆O₂</text><g transform='translate(0,40)'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-0 atom-1' d='M 60.3,66.3 L 60.3,80.1 L 37.3,93.4 L 31.3,83.1 Z' style='fill:#2E86AB;fill-rule:evenodd;fill-opacity:1;stroke:#2E86AB;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='bond-1 atom-1 atom-2' d='M 60.3,66.3 L 86.3,81.2 L 86.3,95.1 L 60.3,80.1 Z' style='fill:#2E86AB;fill-rule:evenodd;fill-opacity:1;stroke:#2E86AB;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='bond-2 atom-2 atom-3' d='M 112.2,66.2 L 112.2,80.0 L 86.3,95.1 L 86.3,81.2 Z' style='fill:#2E86AB;fill-rule:evenodd;fill-opacity:1;stroke:#2E86AB;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='bond-3 atom-3 atom-4' d='M 112.2,66.2 L 138.2,81.1 L 138.3,95.0 L 112.2,80.0 Z' style='fill:#2E86AB;fill-rule:evenodd;fill-opacity:1;stroke:#2E86AB;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='bond-4 atom-4 atom-5' d='M 164.2,66.1 L 164.2,79.9 L 138.3,95.0 L 138.2,81.1 Z' style='fill:#2E86AB;fill-rule:evenodd;fill-opacity:1;stroke:#2E86AB;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='bond-5 atom-5 atom-6' d='M 164.2,66.1 L 190.2,81.0 L 190.2,94.9 L 164.2,79.9 Z' style='fill:#2E86AB;fill-rule:evenodd;fill-opacity:1;stroke:#2E86AB;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='bond-6 atom-6 atom-7' d='M 216.1,66.0 L 216.2,79.8 L 190.2,94.9 L 190.2,81.0 Z' style='fill:#2E86AB;fill-rule:evenodd;fill-opacity:1;stroke:#2E86AB;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='bond-7 atom-7 atom-8' d='M 216.1,66.0 L 242.2,80.9 L 242.2,94.8 L 216.2,79.8 Z' style='fill:#2E86AB;fill-rule:evenodd;fill-opacity:1;stroke:#2E86AB;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='bond-8 atom-8 atom-9' d='M 268.1,65.9 L 268.1,79.7 L 242.2,94.8 L 242.2,80.9 Z' style='fill:#2E86AB;fill-rule:evenodd;fill-opacity:1;stroke:#2E86AB;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='bond-9 atom-9 atom-10' d='M 268.1,65.9 L 294.1,80.8 L 294.1,94.7 L 268.1,79.7 Z' style='fill:#2E86AB;fill-rule:evenodd;fill-opacity:1;stroke:#2E86AB;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='bond-10 atom-10 atom-11' d='M 320.1,65.8 L 320.1,79.6 L 294.1,94.7 L 294.1,80.8 Z' style='fill:#2E86AB;fill-rule:evenodd;fill-opacity:1;stroke:#2E86AB;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='bond-11 atom-11 atom-12' d='M 320.1,65.8 L 346.1,80.7 L 346.1,94.6 L 320.1,79.6 Z' style='fill:#2E86AB;fill-rule:evenodd;fill-opacity:1;stroke:#2E86AB;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='bond-12 atom-12 atom-13' d='M 372.0,65.7 L 372.1,79.5 L 346.1,94.6 L 346.1,80.7 Z' style='fill:#2E86AB;fill-rule:evenodd;fill-opacity:1;stroke:#2E86AB;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='bond-13 atom-13 atom-14' d='M 372.0,65.7 L 398.0,80.6 L 398.1,94.5 L 372.1,79.5 Z' style='fill:#2E86AB;fill-rule:evenodd;fill-opacity:1;stroke:#2E86AB;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='bond-14 atom-14 atom-15' d='M 424.0,65.6 L 424.0,79.4 L 398.1,94.5 L 398.0,80.6 Z' style='fill:#2E86AB;fill-rule:evenodd;fill-opacity:1;stroke:#2E86AB;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='bond-15 atom-15 atom-16' d='M 424.0,65.6 L 450.0,80.5 L 450.0,94.4 L 424.0,79.4 Z' style='fill:#2E86AB;fill-rule:evenodd;fill-opacity:1;stroke:#2E86AB;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='bond-16 atom-16 atom-17' d='M 470.0,68.9 L 476.0,72.4 L 476.0,79.3 L 450.0,94.4 L 450.0,80.5 Z' style='fill:#2E86AB;fill-rule:evenodd;fill-opacity:1;stroke:#2E86AB;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='bond-17 atom-17 atom-18' d='M 481.9,42.4 L 482.0,68.9 L 476.0,72.4 L 470.0,68.9 L 469.9,42.4 Z' style='fill:#2E86AB;fill-rule:evenodd;fill-opacity:1;stroke:#2E86AB;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='bond-18 atom-17 atom-19' d='M 482.0,68.9 L 505.0,82.1 L 499.0,92.5 L 476.0,79.3 L 476.0,72.4 Z' style='fill:#2E86AB;fill-rule:evenodd;fill-opacity:1;stroke:#2E86AB;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='bond-0 atom-0 atom-1' d='M 34.3,88.3 L 60.3,73.2' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 60.3,73.2 L 86.3,88.2' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 86.3,88.2 L 112.2,73.1' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 112.2,73.1 L 138.3,88.1' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-4 atom-5' d='M 138.3,88.1 L 164.2,73.0' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-5 atom-5 atom-6' d='M 164.2,73.0 L 190.2,87.9' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-6 atom-6 atom-7' d='M 190.2,87.9 L 216.2,72.9' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-7 atom-7 atom-8' d='M 216.2,72.9 L 242.2,87.8' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-8 atom-8 atom-9' d='M 242.2,87.8 L 268.1,72.8' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-9 atom-9 atom-10' d='M 268.1,72.8 L 294.1,87.7' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-10 atom-10 atom-11' d='M 294.1,87.7 L 320.1,72.7' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-11 atom-11 atom-12' d='M 320.1,72.7 L 346.1,87.6' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-12 atom-12 atom-13' d='M 346.1,87.6 L 372.0,72.6' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-13 atom-13 atom-14' d='M 372.0,72.6 L 398.1,87.5' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-14 atom-14 atom-15' d='M 398.1,87.5 L 424.0,72.5' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-15 atom-15 atom-16' d='M 424.0,72.5 L 450.0,87.4' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-16 atom-16 atom-17' d='M 450.0,87.4 L 476.0,72.4' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-17 atom-17 atom-18' d='M 478.2,73.7 L 478.2,63.5' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-17 atom-17 atom-18' d='M 478.2,63.5 L 478.2,53.3' style='fill:none;fill-rule:evenodd;stroke:#FF0000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-17 atom-17 atom-18' d='M 473.7,73.7 L 473.7,63.5' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-17 atom-17 atom-18' d='M 473.7,63.5 L 473.7,53.3' style='fill:none;fill-rule:evenodd;stroke:#FF0000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-18 atom-17 atom-19' d='M 476.0,72.4 L 484.1,77.0' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-18 atom-17 atom-19' d='M 484.1,77.0 L 492.2,81.7' style='fill:none;fill-rule:evenodd;stroke:#FF0000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path d='M 59.0,74.0 L 60.3,73.2 L 61.6,74.0' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 85.0,87.4 L 86.3,88.2 L 87.6,87.4' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 110.9,73.9 L 112.2,73.1 L 113.5,73.8' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 136.9,87.3 L 138.3,88.1 L 139.5,87.3' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 162.9,73.7 L 164.2,73.0 L 165.5,73.7' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 188.9,87.2 L 190.2,87.9 L 191.5,87.2' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 214.9,73.6 L 216.2,72.9 L 217.5,73.6' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 240.9,87.1 L 242.2,87.8 L 243.5,87.1' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 266.8,73.5 L 268.1,72.8 L 269.4,73.5' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 292.8,87.0 L 294.1,87.7 L 295.4,87.0' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 318.8,73.4 L 320.1,72.7 L 321.4,73.4' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 344.8,86.9 L 346.1,87.6 L 347.4,86.9' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 370.7,73.3 L 372.0,72.6 L 373.3,73.3' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 396.8,86.8 L 398.1,87.5 L 399.3,86.8' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 422.7,73.2 L 424.0,72.5 L 425.3,73.2' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 448.7,86.7 L 450.0,87.4 L 451.3,86.7' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 474.7,73.1 L 476.0,72.4 L 476.4,72.6' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='atom-18' d='M 467.1 42.4\nQ 467.1 37.8, 469.4 35.3\nQ 471.7 32.7, 475.9 32.7\nQ 480.1 32.7, 482.4 35.3\nQ 484.7 37.8, 484.7 42.4\nQ 484.7 47.1, 482.4 49.7\nQ 480.1 52.3, 475.9 52.3\nQ 471.7 52.3, 469.4 49.7\nQ 467.1 47.1, 467.1 42.4\nM 475.9 50.2\nQ 478.8 50.2, 480.4 48.2\nQ 482.0 46.3, 482.0 42.4\nQ 482.0 38.7, 480.4 36.8\nQ 478.8 34.9, 475.9 34.9\nQ 473.0 34.9, 471.4 36.8\nQ 469.8 38.7, 469.8 42.4\nQ 469.8 46.3, 471.4 48.2\nQ 473.0 50.2, 475.9 50.2\n' fill='#FF0000'/>\n<path class='atom-19' d='M 493.2 87.4\nQ 493.2 82.8, 495.5 80.2\nQ 497.7 77.7, 502.0 77.7\nQ 506.2 77.7, 508.5 80.2\nQ 510.8 82.8, 510.8 87.4\nQ 510.8 92.0, 508.5 94.7\nQ 506.2 97.3, 502.0 97.3\nQ 497.8 97.3, 495.5 94.7\nQ 493.2 92.0, 493.2 87.4\nM 502.0 95.1\nQ 504.9 95.1, 506.5 93.2\nQ 508.1 91.2, 508.1 87.4\nQ 508.1 83.6, 506.5 81.7\nQ 504.9 79.8, 502.0 79.8\nQ 499.1 79.8, 497.5 81.7\nQ 495.9 83.6, 495.9 87.4\nQ 495.9 91.2, 497.5 93.2\nQ 499.1 95.1, 502.0 95.1\n' fill='#FF0000'/>\n<path class='atom-19' d='M 513.7 77.9\nL 516.3 77.9\nL 516.3 86.0\nL 526.1 86.0\nL 526.1 77.9\nL 528.7 77.9\nL 528.7 97.0\nL 526.1 97.0\nL 526.1 88.2\nL 516.3 88.2\nL 516.3 97.0\nL 513.7 97.0\nL 513.7 77.9\n' fill='#FF0000'/>\n</g><g transform='translate(0,175)'><text x='10' y='28' font-family='Arial, sans-serif' font-size='22' font-weight='bold'>Insaturé : acide oléique C₁₈H₃₄O₂ (1 C=C)</text><g transform='translate(0,40)'>\n<!-- END OF HEADER -->\n<path class='bond-0 atom-0 atom-1' d='M 403.7,163.7 L 420.1,173.1 L 415.8,180.5 L 395.2,168.6 Z' style='fill:#2E86AB;fill-rule:evenodd;fill-opacity:1;stroke:#2E86AB;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='bond-1 atom-1 atom-2' d='M 403.8,142.3 L 403.7,163.7 L 395.2,168.6 L 395.2,147.2 Z' style='fill:#2E86AB;fill-rule:evenodd;fill-opacity:1;stroke:#2E86AB;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='bond-2 atom-2 atom-3' d='M 385.3,131.6 L 403.8,142.3 L 395.2,147.2 L 376.8,136.5 Z' style='fill:#2E86AB;fill-rule:evenodd;fill-opacity:1;stroke:#2E86AB;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='bond-3 atom-3 atom-4' d='M 385.4,110.3 L 385.3,131.6 L 376.8,136.5 L 376.8,115.2 Z' style='fill:#2E86AB;fill-rule:evenodd;fill-opacity:1;stroke:#2E86AB;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='bond-4 atom-4 atom-5' d='M 366.9,99.6 L 385.4,110.3 L 376.8,115.2 L 358.4,104.5 Z' style='fill:#2E86AB;fill-rule:evenodd;fill-opacity:1;stroke:#2E86AB;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='bond-5 atom-5 atom-6' d='M 367.0,78.3 L 366.9,99.6 L 358.4,104.5 L 358.4,83.2 Z' style='fill:#2E86AB;fill-rule:evenodd;fill-opacity:1;stroke:#2E86AB;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='bond-6 atom-6 atom-7' d='M 348.5,67.6 L 367.0,78.3 L 358.4,83.2 L 340.0,72.5 Z' style='fill:#2E86AB;fill-rule:evenodd;fill-opacity:1;stroke:#2E86AB;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='bond-7 atom-7 atom-8' d='M 348.6,46.2 L 348.5,67.6 L 340.0,72.5 L 340.0,51.2 Z' style='fill:#2E86AB;fill-rule:evenodd;fill-opacity:1;stroke:#2E86AB;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='bond-8 atom-8 atom-9' d='M 325.9,33.1 L 348.6,46.2 L 340.0,51.2 L 325.8,42.9 Z' style='fill:#E07A5F;fill-rule:evenodd;fill-opacity:1;stroke:#E07A5F;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='bond-9 atom-9 atom-10' d='M 325.9,33.1 L 325.8,42.9 L 307.4,53.6 L 307.4,43.7 Z' style='fill:#2E86AB;fill-rule:evenodd;fill-opacity:1;stroke:#2E86AB;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='bond-10 atom-10 atom-11' d='M 288.9,33.0 L 307.4,43.7 L 307.4,53.6 L 288.9,42.8 Z' style='fill:#2E86AB;fill-rule:evenodd;fill-opacity:1;stroke:#2E86AB;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='bond-11 atom-11 atom-12' d='M 288.9,33.0 L 288.9,42.8 L 270.4,53.5 L 270.4,43.6 Z' style='fill:#2E86AB;fill-rule:evenodd;fill-opacity:1;stroke:#2E86AB;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='bond-12 atom-12 atom-13' d='M 252.0,32.9 L 270.4,43.6 L 270.4,53.5 L 252.0,42.8 Z' style='fill:#2E86AB;fill-rule:evenodd;fill-opacity:1;stroke:#2E86AB;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='bond-13 atom-13 atom-14' d='M 252.0,32.9 L 252.0,42.8 L 233.5,53.4 L 233.5,43.5 Z' style='fill:#2E86AB;fill-rule:evenodd;fill-opacity:1;stroke:#2E86AB;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='bond-14 atom-14 atom-15' d='M 215.0,32.8 L 233.5,43.5 L 233.5,53.4 L 215.0,42.7 Z' style='fill:#2E86AB;fill-rule:evenodd;fill-opacity:1;stroke:#2E86AB;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='bond-15 atom-15 atom-16' d='M 215.0,32.8 L 215.0,42.7 L 196.5,53.3 L 196.5,43.5 Z' style='fill:#2E86AB;fill-rule:evenodd;fill-opacity:1;stroke:#2E86AB;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='bond-16 atom-16 atom-17' d='M 182.4,35.2 L 196.5,43.5 L 196.5,53.3 L 178.1,42.6 L 178.1,37.7 Z' style='fill:#2E86AB;fill-rule:evenodd;fill-opacity:1;stroke:#2E86AB;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='bond-17 atom-17 atom-18' d='M 173.9,16.4 L 182.4,16.4 L 182.4,35.2 L 178.1,37.7 L 173.8,35.2 Z' style='fill:#2E86AB;fill-rule:evenodd;fill-opacity:1;stroke:#2E86AB;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='bond-18 atom-17 atom-19' d='M 173.8,35.2 L 178.1,37.7 L 178.1,42.6 L 161.7,52.0 L 157.5,44.6 Z' style='fill:#2E86AB;fill-rule:evenodd;fill-opacity:1;stroke:#2E86AB;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='bond-0 atom-0 atom-1' d='M 417.9,176.8 L 399.5,166.1' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-1 atom-1 atom-2' d='M 399.5,166.1 L 399.5,144.8' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-2 atom-2 atom-3' d='M 399.5,144.8 L 381.1,134.1' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-3 atom-3 atom-4' d='M 381.1,134.1 L 381.1,112.8' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-4 atom-4 atom-5' d='M 381.1,112.8 L 362.7,102.1' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-5 atom-5 atom-6' d='M 362.7,102.1 L 362.7,80.7' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-6 atom-6 atom-7' d='M 362.7,80.7 L 344.3,70.0' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-7 atom-7 atom-8' d='M 344.3,70.0 L 344.3,48.7' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-8 atom-8 atom-9' d='M 344.3,48.7 L 325.9,38.0' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-8 atom-8 atom-9' d='M 341.1,50.5 L 325.8,41.7' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-9 atom-9 atom-10' d='M 325.9,38.0 L 307.4,48.6' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-10 atom-10 atom-11' d='M 307.4,48.6 L 288.9,37.9' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-11 atom-11 atom-12' d='M 288.9,37.9 L 270.4,48.5' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-12 atom-12 atom-13' d='M 270.4,48.5 L 252.0,37.8' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-13 atom-13 atom-14' d='M 252.0,37.8 L 233.5,48.5' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-14 atom-14 atom-15' d='M 233.5,48.5 L 215.0,37.8' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-15 atom-15 atom-16' d='M 215.0,37.8 L 196.5,48.4' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-16 atom-16 atom-17' d='M 196.5,48.4 L 178.1,37.7' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-17 atom-17 atom-18' d='M 179.7,38.6 L 179.7,31.4' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-17 atom-17 atom-18' d='M 179.7,31.4 L 179.7,24.2' style='fill:none;fill-rule:evenodd;stroke:#FF0000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-17 atom-17 atom-18' d='M 176.5,38.6 L 176.5,31.4' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-17 atom-17 atom-18' d='M 176.5,31.4 L 176.5,24.2' style='fill:none;fill-rule:evenodd;stroke:#FF0000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-18 atom-17 atom-19' d='M 178.1,37.7 L 172.3,41.0' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path class='bond-18 atom-17 atom-19' d='M 172.3,41.0 L 166.5,44.3' style='fill:none;fill-rule:evenodd;stroke:#FF0000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />\n<path d='M 400.4,166.6 L 399.5,166.1 L 399.5,165.0' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 399.5,145.8 L 399.5,144.8 L 398.6,144.2' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 382.0,134.6 L 381.1,134.1 L 381.1,133.0' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 381.1,113.8 L 381.1,112.8 L 380.2,112.2' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 363.6,102.6 L 362.7,102.1 L 362.7,101.0' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 362.7,81.8 L 362.7,80.7 L 361.8,80.2' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 345.2,70.6 L 344.3,70.0 L 344.3,69.0' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 344.3,49.8 L 344.3,48.7 L 343.4,48.2' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 326.8,38.5 L 325.9,38.0 L 324.9,38.5' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 308.3,48.1 L 307.4,48.6 L 306.4,48.1' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 289.8,38.5 L 288.9,37.9 L 288.0,38.5' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 271.3,48.0 L 270.4,48.5 L 269.5,48.0' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 252.9,38.4 L 252.0,37.8 L 251.0,38.4' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 234.4,47.9 L 233.5,48.5 L 232.6,47.9' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 216.0,38.3 L 215.0,37.8 L 214.1,38.3' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 197.5,47.9 L 196.5,48.4 L 195.6,47.9' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path d='M 179.0,38.2 L 178.1,37.7 L 177.8,37.9' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />\n<path class='atom-18' d='M 171.9 16.4\nQ 171.9 13.1, 173.5 11.3\nQ 175.1 9.5, 178.1 9.5\nQ 181.1 9.5, 182.8 11.3\nQ 184.4 13.1, 184.4 16.4\nQ 184.4 19.7, 182.7 21.6\nQ 181.1 23.5, 178.1 23.5\nQ 175.1 23.5, 173.5 21.6\nQ 171.9 19.7, 171.9 16.4\nM 178.1 21.9\nQ 180.2 21.9, 181.3 20.5\nQ 182.5 19.1, 182.5 16.4\nQ 182.5 13.7, 181.3 12.4\nQ 180.2 11.0, 178.1 11.0\nQ 176.1 11.0, 174.9 12.4\nQ 173.8 13.7, 173.8 16.4\nQ 173.8 19.2, 174.9 20.5\nQ 176.1 21.9, 178.1 21.9\n' fill='#FF0000'/>\n<path class='atom-19' d='M 139.9 41.6\nL 141.8 41.6\nL 141.8 47.4\nL 148.7 47.4\nL 148.7 41.6\nL 150.6 41.6\nL 150.6 55.2\nL 148.7 55.2\nL 148.7 48.9\nL 141.8 48.9\nL 141.8 55.2\nL 139.9 55.2\nL 139.9 41.6\n' fill='#FF0000'/>\n<path class='atom-19' d='M 153.4 48.4\nQ 153.4 45.1, 155.0 43.3\nQ 156.6 41.5, 159.6 41.5\nQ 162.6 41.5, 164.2 43.3\nQ 165.8 45.1, 165.8 48.4\nQ 165.8 51.7, 164.2 53.6\nQ 162.6 55.4, 159.6 55.4\nQ 156.6 55.4, 155.0 53.6\nQ 153.4 51.7, 153.4 48.4\nM 159.6 53.9\nQ 161.7 53.9, 162.8 52.5\nQ 163.9 51.1, 163.9 48.4\nQ 163.9 45.7, 162.8 44.4\nQ 161.7 43.0, 159.6 43.0\nQ 157.5 43.0, 156.4 44.3\nQ 155.3 45.7, 155.3 48.4\nQ 155.3 51.1, 156.4 52.5\nQ 157.5 53.9, 159.6 53.9\n' fill='#FF0000'/>\n</g></g></svg>",
+        "alt": "Acide stéarique, chaîne sans double liaison ; acide oléique, une double liaison C=C en corail au milieu de la chaîne",
+        "legende": "La double liaison C=C de l'acide oléique est en corail.",
+        "masquer_en_partiel": false
+      }
+    },
+    {
+      "savoir": "lip-reactions",
+      "titre": "Hydrolyse et saponification",
+      "essentiel": "Les deux réactions cassent les [[trois groupes ester]] du triglycéride et libèrent le [[glycérol]]. Elles diffèrent par le réactif : l'[[eau]] pour l'hydrolyse, une [[base forte]] (soude, potasse) pour la saponification.",
+      "unites": "Hydrolyse : on obtient [[3 acides gras R—COOH]] ; réaction [[limitée]] (⇌), inverse de l'estérification. Saponification : on obtient [[3 ions carboxylate R—COO⁻]], le savon ; réaction [[totale]] (→), à chaud au reflux.",
+      "exemple": "Tristéarine + 3 (Na⁺ + HO⁻) → glycérol C₃H₈O₃ + [[3 (Na⁺ + C₁₇H₃₅—COO⁻)]] : le stéarate de sodium, un savon.",
+      "piege": "Le savon n'est pas un acide gras : c'est un ion carboxylate (COO⁻, sans H). On le fabrique à partir d'un corps gras (triglycérides), pas d'un acide gras.",
+      "schema": {
+        "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 500'><rect x='5' y='5' width='470' height='100' rx='10' fill='#d6e9f3'/><text x='15' y='30' font-family='Arial, sans-serif' font-size='19' font-weight='bold' fill='#2E86AB'>Hydrolyse</text><text x='240' y='60' font-family='Arial, sans-serif' font-size='19' text-anchor='middle'>triglycéride + 3 H₂O</text><text x='240' y='88' font-family='Arial, sans-serif' font-size='19' text-anchor='middle'>⇌ glycérol + 3 acides gras</text><rect x='5' y='115' width='470' height='100' rx='10' fill='#f6d2c8'/><text x='15' y='140' font-family='Arial, sans-serif' font-size='19' font-weight='bold' fill='#E07A5F'>Saponification</text><text x='240' y='170' font-family='Arial, sans-serif' font-size='19' text-anchor='middle'>triglycéride + 3 (Na⁺ + HO⁻)</text><text x='240' y='198' font-family='Arial, sans-serif' font-size='19' text-anchor='middle'>→ glycérol + 3 (Na⁺ + R—COO⁻)</text><rect x='5' y='230' width='110' height='46' fill='#eee' stroke='#555' stroke-width='1.5'/><text x='60.0' y='258.9' font-family='Arial, sans-serif' font-size='17' text-anchor='middle' fill='#000'></text><rect x='115' y='230' width='180' height='46' fill='#d6e9f3' stroke='#555' stroke-width='1.5'/><text x='205.0' y='258.9' font-family='Arial, sans-serif' font-size='17' text-anchor='middle' fill='#000' font-weight='bold'>Hydrolyse</text><rect x='295' y='230' width='180' height='46' fill='#f6d2c8' stroke='#555' stroke-width='1.5'/><text x='385.0' y='258.9' font-family='Arial, sans-serif' font-size='17' text-anchor='middle' fill='#000' font-weight='bold'>Saponification</text><rect x='5' y='276' width='110' height='62' fill='#eee' stroke='#555' stroke-width='1.5'/><text x='60.0' y='302.8' font-family='Arial, sans-serif' font-size='17' text-anchor='middle' fill='#000' font-weight='bold'>Réactif</text><text x='60.0' y='323.1' font-family='Arial, sans-serif' font-size='17' text-anchor='middle' fill='#000' font-weight='bold'>avec le TG</text><rect x='115' y='276' width='180' height='62' fill='#fff' stroke='#555' stroke-width='1.5'/><text x='205.0' y='312.9' font-family='Arial, sans-serif' font-size='17' text-anchor='middle' fill='#000'>eau H₂O</text><rect x='295' y='276' width='180' height='62' fill='#fff' stroke='#555' stroke-width='1.5'/><text x='385.0' y='302.8' font-family='Arial, sans-serif' font-size='17' text-anchor='middle' fill='#000'>base forte</text><text x='385.0' y='323.1' font-family='Arial, sans-serif' font-size='17' text-anchor='middle' fill='#000'>(soude, potasse)</text><rect x='5' y='338' width='110' height='62' fill='#eee' stroke='#555' stroke-width='1.5'/><text x='60.0' y='364.8' font-family='Arial, sans-serif' font-size='17' text-anchor='middle' fill='#000' font-weight='bold'>Produit</text><text x='60.0' y='385.1' font-family='Arial, sans-serif' font-size='17' text-anchor='middle' fill='#000' font-weight='bold'>(+ glycérol)</text><rect x='115' y='338' width='180' height='62' fill='#fff' stroke='#555' stroke-width='1.5'/><text x='205.0' y='364.8' font-family='Arial, sans-serif' font-size='17' text-anchor='middle' fill='#000'>3 acides gras</text><text x='205.0' y='385.1' font-family='Arial, sans-serif' font-size='17' text-anchor='middle' fill='#000'>R—COOH</text><rect x='295' y='338' width='180' height='62' fill='#fff' stroke='#555' stroke-width='1.5'/><text x='385.0' y='364.8' font-family='Arial, sans-serif' font-size='17' text-anchor='middle' fill='#000'>3 ions carboxylate</text><text x='385.0' y='385.1' font-family='Arial, sans-serif' font-size='17' text-anchor='middle' fill='#000'>R—COO⁻ : le savon</text><rect x='5' y='400' width='110' height='62' fill='#eee' stroke='#555' stroke-width='1.5'/><text x='60.0' y='436.9' font-family='Arial, sans-serif' font-size='17' text-anchor='middle' fill='#000' font-weight='bold'>Réaction</text><rect x='115' y='400' width='180' height='62' fill='#fff' stroke='#555' stroke-width='1.5'/><text x='205.0' y='426.8' font-family='Arial, sans-serif' font-size='17' text-anchor='middle' fill='#000'>limitée (⇌),</text><text x='205.0' y='447.1' font-family='Arial, sans-serif' font-size='17' text-anchor='middle' fill='#000'>lente</text><rect x='295' y='400' width='180' height='62' fill='#fff' stroke='#555' stroke-width='1.5'/><text x='385.0' y='426.8' font-family='Arial, sans-serif' font-size='17' text-anchor='middle' fill='#000'>totale (→),</text><text x='385.0' y='447.1' font-family='Arial, sans-serif' font-size='17' text-anchor='middle' fill='#000'>à chaud, au reflux</text></svg>",
+        "alt": "Équations de l'hydrolyse et de la saponification d'un triglycéride, puis tableau comparant réactif, produits et type de réaction",
+        "legende": "Même point de départ, le triglycéride ; réactif et produits différents.",
+        "masquer_en_partiel": true
+      }
+    },
+    {
+      "savoir": "lip-bilan",
+      "titre": "Bilan de matière et rendement",
+      "essentiel": "n = [[m / M]]. D'après l'équation : n(savon) = [[3 × n(triglycéride)]] ; n(NaOH) consommée = 3 × n(triglycéride) ; n(glycérol) = [[n(triglycéride)]].",
+      "unites": "Réactif limitant : le plus petit rapport [[n ÷ coefficient]] ; il est entièrement consommé. Rendement : η = [[m(obtenue) / m(théorique) × 100]], toujours [[≤ 100 %]].",
+      "exemple": "Dans le tableau, la tristéarine est limitante : [[0,030 mol]] de savon, soit [[9,18 g]]. On obtient 7,5 g : η = 7,5 / 9,18 × 100 = [[82 %]].",
+      "piege": "Le coefficient 3 s'applique aux quantités de matière (mol), jamais directement aux masses.",
+      "schema": {
+        "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 340'><text x='240' y='26' font-family='Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold'>8,9 g de tristéarine + 1,5 g de soude</text><rect x='5' y='45' width='78' height='52' fill='#eee' stroke='#555' stroke-width='1.5'/><text x='44.0' y='76.6' font-family='Arial, sans-serif' font-size='16' text-anchor='middle' fill='#000' font-weight='bold'></text><rect x='83' y='45' width='98' height='52' fill='#d6e9f3' stroke='#555' stroke-width='1.5'/><text x='132.0' y='76.6' font-family='Arial, sans-serif' font-size='16' text-anchor='middle' fill='#000' font-weight='bold'>tristéarine</text><rect x='181' y='45' width='98' height='52' fill='#d6e9f3' stroke='#555' stroke-width='1.5'/><text x='230.0' y='76.6' font-family='Arial, sans-serif' font-size='16' text-anchor='middle' fill='#000' font-weight='bold'>3 NaOH</text><rect x='279' y='45' width='98' height='52' fill='#f6d2c8' stroke='#555' stroke-width='1.5'/><text x='328.0' y='76.6' font-family='Arial, sans-serif' font-size='16' text-anchor='middle' fill='#000' font-weight='bold'>3 savon</text><rect x='377' y='45' width='98' height='52' fill='#f6d2c8' stroke='#555' stroke-width='1.5'/><text x='426.0' y='76.6' font-family='Arial, sans-serif' font-size='16' text-anchor='middle' fill='#000' font-weight='bold'>glycérol</text><rect x='5' y='97' width='78' height='70' fill='#eee' stroke='#555' stroke-width='1.5'/><text x='44.0' y='137.6' font-family='Arial, sans-serif' font-size='16' text-anchor='middle' fill='#000' font-weight='bold'>Initial</text><rect x='83' y='97' width='98' height='70' fill='#fff' stroke='#555' stroke-width='1.5'/><text x='132.0' y='137.6' font-family='Arial, sans-serif' font-size='16' text-anchor='middle' fill='#000'>0,010</text><rect x='181' y='97' width='98' height='70' fill='#fff' stroke='#555' stroke-width='1.5'/><text x='230.0' y='137.6' font-family='Arial, sans-serif' font-size='16' text-anchor='middle' fill='#000'>0,0375</text><rect x='279' y='97' width='98' height='70' fill='#fff' stroke='#555' stroke-width='1.5'/><text x='328.0' y='137.6' font-family='Arial, sans-serif' font-size='16' text-anchor='middle' fill='#000'>0</text><rect x='377' y='97' width='98' height='70' fill='#fff' stroke='#555' stroke-width='1.5'/><text x='426.0' y='137.6' font-family='Arial, sans-serif' font-size='16' text-anchor='middle' fill='#000'>0</text><rect x='5' y='167' width='78' height='70' fill='#eee' stroke='#555' stroke-width='1.5'/><text x='44.0' y='207.6' font-family='Arial, sans-serif' font-size='16' text-anchor='middle' fill='#000' font-weight='bold'>Final</text><rect x='83' y='167' width='98' height='70' fill='#fde2d8' stroke='#555' stroke-width='1.5'/><text x='132.0' y='206.9' font-family='Arial, sans-serif' font-size='14' text-anchor='middle' fill='#000'>0</text><rect x='181' y='167' width='98' height='70' fill='#fff' stroke='#555' stroke-width='1.5'/><text x='230.0' y='198.5' font-family='Arial, sans-serif' font-size='14' text-anchor='middle' fill='#000'>0,0375 − 0,030</text><text x='230.0' y='215.3' font-family='Arial, sans-serif' font-size='14' text-anchor='middle' fill='#000'>= 0,0075</text><rect x='279' y='167' width='98' height='70' fill='#fff' stroke='#555' stroke-width='1.5'/><text x='328.0' y='198.5' font-family='Arial, sans-serif' font-size='14' text-anchor='middle' fill='#000'>3 × 0,010</text><text x='328.0' y='215.3' font-family='Arial, sans-serif' font-size='14' text-anchor='middle' fill='#000'>= 0,030</text><rect x='377' y='167' width='98' height='70' fill='#fff' stroke='#555' stroke-width='1.5'/><text x='426.0' y='206.9' font-family='Arial, sans-serif' font-size='14' text-anchor='middle' fill='#000'>0,010</text><text x='8' y='262' font-family='Arial, sans-serif' font-size='17'>Quantités en mol. Limitant : la tristéarine</text><text x='8' y='286' font-family='Arial, sans-serif' font-size='17'>(0,010 / 1 = 0,010 &lt; 0,0375 / 3 = 0,0125)</text><text x='8' y='317' font-family='Arial, sans-serif' font-size='18' font-weight='bold'>m(savon) = 0,030 × 306 = 9,18 g</text></svg>",
+        "alt": "Tableau d'avancement simplifié de la saponification de 0,010 mol de tristéarine par 0,0375 mol de soude : état initial et état final",
+        "legende": "Tableau simplifié : état initial, état final (quantités en mol).",
+        "masquer_en_partiel": true
+      }
+    },
+    {
+      "savoir": "lip-sante",
+      "titre": "Acides gras et santé",
+      "essentiel": "À limiter : acides gras [[saturés]] (graisses animales, huile de palme, coprah) et [[trans]] (matières grasses hydrogénées des viennoiseries et biscuits). À privilégier : acides gras [[insaturés]] (oméga-9, oméga-6, oméga-3).",
+      "unites": "Deux acides gras sont [[indispensables]] : l'acide linoléique (oméga-6) et l'acide alpha-linolénique (oméga-3). Le corps ne sait pas les fabriquer : l'[[alimentation]] doit les apporter. Rapport oméga-6 / oméga-3 conseillé : [[5 au maximum]].",
+      "exemple": "Huile de palme : 43,5 g d'acide palmitique ([[saturé]]) pour 100 g et seulement 0,2 g d'oméga-3 → à [[limiter]]. Huile de colza, noix, poissons gras → riches en [[oméga-3]].",
+      "piege": "Un régime sans aucune graisse est déconseillé : certains acides gras sont indispensables.",
+      "schema": {
+        "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 560 560'><rect x='5' y='5' width='550' height='175' rx='10' fill='#fbe1e3'/><text x='15' y='29' font-family='Arial, sans-serif' font-size='17' font-weight='bold' fill='#B23A48'>À limiter : saturés et trans</text><text x='60' y='75' font-size='32' text-anchor='middle'>🥩</text><text x='60' y='97' font-family='Arial, sans-serif' font-size='13' text-anchor='middle'>viande</text><text x='168' y='75' font-size='32' text-anchor='middle'>🧈</text><text x='168' y='97' font-family='Arial, sans-serif' font-size='13' text-anchor='middle'>beurre</text><text x='276' y='75' font-size='32' text-anchor='middle'>🧀</text><text x='276' y='97' font-family='Arial, sans-serif' font-size='13' text-anchor='middle'>fromage</text><text x='384' y='75' font-size='32' text-anchor='middle'>🌴</text><text x='384' y='97' font-family='Arial, sans-serif' font-size='13' text-anchor='middle'>huile de palme</text><text x='492' y='75' font-size='32' text-anchor='middle'>🥥</text><text x='492' y='97' font-family='Arial, sans-serif' font-size='13' text-anchor='middle'>coprah</text><text x='60' y='141' font-size='32' text-anchor='middle'>🥐</text><text x='60' y='163' font-family='Arial, sans-serif' font-size='13' text-anchor='middle'>viennoiseries</text><text x='168' y='141' font-size='32' text-anchor='middle'>🍪</text><text x='168' y='163' font-family='Arial, sans-serif' font-size='13' text-anchor='middle'>biscuits</text><text x='276' y='141' font-size='32' text-anchor='middle'>🍰</text><text x='276' y='163' font-family='Arial, sans-serif' font-size='13' text-anchor='middle'>pâtisseries</text><rect x='5' y='190' width='550' height='110' rx='10' fill='#e3f2e0'/><text x='15' y='214' font-family='Arial, sans-serif' font-size='17' font-weight='bold' fill='#3B7D3B'>Oméga-9 (mono-insaturés)</text><text x='60' y='260' font-size='32' text-anchor='middle'>🫒</text><text x='60' y='282' font-family='Arial, sans-serif' font-size='13' text-anchor='middle'>huile d'olive</text><text x='168' y='260' font-size='32' text-anchor='middle'>🥑</text><text x='168' y='282' font-family='Arial, sans-serif' font-size='13' text-anchor='middle'>avocat</text><text x='276' y='260' font-size='32' text-anchor='middle'>🥜</text><text x='276' y='282' font-family='Arial, sans-serif' font-size='13' text-anchor='middle'>arachide</text><text x='384' y='260' font-size='32' text-anchor='middle'>🌰</text><text x='384' y='282' font-family='Arial, sans-serif' font-size='13' text-anchor='middle'>noisette</text><rect x='5' y='310' width='550' height='110' rx='10' fill='#e3f2e0'/><text x='15' y='334' font-family='Arial, sans-serif' font-size='17' font-weight='bold' fill='#3B7D3B'>Oméga-6 (indispensable : acide linoléique)</text><text x='60' y='380' font-size='32' text-anchor='middle'>🌻</text><text x='60' y='402' font-family='Arial, sans-serif' font-size='13' text-anchor='middle'>tournesol</text><text x='168' y='380' font-size='32' text-anchor='middle'>🌽</text><text x='168' y='402' font-family='Arial, sans-serif' font-size='13' text-anchor='middle'>maïs</text><text x='276' y='380' font-size='32' text-anchor='middle'>🫘</text><text x='276' y='402' font-family='Arial, sans-serif' font-size='13' text-anchor='middle'>soja</text><text x='384' y='380' font-size='32' text-anchor='middle'>🐔</text><text x='384' y='402' font-family='Arial, sans-serif' font-size='13' text-anchor='middle'>volaille</text><rect x='5' y='430' width='550' height='125' rx='10' fill='#e3f2e0'/><text x='15' y='454' font-family='Arial, sans-serif' font-size='17' font-weight='bold' fill='#3B7D3B'>Oméga-3 (indispensable : acide alpha-linolénique)</text><text x='60' y='500' font-size='32' text-anchor='middle'>🌼</text><text x='60' y='522' font-family='Arial, sans-serif' font-size='13' text-anchor='middle'>colza</text><text x='168' y='500' font-size='32' text-anchor='middle'>🌾</text><text x='168' y='522' font-family='Arial, sans-serif' font-size='13' text-anchor='middle'>lin</text><text x='276' y='500' font-size='32' text-anchor='middle'>🥬</text><text x='276' y='522' font-family='Arial, sans-serif' font-size='13' text-anchor='middle'>légumes verts</text><text x='384' y='500' font-size='32' text-anchor='middle'>🐟</text><text x='384' y='522' font-family='Arial, sans-serif' font-size='13' text-anchor='middle'>poissons gras</text><text x='492' y='500' font-size='32' text-anchor='middle'>🌰</text><text x='492' y='522' font-family='Arial, sans-serif' font-size='13' text-anchor='middle'>noix</text></svg>",
+        "alt": "Aliments classés : à limiter (viande, beurre, fromage, huile de palme, coprah, viennoiseries, biscuits, pâtisseries), sources d'oméga-9, d'oméga-6 et d'oméga-3",
+        "legende": "Rouge : à limiter. Vert : à privilégier.",
+        "masquer_en_partiel": false
+      }
+    },
+    {
+      "savoir": "lip-cholesterol",
+      "titre": "Le cholestérol : LDL et HDL",
+      "essentiel": "Le cholestérol est transporté dans le sang par des [[lipoprotéines]]. [[LDL]] : du [[foie vers les cellules]] ; en excès, il se dépose sur les artères (« mauvais cholestérol »). [[HDL]] : des [[tissus vers le foie]], il ramène l'excès (« bon cholestérol »).",
+      "unites": "Pourquoi un transporteur ? Le cholestérol C₂₇H₄₆O est un [[stérol]] (un lipide, [[pas un acide gras]]) : quatre cycles et une chaîne apolaires, un seul OH. Il est [[lipophile]] et ne se mélange pas au sang, milieu aqueux.",
+      "exemple": "Il n'y a qu'[[un seul cholestérol]] : c'est le transporteur (LDL ou HDL) qui change. Rôles : constituant des [[membranes]] cellulaires, point de départ de plusieurs [[hormones]].",
+      "piege": "« Bon » et « mauvais » cholestérol sont des raccourcis : c'est la même molécule. Un excès de LDL favorise les maladies cardiovasculaires.",
+      "schema": {
+        "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 560 330'>\n<defs><marker id='fl' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='context-stroke'/></marker>\n<marker id='fr' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#B23A48'/></marker>\n<marker id='fg' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#3B7D3B'/></marker></defs>\n<rect x='10' y='95' width='130' height='110' rx='20' fill='#f1d7c4'/><text x='75' y='158' font-family='Arial, sans-serif' font-size='20' text-anchor='middle' font-weight='bold'>FOIE</text>\n<rect x='420' y='95' width='130' height='110' rx='20' fill='#e6e6f5'/><text x='485' y='150' font-family='Arial, sans-serif' font-size='17' text-anchor='middle' font-weight='bold'>CELLULES</text><text x='485' y='172' font-family='Arial, sans-serif' font-size='14' text-anchor='middle'>(tissus)</text>\n<path d='M145,110 C230,40 330,40 415,110' fill='none' stroke='#B23A48' stroke-width='6' marker-end='url(#fr)'/>\n<rect x='225' y='22' width='110' height='40' rx='20' fill='#B23A48'/><text x='280' y='50' font-family='Arial, sans-serif' font-size='22' text-anchor='middle' fill='#fff' font-weight='bold'>LDL</text>\n<path d='M415,190 C330,260 230,260 145,190' fill='none' stroke='#3B7D3B' stroke-width='6' marker-end='url(#fg)'/>\n<rect x='225' y='236' width='110' height='40' rx='20' fill='#3B7D3B'/><text x='280' y='264' font-family='Arial, sans-serif' font-size='22' text-anchor='middle' fill='#fff' font-weight='bold'>HDL</text>\n<text x='280' y='130' font-family='Arial, sans-serif' font-size='15' text-anchor='middle' fill='#B23A48'>en excès : dépôts sur les artères</text>\n<text x='280' y='148' font-family='Arial, sans-serif' font-size='15' text-anchor='middle' fill='#B23A48'>« mauvais cholestérol »</text>\n<text x='280' y='172' font-family='Arial, sans-serif' font-size='15' text-anchor='middle' fill='#3B7D3B'>ramène l'excès vers le foie</text>\n<text x='280' y='190' font-family='Arial, sans-serif' font-size='15' text-anchor='middle' fill='#3B7D3B'>« bon cholestérol »</text>\n<text x='280' y='315' font-family='Arial, sans-serif' font-size='16' text-anchor='middle' font-weight='bold'>Une seule molécule de cholestérol, deux transporteurs</text>\n</svg>",
+        "alt": "Schéma : les LDL emmènent le cholestérol du foie vers les cellules, les HDL ramènent l'excès des tissus vers le foie",
+        "legende": "LDL et HDL : deux transporteurs du même cholestérol.",
+        "masquer_en_partiel": false
+      }
+    }
+  ],
+  "cartes": [
+    {
+      "id": "lip-k001",
+      "savoir": "lip-triglyceride",
+      "competence": "restituer",
+      "recto": "Qu'est-ce qu'un triglycéride ?",
+      "verso": "Un triester du glycérol et de trois acides gras",
+      "faux": [
+        "Un triacide formé de trois glycérols",
+        "Un acide gras à trois doubles liaisons"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "lip-k002",
+      "savoir": "lip-triglyceride",
+      "competence": "restituer",
+      "recto": "Quel groupe caractéristique est présent trois fois dans un triglycéride ?",
+      "verso": "Le groupe ester –COO–",
+      "faux": [
+        "Le groupe carboxyle –COOH",
+        "Le groupe hydroxyle –OH"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "lip-k003",
+      "savoir": "lip-triglyceride",
+      "competence": "restituer",
+      "recto": "Quelle réaction forme un triglycéride ?",
+      "verso": "L'estérification du glycérol par trois acides gras",
+      "faux": [
+        "La saponification du glycérol par la soude",
+        "L'hydrolyse de trois acides gras"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "lip-k004",
+      "savoir": "lip-triglyceride",
+      "competence": "restituer",
+      "recto": "Combien de glycérols dans un triglycéride ?",
+      "verso": "Un seul",
+      "faux": [
+        "Trois",
+        "Deux"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "lip-k005",
+      "savoir": "lip-triglyceride",
+      "competence": "restituer",
+      "recto": "Rôle principal des triglycérides dans l'organisme ?",
+      "verso": "Constituer une réserve d'énergie",
+      "faux": [
+        "Transporter le dioxygène",
+        "Fabriquer les protéines"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "lip-k006",
+      "savoir": "lip-triglyceride",
+      "competence": "restituer",
+      "recto": "Formule brute du glycérol ?",
+      "verso": "C₃H₈O₃",
+      "faux": [
+        "C₃H₆O₃",
+        "C₃H₈O"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "lip-k007",
+      "savoir": "lip-triglyceride",
+      "competence": "restituer",
+      "recto": "Part des triglycérides dans les lipides alimentaires ?",
+      "verso": "Environ 97 %",
+      "faux": [
+        "Environ 10 %",
+        "Environ 50 %"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "lip-k008",
+      "savoir": "lip-acides-gras",
+      "competence": "restituer",
+      "recto": "Qu'est-ce qu'un acide gras saturé ?",
+      "verso": "Un acide gras sans double liaison C=C",
+      "faux": [
+        "Un acide gras avec au moins une double liaison C=C",
+        "Un acide gras à chaîne cyclique"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "lip-k009",
+      "savoir": "lip-acides-gras",
+      "competence": "restituer",
+      "recto": "Qu'est-ce qu'un acide gras insaturé ?",
+      "verso": "Un acide gras avec au moins une double liaison C=C",
+      "faux": [
+        "Un acide gras sans double liaison C=C",
+        "Un acide gras sans groupe COOH"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "lip-k010",
+      "savoir": "lip-acides-gras",
+      "competence": "restituer",
+      "recto": "Formule générale d'un acide gras saturé ?",
+      "verso": "CₙH₂ₙO₂",
+      "faux": [
+        "CₙH₂ₙ₊₂O₂",
+        "CₙHₙO₂"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "lip-k011",
+      "savoir": "lip-acides-gras",
+      "competence": "restituer",
+      "recto": "Groupe caractéristique et famille d'un acide gras ?",
+      "verso": "Carboxyle –COOH : acide carboxylique",
+      "faux": [
+        "Ester –COO– : ester",
+        "Hydroxyle –OH : alcool"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "lip-k012",
+      "savoir": "lip-acides-gras",
+      "competence": "analyser",
+      "recto": "C₁₈H₃₆O₂ (acide stéarique) : saturé ?",
+      "verso": "Oui : 36 = 2 × 18",
+      "faux": [
+        "Non : il lui manque 2 H",
+        "Non : 36 n'est pas égal à 18"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "lip-k013",
+      "savoir": "lip-acides-gras",
+      "competence": "analyser",
+      "recto": "C₁₈H₃₄O₂ (acide oléique) : combien de C=C ?",
+      "verso": "Une : il manque 2 H par rapport à C₁₈H₃₆O₂",
+      "faux": [
+        "Deux : il manque 2 H par rapport à C₁₈H₃₆O₂",
+        "Aucune : il est saturé"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "lip-k014",
+      "savoir": "lip-acides-gras",
+      "competence": "restituer",
+      "recto": "Un acide gras mono-insaturé possède…",
+      "verso": "Une seule double liaison C=C",
+      "faux": [
+        "Plusieurs doubles liaisons C=C",
+        "Aucune double liaison C=C"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "lip-k015",
+      "savoir": "lip-acides-gras",
+      "competence": "restituer",
+      "recto": "Un acide gras poly-insaturé possède…",
+      "verso": "Plusieurs doubles liaisons C=C",
+      "faux": [
+        "Une seule double liaison C=C",
+        "Aucune double liaison C=C"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "lip-k016",
+      "savoir": "lip-reactions",
+      "competence": "restituer",
+      "recto": "Réactifs de l'hydrolyse d'un triglycéride ?",
+      "verso": "Le triglycéride et l'eau",
+      "faux": [
+        "Le triglycéride et la soude",
+        "Le glycérol et les acides gras"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "lip-k017",
+      "savoir": "lip-reactions",
+      "competence": "restituer",
+      "recto": "Produits de l'hydrolyse d'un triglycéride ?",
+      "verso": "Le glycérol et trois acides gras",
+      "faux": [
+        "Le glycérol et trois ions carboxylate (savon)",
+        "Un triglycéride et trois molécules d'eau"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "lip-k018",
+      "savoir": "lip-reactions",
+      "competence": "restituer",
+      "recto": "Hydrolyse et estérification ?",
+      "verso": "Deux réactions inverses l'une de l'autre",
+      "faux": [
+        "Deux noms de la même réaction",
+        "Deux réactions qui fabriquent du savon"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "lip-k019",
+      "savoir": "lip-reactions",
+      "competence": "restituer",
+      "recto": "Réactifs de la saponification ?",
+      "verso": "Un triglycéride et une base forte (soude ou potasse)",
+      "faux": [
+        "Un acide gras et de l'eau",
+        "Du glycérol et de la soude"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "lip-k020",
+      "savoir": "lip-reactions",
+      "competence": "restituer",
+      "recto": "Produits de la saponification ?",
+      "verso": "Le glycérol et trois ions carboxylate (le savon)",
+      "faux": [
+        "Le glycérol et trois acides gras",
+        "Un triglycéride et de l'eau"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "lip-k021",
+      "savoir": "lip-reactions",
+      "competence": "restituer",
+      "recto": "Deux différences entre hydrolyse et saponification ?",
+      "verso": "Le réactif (eau / base forte) et le produit (acides gras / ions carboxylate)",
+      "faux": [
+        "La température seulement",
+        "Le glycérol : seule l'hydrolyse en produit"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "lip-k022",
+      "savoir": "lip-reactions",
+      "competence": "restituer",
+      "recto": "Quel montage pour la saponification à chaud ?",
+      "verso": "Un chauffage à reflux",
+      "faux": [
+        "Une distillation simple",
+        "Une filtration sous vide"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "lip-k023",
+      "savoir": "lip-reactions",
+      "competence": "restituer",
+      "recto": "Que veut dire « savon surgras » ?",
+      "verso": "Un peu moins de soude que nécessaire : il reste des triglycérides intacts",
+      "faux": [
+        "Trop de soude : il reste de la soude dans le savon",
+        "Du glycérol ajouté après la fabrication"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "lip-k024",
+      "savoir": "lip-bilan",
+      "competence": "restituer",
+      "recto": "Relation entre n, m et M ?",
+      "verso": "n = m / M",
+      "faux": [
+        "n = M / m",
+        "n = m × M"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "lip-k025",
+      "savoir": "lip-bilan",
+      "competence": "restituer",
+      "recto": "n(savon) en fonction de n(triglycéride) ?",
+      "verso": "n(savon) = 3 × n(triglycéride)",
+      "faux": [
+        "n(savon) = n(triglycéride) / 3",
+        "n(savon) = n(triglycéride)"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "lip-k026",
+      "savoir": "lip-bilan",
+      "competence": "restituer",
+      "recto": "n(glycérol) formé par la saponification ?",
+      "verso": "n(glycérol) = n(triglycéride)",
+      "faux": [
+        "n(glycérol) = 3 × n(triglycéride)",
+        "n(glycérol) = n(triglycéride) / 3"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "lip-k027",
+      "savoir": "lip-bilan",
+      "competence": "restituer",
+      "recto": "Formule du rendement ?",
+      "verso": "η = m(obtenue) / m(théorique) × 100",
+      "faux": [
+        "η = m(théorique) / m(obtenue) × 100",
+        "η = m(obtenue) × m(théorique)"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "lip-k028",
+      "savoir": "lip-bilan",
+      "competence": "restituer",
+      "recto": "Un rendement peut-il dépasser 100 % ?",
+      "verso": "Non : si on trouve plus, le savon est humide ou il y a une erreur",
+      "faux": [
+        "Oui, avec un excès de soude",
+        "Oui, si on chauffe plus longtemps"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "lip-k029",
+      "savoir": "lip-bilan",
+      "competence": "restituer",
+      "recto": "Comment repérer le réactif limitant ?",
+      "verso": "Le plus petit rapport n ÷ coefficient",
+      "faux": [
+        "La plus petite masse pesée",
+        "Le plus petit coefficient de l'équation"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "lip-k030",
+      "savoir": "lip-bilan",
+      "competence": "restituer",
+      "recto": "Pourquoi un excès de soude au TP ?",
+      "verso": "Pour que tout le corps gras réagisse : le triglycéride est limitant",
+      "faux": [
+        "Pour dépasser la masse théorique de savon",
+        "Pour que la soude soit le réactif limitant"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "lip-k031",
+      "savoir": "lip-sante",
+      "competence": "restituer",
+      "recto": "Quels acides gras faut-il limiter ?",
+      "verso": "Les saturés et les trans",
+      "faux": [
+        "Les oméga-3 et les oméga-6",
+        "Les mono-insaturés (oméga-9)"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "lip-k032",
+      "savoir": "lip-sante",
+      "competence": "restituer",
+      "recto": "Les deux acides gras indispensables ?",
+      "verso": "Acide linoléique (oméga-6) et acide alpha-linolénique (oméga-3)",
+      "faux": [
+        "Acide stéarique et acide palmitique (saturés)",
+        "Acide oléique (oméga-9) et acide stéarique"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "lip-k033",
+      "savoir": "lip-sante",
+      "competence": "restituer",
+      "recto": "Que veut dire « acide gras indispensable » ?",
+      "verso": "Le corps ne sait pas le fabriquer : l'alimentation doit l'apporter",
+      "faux": [
+        "Il est fabriqué en grande quantité par le foie",
+        "Il faut l'éviter le plus possible"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "lip-k034",
+      "savoir": "lip-sante",
+      "competence": "restituer",
+      "recto": "Rapport oméga-6 / oméga-3 conseillé ?",
+      "verso": "5 au maximum",
+      "faux": [
+        "18 au minimum",
+        "40 environ"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "lip-k035",
+      "savoir": "lip-sante",
+      "competence": "restituer",
+      "recto": "Où trouver des oméga-3 ?",
+      "verso": "Huiles de colza et de lin, noix, poissons gras",
+      "faux": [
+        "Beurre et viande rouge",
+        "Huile de palme et coprah"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "lip-k036",
+      "savoir": "lip-sante",
+      "competence": "restituer",
+      "recto": "L'huile d'olive est surtout riche en…",
+      "verso": "Oméga-9 (mono-insaturés)",
+      "faux": [
+        "Acides gras saturés",
+        "Acides gras trans"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "lip-k037",
+      "savoir": "lip-sante",
+      "competence": "argumenter",
+      "recto": "Un régime sans aucune graisse, c'est conseillé ?",
+      "verso": "Non : certains acides gras sont indispensables",
+      "faux": [
+        "Oui : toutes les graisses sont mauvaises",
+        "Oui, pour faire baisser le cholestérol"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "lip-k038",
+      "savoir": "lip-cholesterol",
+      "competence": "restituer",
+      "recto": "Le cholestérol est-il un acide gras ?",
+      "verso": "Non : c'est un stérol, un lipide sans groupe COOH",
+      "faux": [
+        "Oui, un acide gras saturé",
+        "Oui, un acide gras insaturé"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "lip-k039",
+      "savoir": "lip-cholesterol",
+      "competence": "analyser",
+      "recto": "Pourquoi le cholestérol est-il lipophile ?",
+      "verso": "Grande zone apolaire (4 cycles et une chaîne) et un seul OH",
+      "faux": [
+        "Il ne possède aucune liaison polarisée",
+        "Il possède trois groupes OH"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "lip-k040",
+      "savoir": "lip-cholesterol",
+      "competence": "restituer",
+      "recto": "Comment le cholestérol circule-t-il dans le sang ?",
+      "verso": "Dans des lipoprotéines (LDL, HDL)",
+      "faux": [
+        "Dissous seul dans le plasma",
+        "Fixé sur les globules rouges"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "lip-k041",
+      "savoir": "lip-cholesterol",
+      "competence": "restituer",
+      "recto": "Rôle des LDL ?",
+      "verso": "Emmener le cholestérol du foie vers les cellules",
+      "faux": [
+        "Ramener le cholestérol des tissus vers le foie",
+        "Détruire le cholestérol en excès"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "lip-k042",
+      "savoir": "lip-cholesterol",
+      "competence": "restituer",
+      "recto": "Rôle des HDL ?",
+      "verso": "Ramener le cholestérol en excès des tissus vers le foie",
+      "faux": [
+        "Emmener le cholestérol du foie vers les cellules",
+        "Déposer le cholestérol sur les artères"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "lip-k043",
+      "savoir": "lip-cholesterol",
+      "competence": "restituer",
+      "recto": "Existe-t-il un bon et un mauvais cholestérol ?",
+      "verso": "Non : une seule molécule ; c'est le transporteur qui change",
+      "faux": [
+        "Oui : deux molécules différentes",
+        "Oui : l'un est saturé, l'autre insaturé"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "lip-k044",
+      "savoir": "lip-cholesterol",
+      "competence": "restituer",
+      "recto": "Rôles du cholestérol dans l'organisme ?",
+      "verso": "Constituant des membranes, point de départ d'hormones",
+      "faux": [
+        "Principale réserve d'énergie",
+        "Transport du dioxygène"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    }
+  ],
+  "exercices": [
+    {
+      "savoir": "lip-triglyceride",
+      "competence": "analyser",
+      "type": "qcm",
+      "sessions": [
+        2,
+        5,
+        10
+      ],
+      "enonce": "Dans la formule d'un triglycéride, d'où vient l'enchaînement CH₂—CH—CH₂ relié aux trois atomes O ?",
+      "choix": [
+        {
+          "texte": "Du glycérol",
+          "juste": true
+        },
+        {
+          "texte": "Des acides gras",
+          "erreur": "faux"
+        },
+        {
+          "texte": "De la soude",
+          "erreur": "faux"
+        },
+        {
+          "texte": "De l'eau",
+          "erreur": "faux"
+        }
+      ],
+      "correction": "Le squelette CH₂—CH—CH₂ vient du glycérol C₃H₈O₃ ; les trois chaînes R—CO— viennent des acides gras.",
+      "id": "lip-e001"
+    },
+    {
+      "savoir": "lip-acides-gras",
+      "competence": "analyser",
+      "type": "qcm",
+      "sessions": [
+        2,
+        5,
+        10
+      ],
+      "enonce": "L'acide palmitique a pour formule C₁₆H₃₂O₂. Il est :",
+      "choix": [
+        {
+          "texte": "Saturé",
+          "juste": true
+        },
+        {
+          "texte": "Mono-insaturé",
+          "erreur": "S2"
+        },
+        {
+          "texte": "Poly-insaturé",
+          "erreur": "S2"
+        }
+      ],
+      "correction": "Saturé : CₙH₂ₙO₂. Pour n = 16 : 2 × 16 = 32 H. C'est bien C₁₆H₃₂O₂.",
+      "id": "lip-e002"
+    },
+    {
+      "savoir": "lip-acides-gras",
+      "competence": "analyser",
+      "type": "numerique",
+      "sessions": [
+        5,
+        10
+      ],
+      "variables": {
+        "n": [
+          14,
+          22,
+          2
+        ],
+        "d": [
+          1,
+          3,
+          1
+        ]
+      },
+      "enonce": "Un acide gras a pour formule C{n}H{=2*n-2*d}O₂. Combien de doubles liaisons C=C possède-t-il ?",
+      "reponse": "d",
+      "erreurs": {
+        "S2": "2*d"
+      },
+      "correction": "Saturé, il aurait 2 × {n} = {=2*n} H. Il en a {=2*n-2*d} : il manque {=2*d} H. Chaque C=C retire 2 H : {reponse} double(s) liaison(s).",
+      "id": "lip-e003"
+    },
+    {
+      "savoir": "lip-acides-gras",
+      "competence": "analyser",
+      "type": "qcm",
+      "sessions": [
+        2,
+        5,
+        10
+      ],
+      "enonce": "L'acide alpha-linolénique s'écrit C₁₇H₂₉—COOH. Il est :",
+      "choix": [
+        {
+          "texte": "Poly-insaturé : 3 doubles liaisons C=C",
+          "juste": true
+        },
+        {
+          "texte": "Saturé",
+          "erreur": "S2"
+        },
+        {
+          "texte": "Mono-insaturé : 1 double liaison C=C",
+          "erreur": "S2"
+        }
+      ],
+      "correction": "Formule brute C₁₈H₃₀O₂. Saturé, il aurait 36 H : il manque 6 H, donc 3 C=C.",
+      "messages": {
+        "S2": "As-tu compté tous les C, y compris celui de COOH ? Combien de H manque-t-il par rapport à 2n ?"
+      },
+      "id": "lip-e004"
+    },
+    {
+      "savoir": "lip-reactions",
+      "competence": "restituer",
+      "type": "qcm",
+      "sessions": [
+        2,
+        5,
+        10
+      ],
+      "enonce": "Hydrolyse de la tristéarine : tristéarine + 3 A ⇌ B + 3 acide stéarique. Que sont A et B ?",
+      "choix": [
+        {
+          "texte": "A = eau H₂O, B = glycérol C₃H₈O₃",
+          "juste": true
+        },
+        {
+          "texte": "A = soude NaOH, B = glycérol C₃H₈O₃",
+          "erreur": "H1"
+        },
+        {
+          "texte": "A = glycérol, B = eau",
+          "erreur": "faux"
+        },
+        {
+          "texte": "A = eau, B = savon",
+          "erreur": "H1"
+        }
+      ],
+      "correction": "L'hydrolyse se fait avec l'eau ; elle libère le glycérol et les trois acides gras.",
+      "id": "lip-e005"
+    },
+    {
+      "savoir": "lip-reactions",
+      "competence": "restituer",
+      "type": "qcm",
+      "sessions": [
+        2,
+        5,
+        10
+      ],
+      "enonce": "Saponification : C₅₇H₁₁₀O₆ + 3 (Na⁺ + HO⁻) → A + 3 (Na⁺ + B). Que sont A et B ?",
+      "choix": [
+        {
+          "texte": "A = glycérol C₃H₈O₃, B = ion stéarate C₁₇H₃₅—COO⁻",
+          "juste": true
+        },
+        {
+          "texte": "A = glycérol, B = acide stéarique C₁₇H₃₅—COOH",
+          "erreur": "H1"
+        },
+        {
+          "texte": "A = eau, B = ion stéarate",
+          "erreur": "faux"
+        },
+        {
+          "texte": "A = triglycéride, B = glycérol",
+          "erreur": "faux"
+        }
+      ],
+      "correction": "Avec la soude, on obtient le glycérol et l'ion carboxylate (stéarate) : c'est le savon (stéarate de sodium).",
+      "id": "lip-e006"
+    },
+    {
+      "savoir": "lip-reactions",
+      "competence": "restituer",
+      "type": "qcm",
+      "sessions": [
+        2,
+        5,
+        10
+      ],
+      "enonce": "Pour fabriquer un savon, on fait réagir :",
+      "choix": [
+        {
+          "texte": "Un corps gras (triglycérides) avec de la soude",
+          "juste": true
+        },
+        {
+          "texte": "Un acide gras avec de l'eau",
+          "erreur": "H1"
+        },
+        {
+          "texte": "Du glycérol avec de la soude",
+          "erreur": "faux"
+        },
+        {
+          "texte": "Un triglycéride avec de l'eau",
+          "erreur": "H1"
+        }
+      ],
+      "correction": "La saponification : triglycérides + base forte (soude ou potasse) → glycérol + savon.",
+      "id": "lip-e007"
+    },
+    {
+      "savoir": "lip-bilan",
+      "competence": "calculer",
+      "type": "numerique",
+      "sessions": [
+        5,
+        10
+      ],
+      "variables": {
+        "m": [
+          4.0,
+          12.0,
+          0.5
+        ]
+      },
+      "enonce": "On pèse {m} g de tristéarine (M = 890 g/mol). Calculer la quantité de matière de tristéarine.",
+      "reponse": "m / 890",
+      "unite": "mol",
+      "chiffres_significatifs": 2,
+      "tolerance": 0.02,
+      "erreurs": {
+        "C4": "m",
+        "K1": [
+          "890 / m",
+          "m * 890"
+        ]
+      },
+      "correction": "n = m / M = {m} / 890 = {reponse} mol",
+      "id": "lip-e008"
+    },
+    {
+      "savoir": "lip-bilan",
+      "competence": "calculer",
+      "type": "numerique",
+      "sessions": [
+        5,
+        10
+      ],
+      "variables": {
+        "n": [
+          0.005,
+          0.03,
+          0.005
+        ]
+      },
+      "enonce": "On saponifie complètement {n} mol de tristéarine. Quelle quantité de matière de savon peut-on obtenir ?",
+      "reponse": "3 * n",
+      "unite": "mol",
+      "chiffres_significatifs": 2,
+      "tolerance": 0.02,
+      "erreurs": {
+        "Q1": "n",
+        "Q2": "n / 3"
+      },
+      "correction": "1 mol de tristéarine donne 3 mol de savon : n(savon) = 3 × {n} = {reponse} mol",
+      "id": "lip-e009"
+    },
+    {
+      "savoir": "lip-bilan",
+      "competence": "calculer",
+      "type": "numerique",
+      "sessions": [
+        5,
+        10
+      ],
+      "variables": {
+        "n": [
+          0.005,
+          0.03,
+          0.005
+        ]
+      },
+      "enonce": "On saponifie complètement {n} mol de tristéarine. Quelle masse de glycérol se forme ? (M = 92 g/mol)",
+      "reponse": "n * 92",
+      "unite": "g",
+      "chiffres_significatifs": 2,
+      "tolerance": 0.02,
+      "erreurs": {
+        "Q1": "3 * n * 92",
+        "K1": [
+          "n / 92"
+        ]
+      },
+      "messages": {
+        "Q1": "Combien de glycérols dans un triglycéride ? Relis l'équation : quel est le coefficient du glycérol ?"
+      },
+      "correction": "1 mol de tristéarine donne 1 mol de glycérol : n = {n} mol ; m = n × M = {n} × 92 = {reponse} g",
+      "id": "lip-e010"
+    },
+    {
+      "savoir": "lip-bilan",
+      "competence": "calculer",
+      "type": "numerique",
+      "sessions": [
+        5,
+        10
+      ],
+      "variables": {
+        "mo": [
+          3.0,
+          5.0,
+          0.1
+        ],
+        "mt": [
+          5.5,
+          9.5,
+          0.5
+        ]
+      },
+      "enonce": "La masse théorique de savon est {mt} g. Après démoulage et séchage, on obtient {mo} g. Calculer le rendement.",
+      "reponse": "mo / mt * 100",
+      "unite": "%",
+      "chiffres_significatifs": 2,
+      "tolerance": 0.02,
+      "erreurs": {
+        "R1": "mt / mo * 100",
+        "P1": "mo / mt"
+      },
+      "correction": "η = m(obtenue) / m(théorique) × 100 = {mo} / {mt} × 100 = {reponse} %",
+      "id": "lip-e011"
+    },
+    {
+      "savoir": "lip-bilan",
+      "competence": "calculer",
+      "type": "enchainement",
+      "sessions": [
+        5,
+        10
+      ],
+      "variables": {
+        "m": [
+          6.0,
+          12.0,
+          0.5
+        ]
+      },
+      "enonce": "On saponifie {m} g de tristéarine (M = 890 g/mol) avec un excès de soude. Quelle masse de savon (M = 306 g/mol) peut-on obtenir au maximum ?",
+      "etapes": [
+        {
+          "titre": "Quantité de tristéarine",
+          "question": "Calculer n(tristéarine).",
+          "nom": "nt",
+          "reponse": "m / 890",
+          "unite": "mol",
+          "erreurs": {
+            "K1": [
+              "890 / m",
+              "m * 890"
+            ]
+          }
+        },
+        {
+          "titre": "Quantité de savon",
+          "question": "En déduire n(savon) avec l'équation.",
+          "nom": "ns",
+          "reponse": "3 * nt",
+          "unite": "mol",
+          "erreurs": {
+            "Q1": "nt",
+            "Q2": "nt / 3"
+          }
+        },
+        {
+          "titre": "Masse de savon",
+          "question": "Calculer la masse théorique de savon.",
+          "nom": "ms",
+          "reponse": "ns * 306",
+          "unite": "g",
+          "erreurs": {
+            "K1": [
+              "ns / 306"
+            ],
+            "Q1": "nt * 306"
+          }
+        }
+      ],
+      "leurres": [
+        "Multiplier la masse de tristéarine par 3",
+        "Diviser par la masse molaire de la soude"
+      ],
+      "question_finale": "Donne directement la masse théorique de savon.",
+      "chiffres_significatifs": 3,
+      "tolerance": 0.02,
+      "correction": "n(tristéarine) = {m} / 890 = {=m/890} mol ; n(savon) = 3 × {=m/890} = {=3*m/890} mol ; m = {=3*m/890} × 306 = {reponse} g",
+      "id": "lip-e012"
+    },
+    {
+      "savoir": "lip-bilan",
+      "competence": "calculer",
+      "type": "enchainement",
+      "sessions": [
+        5,
+        10
+      ],
+      "variables": {
+        "ms": [
+          3.0,
+          8.0,
+          0.5
+        ]
+      },
+      "enonce": "Au TP, on veut fabriquer {ms} g de savon (M = 306 g/mol). Quelle masse de tristéarine (M = 890 g/mol) faut-il peser ?",
+      "etapes": [
+        {
+          "titre": "Quantité de savon voulue",
+          "question": "Calculer n(savon).",
+          "nom": "ns",
+          "reponse": "ms / 306",
+          "unite": "mol",
+          "erreurs": {
+            "K1": [
+              "306 / ms",
+              "ms * 306"
+            ]
+          }
+        },
+        {
+          "titre": "Quantité de tristéarine",
+          "question": "En déduire n(tristéarine).",
+          "nom": "nt",
+          "reponse": "ns / 3",
+          "unite": "mol",
+          "erreurs": {
+            "Q1": "ns",
+            "Q2": "3 * ns"
+          }
+        },
+        {
+          "titre": "Masse à peser",
+          "question": "Calculer la masse de tristéarine à peser.",
+          "nom": "mt",
+          "reponse": "nt * 890",
+          "unite": "g",
+          "erreurs": {
+            "K1": [
+              "nt / 890"
+            ]
+          }
+        }
+      ],
+      "leurres": [
+        "Multiplier la masse de savon par 3",
+        "Utiliser la masse molaire du glycérol"
+      ],
+      "question_finale": "Donne directement la masse de tristéarine à peser.",
+      "chiffres_significatifs": 3,
+      "tolerance": 0.02,
+      "correction": "n(savon) = {ms} / 306 = {=ms/306} mol ; n(tristéarine) = {=ms/306} / 3 = {=ms/918} mol ; m = {=ms/918} × 890 = {reponse} g",
+      "id": "lip-e013"
+    },
+    {
+      "savoir": "lip-bilan",
+      "competence": "calculer",
+      "type": "enchainement",
+      "sessions": [
+        5,
+        10
+      ],
+      "variables": {
+        "mt": [
+          4.0,
+          10.0,
+          0.5
+        ]
+      },
+      "enonce": "On utilise {mt} g de tristéarine (M = 890 g/mol). Quelle masse de soude (M = 40 g/mol) faut-il peser avec un excès de 20 % ?",
+      "etapes": [
+        {
+          "titre": "Quantité de tristéarine",
+          "question": "Calculer n(tristéarine).",
+          "nom": "nt",
+          "reponse": "mt / 890",
+          "unite": "mol",
+          "erreurs": {
+            "K1": [
+              "890 / mt",
+              "mt * 890"
+            ]
+          }
+        },
+        {
+          "titre": "Soude nécessaire",
+          "question": "Calculer n(NaOH) strictement nécessaire.",
+          "nom": "nb",
+          "reponse": "3 * nt",
+          "unite": "mol",
+          "erreurs": {
+            "Q1": "nt",
+            "Q2": "nt / 3"
+          }
+        },
+        {
+          "titre": "Masse nécessaire",
+          "question": "Calculer la masse de soude strictement nécessaire.",
+          "nom": "mb",
+          "reponse": "nb * 40",
+          "unite": "g",
+          "erreurs": {
+            "K1": [
+              "nb / 40"
+            ]
+          }
+        },
+        {
+          "titre": "Masse pesée",
+          "question": "Calculer la masse de soude à peser avec 20 % d'excès.",
+          "nom": "mp",
+          "reponse": "mb * 1.2",
+          "unite": "g",
+          "erreurs": {
+            "P1": [
+              "mb * 0.2",
+              "mb * 20"
+            ]
+          }
+        }
+      ],
+      "leurres": [
+        "Diviser la masse de tristéarine par 3",
+        "Retirer 20 % à la masse de soude"
+      ],
+      "question_finale": "Donne directement la masse de soude à peser.",
+      "chiffres_significatifs": 2,
+      "tolerance": 0.03,
+      "messages": {
+        "P1": "Ajouter 20 %, c'est garder 100 % et ajouter 20 % : par quel nombre multiplie-t-on ?"
+      },
+      "correction": "n(tristéarine) = {mt} / 890 = {=mt/890} mol ; n(NaOH) = 3 × {=mt/890} = {=3*mt/890} mol ; m = {=120*mt/890} g ; avec 20 % d'excès : {=120*mt/890} × 1,20 = {reponse} g",
+      "id": "lip-e014"
+    },
+    {
+      "savoir": "lip-bilan",
+      "competence": "calculer",
+      "type": "enchainement",
+      "sessions": [
+        5,
+        10
+      ],
+      "variables": {
+        "p": [
+          30,
+          40,
+          1
+        ]
+      },
+      "enonce": "100 g de beurre de cacao contiennent {p} % en masse de tristéarine (M = 891,5 g/mol). On hydrolyse totalement ce beurre. Quelle masse d'acide stéarique (M = 284,5 g/mol) provient de la tristéarine ?",
+      "etapes": [
+        {
+          "titre": "Masse de tristéarine",
+          "question": "Calculer la masse de tristéarine dans 100 g de beurre.",
+          "nom": "mt",
+          "reponse": "p",
+          "unite": "g",
+          "erreurs": {
+            "P1": [
+              "p / 100",
+              "p * 100"
+            ]
+          }
+        },
+        {
+          "titre": "Quantité de tristéarine",
+          "question": "Calculer n(tristéarine).",
+          "nom": "nt",
+          "reponse": "mt / 891.5",
+          "unite": "mol",
+          "erreurs": {
+            "K1": [
+              "891.5 / mt",
+              "mt * 891.5"
+            ]
+          }
+        },
+        {
+          "titre": "Quantité d'acide stéarique",
+          "question": "En déduire n(acide stéarique).",
+          "nom": "na",
+          "reponse": "3 * nt",
+          "unite": "mol",
+          "erreurs": {
+            "Q1": "nt",
+            "Q2": "nt / 3"
+          }
+        },
+        {
+          "titre": "Masse d'acide stéarique",
+          "question": "Calculer la masse d'acide stéarique.",
+          "nom": "ma",
+          "reponse": "na * 284.5",
+          "unite": "g",
+          "erreurs": {
+            "K1": [
+              "na / 284.5"
+            ]
+          }
+        }
+      ],
+      "leurres": [
+        "Multiplier la masse de beurre par 3",
+        "Utiliser la masse molaire du glycérol"
+      ],
+      "question_finale": "Donne directement la masse d'acide stéarique obtenue.",
+      "chiffres_significatifs": 3,
+      "tolerance": 0.02,
+      "correction": "m = {p} g ; n = {p} / 891,5 = {=p/891.5} mol ; n(acide) = 3 × n = {=3*p/891.5} mol ; m = {=3*p/891.5} × 284,5 = {reponse} g",
+      "id": "lip-e015"
+    },
+    {
+      "savoir": "lip-sante",
+      "competence": "calculer",
+      "type": "numerique",
+      "sessions": [
+        5,
+        10
+      ],
+      "variables": {
+        "t": [
+          0.4,
+          2.5,
+          0.05
+        ]
+      },
+      "enonce": "Il est conseillé de consommer 500 mg d'oméga-3 par jour. Un poisson contient {t} g d'oméga-3 pour 100 g. Quelle masse de ce poisson faut-il manger pour couvrir ce besoin ?",
+      "reponse": "0.5 / t * 100",
+      "unite": "g",
+      "chiffres_significatifs": 2,
+      "tolerance": 0.02,
+      "erreurs": {
+        "U1": "500 / t * 100",
+        "K1": [
+          "t / 0.5 * 100"
+        ]
+      },
+      "messages": {
+        "U1": "Le besoin est en mg, la teneur en g : as-tu converti 500 mg en g ?"
+      },
+      "correction": "500 mg = 0,500 g. Pour 100 g de poisson : {t} g d'oméga-3. Masse nécessaire = 0,500 / {t} × 100 = {reponse} g",
+      "id": "lip-e016"
+    },
+    {
+      "savoir": "lip-sante",
+      "competence": "calculer",
+      "type": "numerique",
+      "sessions": [
+        5,
+        10
+      ],
+      "variables": {
+        "a": [
+          6,
+          60,
+          2
+        ],
+        "b": [
+          0.5,
+          8.0,
+          0.5
+        ]
+      },
+      "enonce": "Une huile contient {a} g d'oméga-6 et {b} g d'oméga-3 pour 100 g. Calculer le rapport oméga-6 / oméga-3.",
+      "reponse": "a / b",
+      "chiffres_significatifs": 2,
+      "tolerance": 0.02,
+      "erreurs": {
+        "K3": "b / a"
+      },
+      "correction": "Rapport = m(oméga-6) / m(oméga-3) = {a} / {b} = {reponse}. Il est conseillé de ne pas dépasser 5.",
+      "id": "lip-e017"
+    },
+    {
+      "savoir": "lip-sante",
+      "competence": "argumenter",
+      "type": "qcm",
+      "sessions": [
+        2,
+        5,
+        10
+      ],
+      "enonce": "Une patiente a trop de triglycérides dans le sang. Quel conseil lui donner ?",
+      "choix": [
+        {
+          "texte": "Limiter les graisses saturées (viande, beurre) et privilégier les huiles riches en insaturés",
+          "juste": true
+        },
+        {
+          "texte": "Supprimer toutes les graisses de son alimentation",
+          "erreur": "G1"
+        },
+        {
+          "texte": "Remplacer l'huile de colza par du beurre",
+          "erreur": "G1"
+        },
+        {
+          "texte": "Manger plus de viennoiseries et de biscuits",
+          "erreur": "G1"
+        }
+      ],
+      "correction": "On limite les acides gras saturés et trans ; on privilégie les insaturés (huile d'olive, de colza, noix, poissons gras). Un régime sans graisse est déconseillé.",
+      "id": "lip-e018"
+    },
+    {
+      "savoir": "lip-sante",
+      "competence": "extraire",
+      "type": "qcm",
+      "sessions": [
+        2,
+        5,
+        10
+      ],
+      "enonce": "Normes des triglycérides pour une femme adulte : 0,35 à 1,40 g/L. Une patiente adulte a un taux de 1,73 g/L. Son taux est :",
+      "choix": [
+        {
+          "texte": "Trop élevé",
+          "juste": true
+        },
+        {
+          "texte": "Normal",
+          "erreur": "faux"
+        },
+        {
+          "texte": "Trop bas",
+          "erreur": "faux"
+        }
+      ],
+      "correction": "1,73 g/L est supérieur à la borne haute 1,40 g/L : le taux est trop élevé.",
+      "id": "lip-e019"
+    },
+    {
+      "savoir": "lip-sante",
+      "competence": "argumenter",
+      "type": "qcm",
+      "sessions": [
+        2,
+        5,
+        10
+      ],
+      "enonce": "Huile de palme pour 100 g : 43,5 g d'acide palmitique (saturé), 9,3 g d'oméga-6, 0,2 g d'oméga-3. Qu'en conclure ?",
+      "choix": [
+        {
+          "texte": "Riche en saturés et rapport oméga-6 / oméga-3 bien au-dessus de 5 : à limiter",
+          "juste": true
+        },
+        {
+          "texte": "Riche en oméga-3 : à privilégier",
+          "erreur": "G1"
+        },
+        {
+          "texte": "Rapport oméga-6 / oméga-3 inférieur à 5 : idéale",
+          "erreur": "K3"
+        }
+      ],
+      "correction": "Beaucoup de saturés ; rapport 9,3 / 0,2 ≈ 47, bien au-dessus de 5. Elle n'entre pas dans une alimentation équilibrée si on en abuse.",
+      "id": "lip-e020"
+    },
+    {
+      "savoir": "lip-cholesterol",
+      "competence": "analyser",
+      "type": "qcm",
+      "sessions": [
+        2,
+        5,
+        10
+      ],
+      "enonce": "Pourquoi le cholestérol ne peut-il pas circuler seul dans le sang ?",
+      "choix": [
+        {
+          "texte": "Le sang est aqueux et le cholestérol est lipophile (grande zone apolaire)",
+          "juste": true
+        },
+        {
+          "texte": "Le cholestérol est trop polaire",
+          "erreur": "S1"
+        },
+        {
+          "texte": "Le cholestérol est un acide gras saturé",
+          "erreur": "faux"
+        }
+      ],
+      "correction": "Un seul OH pour quatre cycles et une chaîne apolaires : il est lipophile. Il voyage donc dans des lipoprotéines.",
+      "messages": {
+        "S1": "Le cholestérol a un seul OH pour un très grand squelette : est-il plutôt polaire ou apolaire ?"
+      },
+      "id": "lip-e021"
+    },
+    {
+      "savoir": "lip-cholesterol",
+      "competence": "restituer",
+      "type": "qcm",
+      "sessions": [
+        2,
+        5,
+        10
+      ],
+      "enonce": "Un excès de LDL dans le sang :",
+      "choix": [
+        {
+          "texte": "Favorise le dépôt de cholestérol sur les artères",
+          "juste": true
+        },
+        {
+          "texte": "Protège les artères",
+          "erreur": "faux"
+        },
+        {
+          "texte": "Ramène le cholestérol vers le foie",
+          "erreur": "faux"
+        }
+      ],
+      "correction": "Les LDL emmènent le cholestérol vers les cellules ; en excès, il se dépose sur la paroi des artères (maladies cardiovasculaires).",
+      "id": "lip-e022"
+    }
+  ]
+}
