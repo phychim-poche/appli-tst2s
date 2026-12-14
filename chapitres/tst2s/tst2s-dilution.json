@@ -1,0 +1,302 @@
+{
+ "id": "tst2s-dilution",
+ "parcours": "tst2s",
+ "titre": "Cours général · Dilution d'une solution",
+ "groupe": "Cours général",
+ "ordre": 2,
+ "version": 1,
+ "pearltrees": "",
+ "messages_erreurs": {
+  "C2": "En ajoutant de l'eau, la concentration augmente-t-elle ?"
+ },
+ "savoirs": [
+  {
+   "id": "cg-dilution",
+   "titre": "Diluer une solution : solution mère, solution fille",
+   "nature": "procedural",
+   "partie": "Dilution",
+   "prerequis": [
+    "om-conversions-volume"
+   ]
+  }
+ ],
+ "competences": [
+  {
+   "id": "restituer",
+   "titre": "Restituer une connaissance",
+   "transversale": false
+  },
+  {
+   "id": "calculer",
+   "titre": "Effectuer un calcul",
+   "transversale": false
+  },
+  {
+   "id": "outils-maths",
+   "titre": "Outils maths",
+   "transversale": true
+  }
+ ],
+ "cartes_cours": [
+  {
+   "savoir": "cg-dilution",
+   "titre": "Diluer une solution",
+   "essentiel": "C(mère) × V(mère) = [[C(fille) × V(fille)]]",
+   "unites": "Facteur de dilution : F = [[C(mère) / C(fille)]] = [[V(fille) / V(mère)]], toujours plus grand que 1. V(mère) se prélève à la [[pipette jaugée]] ; la solution fille se prépare en [[fiole jaugée]].",
+   "exemple": "Diluer 10 fois la solution mère S₀ dans une fiole de 50,0 mL : V(mère) = 50,0 / 10 = [[5,0 mL]]",
+   "piege": "Diluer diminue la concentration : C(fille) est toujours plus petite que C(mère)."
+  }
+ ],
+ "cartes": [
+  {
+   "id": "cg-k001",
+   "savoir": "cg-dilution",
+   "competence": "restituer",
+   "recto": "Relation de dilution ?",
+   "verso": "C(mère) × V(mère) = C(fille) × V(fille)",
+   "faux": [
+    "C(mère) × V(fille) = C(fille) × V(mère)"
+   ],
+   "sessions": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "id": "cg-k002",
+   "savoir": "cg-dilution",
+   "competence": "restituer",
+   "recto": "Facteur de dilution F ?",
+   "verso": "F = C(mère) / C(fille) = V(fille) / V(mère)",
+   "faux": [
+    "F = C(fille) / C(mère) = V(mère) / V(fille)"
+   ],
+   "sessions": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "id": "cg-k003",
+   "savoir": "cg-dilution",
+   "competence": "restituer",
+   "recto": "Avec quoi prélève-t-on le volume V(mère) ?",
+   "verso": "Une pipette jaugée",
+   "faux": [
+    "Une éprouvette graduée"
+   ],
+   "sessions": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "id": "cg-k004",
+   "savoir": "cg-dilution",
+   "competence": "restituer",
+   "recto": "Dans quoi prépare-t-on la solution fille ?",
+   "verso": "Une fiole jaugée de volume V(fille)",
+   "faux": [
+    "Un bécher de volume V(fille)"
+   ],
+   "sessions": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "id": "cg-k005",
+   "savoir": "cg-dilution",
+   "competence": "restituer",
+   "recto": "Après une dilution, C(fille) est…",
+   "verso": "plus petite que C(mère)",
+   "faux": [
+    "plus grande que C(mère)"
+   ],
+   "sessions": [
+    2,
+    5,
+    10
+   ]
+  }
+ ],
+ "exercices": [
+  {
+   "id": "cg-e001",
+   "savoir": "cg-dilution",
+   "competence": "calculer",
+   "type": "numerique",
+   "sessions": [
+    2,
+    5,
+    10
+   ],
+   "variables": {
+    "F": [
+     2,
+     5,
+     10,
+     20,
+     25
+    ],
+    "C0": [
+     20,
+     200,
+     10
+    ]
+   },
+   "enonce": "On dilue {F} fois la solution mère S₀, de concentration C(mère) = {C0} mg/L. Calculer la concentration C(fille) de la solution fille S₁ obtenue.",
+   "reponse": "C0 / F",
+   "unite": "mg/L",
+   "tolerance": 0.02,
+   "chiffres_significatifs": 3,
+   "erreurs": {
+    "C2": "C0 * F"
+   },
+   "correction": "F = C(mère) / C(fille) donc C(fille) = C(mère) / F = {C0} / {F} = {reponse} mg/L"
+  },
+  {
+   "id": "cg-e002",
+   "savoir": "cg-dilution",
+   "competence": "calculer",
+   "type": "numerique",
+   "sessions": [
+    2,
+    5,
+    10
+   ],
+   "variables": {
+    "F": [
+     2,
+     4,
+     5,
+     10,
+     20,
+     25
+    ],
+    "V1": [
+     50,
+     100
+    ]
+   },
+   "enonce": "On veut diluer {F} fois la solution mère S₀ pour préparer la solution fille S₁ dans une fiole jaugée de {V1} mL. Quel volume V(mère) de S₀ faut-il prélever ?",
+   "reponse": "V1 / F",
+   "unite": "mL",
+   "tolerance": 0.02,
+   "chiffres_significatifs": 3,
+   "erreurs": {
+    "K3": "V1 * F"
+   },
+   "correction": "F = V(fille) / V(mère) donc V(mère) = V(fille) / F = {V1} / {F} = {reponse} mL"
+  },
+  {
+   "id": "cg-e003",
+   "savoir": "cg-dilution",
+   "competence": "calculer",
+   "type": "numerique",
+   "sessions": [
+    2,
+    5,
+    10
+   ],
+   "variables": {
+    "V0": [
+     5,
+     10,
+     20,
+     25
+    ],
+    "V1": [
+     50,
+     100,
+     200
+    ]
+   },
+   "enonce": "On prélève V(mère) = {V0} mL de la solution mère S₀ et on complète à V(fille) = {V1} mL dans une fiole jaugée : on obtient la solution fille S₁. Calculer le facteur de dilution F.",
+   "reponse": "V1 / V0",
+   "unite": "",
+   "tolerance": 0.02,
+   "chiffres_significatifs": 3,
+   "erreurs": {
+    "K3": "V0 / V1"
+   },
+   "messages": {
+    "K3": "Un facteur de dilution peut-il être plus petit que 1 ?"
+   },
+   "correction": "F = V(fille) / V(mère) = {V1} / {V0} = {reponse}"
+  },
+  {
+   "id": "cg-e004",
+   "savoir": "cg-dilution",
+   "competence": "outils-maths",
+   "type": "isoler",
+   "sessions": [
+    2,
+    5,
+    10
+   ],
+   "enonce": "C(mère) × V(mère) = C(fille) × V(fille). Exprimer V(mère).",
+   "choix": [
+    {
+     "texte": "V(mère) = C(fille) × V(fille) / C(mère)",
+     "juste": true
+    },
+    {
+     "texte": "V(mère) = C(mère) × V(fille) / C(fille)",
+     "erreur": "K3"
+    },
+    {
+     "texte": "V(mère) = C(mère) × C(fille) / V(fille)",
+     "erreur": "M3"
+    },
+    {
+     "texte": "V(mère) = C(fille) × V(fille) × C(mère)",
+     "erreur": "K1"
+    }
+   ],
+   "correction": "On divise les deux membres par C(mère) : V(mère) = C(fille) × V(fille) / C(mère)."
+  },
+  {
+   "savoir": "cg-dilution",
+   "competence": "calculer",
+   "type": "numerique",
+   "sessions": [
+    2,
+    5,
+    10
+   ],
+   "variables": {
+    "F": [
+     2,
+     4,
+     5,
+     10,
+     20
+    ],
+    "C1": [
+     1.0,
+     9.0,
+     0.5
+    ]
+   },
+   "enonce": "La solution fille S₁, de concentration C(fille) = {C1} mg/L, a été obtenue en diluant {F} fois la solution mère S₀. Calculer C(mère).",
+   "reponse": "F * C1",
+   "unite": "mg/L",
+   "tolerance": 0.02,
+   "chiffres_significatifs": 3,
+   "erreurs": {
+    "K3": "C1 / F"
+   },
+   "messages": {
+    "K3": "La solution mère est-elle plus ou moins concentrée que la solution fille ?"
+   },
+   "correction": "F = C(mère) / C(fille) donc C(mère) = F × C(fille) = {F} × {C1} = {reponse} mg/L",
+   "id": "cg-e005"
+  }
+ ],
+ "sous_titre": "Dilution d'une solution"
+}

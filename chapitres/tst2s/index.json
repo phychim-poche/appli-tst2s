@@ -23,6 +23,13 @@
       "version": 1
     },
     {
+      "id": "tst2s-dilution",
+      "titre": "Cours général · Dilution d'une solution",
+      "ordre": 2,
+      "version": 1,
+      "groupe": "Cours général"
+    },
+    {
       "id": "tst2s-additifs",
       "titre": "Additifs alimentaires",
       "ordre": 5,
