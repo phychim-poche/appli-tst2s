@@ -1,0 +1,35 @@
+# Recopie automatiquement la branche main de GitHub vers la Forge des communs.
+# Ne fait rien tant que le secret FORGE_TOKEN et la variable FORGE_DEPOT
+# ne sont pas renseignés (Settings > Secrets and variables > Actions).
+#   FORGE_DEPOT : chemin du projet sur la Forge, par ex. mon-identifiant/appli-tst2s
+#   FORGE_TOKEN : jeton d'accès du projet Forge (rôle Maintainer, droit write_repository)
+name: Miroir vers la Forge
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  miroir:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Vérifier la configuration
+        id: conf
+        env:
+          TOKEN: ${{ secrets.FORGE_TOKEN }}
+          DEPOT: ${{ vars.FORGE_DEPOT }}
+        run: |
+          if [ -z "$TOKEN" ] || [ -z "$DEPOT" ]; then
+            echo "Miroir non configuré : rien à faire."; echo "actif=non" >> "$GITHUB_OUTPUT"
+          else
+            echo "actif=oui" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.conf.outputs.actif == 'oui'
+        with:
+          fetch-depth: 0
+      - name: Envoyer main sur la Forge
+        if: steps.conf.outputs.actif == 'oui'
+        env:
+          TOKEN: ${{ secrets.FORGE_TOKEN }}
+          DEPOT: ${{ vars.FORGE_DEPOT }}
+        run: git push --force "https://oauth2:${TOKEN}@forge.apps.education.fr/${DEPOT}.git" HEAD:refs/heads/main

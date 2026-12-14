@@ -1,0 +1,14 @@
+# Publication sur les Pages de la Forge des communs numériques éducatifs
+# (forge.apps.education.fr). Ne sert que sur la Forge : GitHub ignore ce fichier.
+# Chaque modification de la branche main republie le site en 1 à 2 minutes.
+pages:
+  stage: deploy
+  image: alpine:latest
+  script:
+    - mkdir -p public
+    - cp -r index.html app.js styles.css sw.js manifest.webmanifest .nojekyll icons chapitres public/
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
