@@ -562,12 +562,14 @@
         '<div class="bascule-vue" role="group" aria-label="Affichage des chapitres">' +
         '<button class="btn petit" data-vue="liste" aria-pressed="' + (vueChapitres() === 'liste') + '">☰ Liste</button>' +
         '<button class="btn petit" data-vue="galaxie" aria-pressed="' + (vueChapitres() === 'galaxie') + '">✦ Galaxie</button></div>' : '') + '</div>' +
+      (aDesRappels() ? '<label class="option-rappels"><input type="checkbox" id="voir-rappels"' + (rappelsVisibles() ? ' checked' : '') + '> Afficher les cours de rappel</label>' : '') +
       (vueChapitres() === 'galaxie' && ASTRES.length > 1 ? '<div id="galaxie"></div>' : listeChapitres());
     rendre(h);
     brancherBoutonsSession();
     $$('[data-vue]').forEach(function (b) {
       b.onclick = function () { etat.reglages.vueChapitres = b.getAttribute('data-vue'); sauver(); ecranAccueil(); };
     });
+    if ($('#voir-rappels')) $('#voir-rappels').onchange = function () { etat.reglages.rappels = this.checked; sauver(); ecranAccueil(); };
     if ($('#galaxie')) dessinerGalaxie($('#galaxie'));
     var r = $('[data-action=reprendre]');
     if (r) r.onclick = function () { location.hash = '#/session'; };
@@ -577,7 +579,7 @@
   }
   function listeChapitres() {
     return '<ul class="liste-chapitres">' +
-      CHAPITRES.map(function (ch) {
+      CHAPITRES.filter(function (ch) { return rappelsVisibles() || !astre(ch.id) || categorie(astre(ch.id)) !== 'rappel'; }).map(function (ch) {
         var p = progressionChapitre(ch), nd = dus(itemsDuChapitre(ch)).length;
         return '<li><a href="#/chapitre/' + esc(ch.id) + '"><span class="titre">' + esc(ch.titre) + '</span>' +
           '<span class="barre-prog" aria-label="Progression ' + p + ' %"><span style="width:' + p + '%"></span></span>' +
@@ -586,60 +588,68 @@
   }
 
   // ---------------------------------------------------------------- Galaxie des chapitres
-  // Chaque chapitre est un astre (taille = nombre de points à voir, anneau vert = progression).
-  // Les chapitres de base sont au cœur, ceux qui en dépendent sur les orbites suivantes.
-  var COULEURS_ASTRES = ['#f2b632', '#5fb3e6', '#e57c5b', '#7fd18b', '#c49cf0', '#f08fb8', '#6fd6c8', '#e8d36a'];
-  function placerAstres() {
-    var n = ASTRES.length, pos = {}, prof = {};
-    // profondeur = plus long chemin de prérequis menant à l'astre
-    ASTRES.forEach(function (a) { prof[a.id] = 0; });
-    for (var k = 0; k < n; k++) LIENS.forEach(function (l) {
-      if (l.type === 'prerequis' && prof[l.vers] < prof[l.de] + 1 && prof[l.de] + 1 < n) prof[l.vers] = prof[l.de] + 1;
-    });
-    var maxP = Math.max.apply(null, ASTRES.map(function (a) { return prof[a.id]; }).concat([1]));
-    // orbites elliptiques, plus hautes que larges (écran de téléphone)
-    var RX = 125, RY = 200, E = RY / RX, R = (RX - 15) / maxP;
-    ASTRES.forEach(function (a, i) {
-      var ang = i * 2.39996 + 0.6; // angle d'or : astres bien répartis
-      var r = prof[a.id] * R + 25 + (i % 3) * 8;
-      pos[a.id] = { x: Math.cos(ang) * r, y: Math.sin(ang) * r * E, p: prof[a.id] };
-    });
-    // relaxation : répulsion (les noms prennent de la place en largeur), ressorts sur les liens, orbites
-    for (var it = 0; it < 300; it++) {
-      ASTRES.forEach(function (a) {
-        var A = pos[a.id], fx = 0, fy = 0;
-        ASTRES.forEach(function (b) {
-          if (a === b) return;
-          var B = pos[b.id], dx = (A.x - B.x) * 1.6, dy = A.y - B.y, d2 = dx * dx + dy * dy + 0.01, d = Math.sqrt(d2);
-          var f = 14000 / d2; fx += f * dx / d; fy += f * dy / d;
-        });
-        LIENS.forEach(function (l) {
-          var autre = l.de === a.id ? l.vers : l.vers === a.id ? l.de : null;
-          if (!autre) return;
-          var B = pos[autre], dx = B.x - A.x, dy = B.y - A.y, d = Math.sqrt(dx * dx + dy * dy) + 0.01;
-          var f = (d - 110) * 0.03; fx += f * dx / d; fy += f * dy / d;
-        });
-        var u = A.y / E, rc = Math.sqrt(A.x * A.x + u * u) + 0.01, cible = A.p * R + (A.p ? 10 : 0);
-        var fr = (cible - rc) * 0.05; fx += fr * A.x / rc; fy += fr * u / rc * E;
-        A.vx = fx; A.vy = fy;
+  // Disposition simple en orbites : cours généraux au centre, cours de rappel sur l'orbite du milieu
+  // (affichables ou non), cours thématiques au bord. Catégorie : champ "categorie" de l'entrée
+  // de index.json (ou du fichier du chapitre) : "general", "thematique" ou "rappel".
+  // Sans catégorie : général si le chapitre sert de base à d'autres sans en demander lui-même, sinon thématique.
+  var COULEURS_CAT = { general: '#f2b632', rappel: '#9fb4d9', thematique: '#5fb3e6' };
+  function categorie(a) {
+    var c = (a.entree && a.entree.categorie) || (a.chap && a.chap.categorie);
+    if (c) { c = String(c).toLowerCase().replace('é', 'e'); if (COULEURS_CAT[c]) return c; }
+    var L = liensDe(a.id);
+    return L.apres.length && !L.avant.length ? 'general' : 'thematique';
+  }
+  function rappelsVisibles() {
+    var r = etat.reglages.rappels;
+    return r == null ? conf('afficher_rappels') !== false : !!r;
+  }
+  function astresVisibles() {
+    return ASTRES.filter(function (a) { return rappelsVisibles() || categorie(a) !== 'rappel'; });
+  }
+  function aDesRappels() { return ASTRES.some(function (a) { return categorie(a) === 'rappel'; }); }
+  var ORBITES_BASE = { general: [48, 62], rappel: [92, 125], thematique: [140, 215] }; // demi-axes (largeur, hauteur)
+  var ORBITES = ORBITES_BASE;
+  function placerAstres(liste) {
+    var pos = {};
+    // sans cours général, les rappels prennent le centre
+    var sansGeneral = !liste.some(function (a) { return categorie(a) === 'general'; });
+    ORBITES = { general: ORBITES_BASE.general, rappel: sansGeneral ? ORBITES_BASE.general : ORBITES_BASE.rappel, thematique: ORBITES_BASE.thematique };
+    function angleMoyen(a) { // direction moyenne des astres déjà placés auxquels il est relié
+      var sx = 0, sy = 0;
+      LIENS.forEach(function (l) {
+        var autre = l.de === a.id ? l.vers : l.vers === a.id ? l.de : null;
+        if (autre && pos[autre] && (pos[autre].x || pos[autre].y)) { sx += pos[autre].x; sy += pos[autre].y; }
       });
-      var pas = 1 - it / 340;
-      ASTRES.forEach(function (a) {
-        var A = pos[a.id];
-        A.x = Math.max(-RX, Math.min(RX, A.x + Math.max(-12, Math.min(12, A.vx)) * pas));
-        A.y = Math.max(-RY, Math.min(RY, A.y + Math.max(-12, Math.min(12, A.vy)) * pas));
-      });
+      return sx || sy ? Math.atan2(sy, sx) : null;
     }
-    // dernière passe : écarter les astres dont les boîtes (astre + nom) se chevauchent
-    var boite = {};
-    ASTRES.forEach(function (a) {
-      var r = rayonAstre(a), l = couper(a.titre, 18), lw = Math.max.apply(null, l.map(function (t) { return t.length; })) * 6.2;
-      boite[a.id] = { dx: Math.max(r + 10, lw / 2 + 3), haut: r + 10, bas: r + 22 + l.length * 12 + (a.chap ? 0 : 12) };
+    ['general', 'rappel', 'thematique'].forEach(function (cat, c) {
+      var groupe = liste.filter(function (a) { return categorie(a) === cat; });
+      var n = groupe.length; if (!n) return;
+      var o = ORBITES[cat];
+      if (n === 1 && (cat === 'general' || ORBITES[cat] === ORBITES_BASE.general)) { pos[groupe[0].id] = { x: 0, y: 0 }; return; }
+      var pas = 2 * Math.PI / n;
+      // angle souhaité (près des astres liés), puis répartition régulière dans cet ordre
+      var voulu = groupe.map(function (a, i) {
+        var m = angleMoyen(a); return { a: a, t: m == null ? -Math.PI / 2 + i * pas + c * 0.5 : m };
+      }).sort(function (u, v) { return u.t - v.t; });
+      var sx = 0, sy = 0;
+      voulu.forEach(function (v, i) { sx += Math.cos(v.t - i * pas); sy += Math.sin(v.t - i * pas); });
+      var depart = Math.atan2(sy, sx);
+      voulu.forEach(function (v, i) {
+        var t = depart + i * pas;
+        pos[v.a.id] = { x: Math.cos(t) * o[0], y: Math.sin(t) * o[1] };
+      });
     });
-    for (var k2 = 0; k2 < 200; k2++) {
+    // écarter les astres dont les boîtes (astre + nom) se chevauchent
+    var boite = {};
+    liste.forEach(function (a) {
+      var r = rayonAstre(a), l = couper(a.titre, 18), lw = Math.max.apply(null, l.map(function (t) { return t.length; })) * 6.2;
+      boite[a.id] = { dx: Math.max(r + 8, lw / 2 + 3), haut: r + 8, bas: r + 20 + l.length * 12 + (a.chap ? 0 : 12) };
+    });
+    for (var k = 0; k < 200; k++) {
       var bouge = false;
-      ASTRES.forEach(function (a, i) {
-        ASTRES.slice(i + 1).forEach(function (b) {
+      liste.forEach(function (a, i) {
+        liste.slice(i + 1).forEach(function (b) {
           var A = pos[a.id], B = pos[b.id], ba = boite[a.id], bb = boite[b.id];
           var ox = ba.dx + bb.dx - Math.abs(A.x - B.x);
           var oy = A.y < B.y ? (A.y + ba.bas) - (B.y - bb.haut) : (B.y + bb.bas) - (A.y - ba.haut);
@@ -653,7 +663,10 @@
     }
     return pos;
   }
-  function rayonAstre(a) { return 13 + 3.2 * Math.sqrt(a.chap ? (a.chap.savoirs || []).length : 2); }
+  function rayonAstre(a) {
+    var base = categorie(a) === 'rappel' ? 9 : categorie(a) === 'general' ? 15 : 12;
+    return base + 2.5 * Math.sqrt(a.chap ? (a.chap.savoirs || []).length : 2);
+  }
   function couper(t, n) { // découpe un titre en lignes courtes
     var mots = String(t).split(' '), lignes = [''];
     mots.forEach(function (m) {
@@ -663,65 +676,74 @@
     return lignes.slice(0, 3);
   }
   function dessinerGalaxie(zone) {
-    var pos = placerAstres(), rnd = aleaGraine(hash(PARCOURS || 'galaxie'));
+    var liste = astresVisibles(), visibles = {};
+    liste.forEach(function (a) { visibles[a.id] = 1; });
+    var pos = placerAstres(liste), rnd = aleaGraine(hash(PARCOURS || 'galaxie'));
     var info = {};
-    ASTRES.forEach(function (a, i) {
+    liste.forEach(function (a) {
       info[a.id] = {
-        r: rayonAstre(a), coul: COULEURS_ASTRES[i % COULEURS_ASTRES.length],
+        r: rayonAstre(a), coul: COULEURS_CAT[categorie(a)],
         p: a.chap ? progressionChapitre(a.chap) : 0, nd: a.chap ? dus(itemsDuChapitre(a.chap)).length : 0
       };
     });
     var x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
-    ASTRES.forEach(function (a) {
+    liste.forEach(function (a) {
       var P = pos[a.id], r = info[a.id].r;
       x0 = Math.min(x0, P.x - r - 40); x1 = Math.max(x1, P.x + r + 40);
       y0 = Math.min(y0, P.y - r - 12); y1 = Math.max(y1, P.y + r + 50);
     });
+    ['rappel', 'thematique'].forEach(function (cat) { // garder les orbites entières dans le cadre
+      if (!liste.some(function (a) { return categorie(a) === cat; }) || ORBITES[cat] === ORBITES_BASE.general) return;
+      x0 = Math.min(x0, -ORBITES[cat][0] - 6); x1 = Math.max(x1, ORBITES[cat][0] + 6);
+      y0 = Math.min(y0, -ORBITES[cat][1] - 6); y1 = Math.max(y1, ORBITES[cat][1] + 6);
+    });
     var w = x1 - x0, hgt = y1 - y0;
     if (w < 320) { x0 -= (320 - w) / 2; w = 320; }
     if (hgt < 260) { y0 -= (260 - hgt) / 2; hgt = 260; }
-    var etoiles = '';
-    for (var e = 0; e < 70; e++) {
-      etoiles += '<circle class="etoile" cx="' + (x0 + rnd() * w).toFixed(1) + '" cy="' + (y0 + rnd() * hgt).toFixed(1) + '" r="' + (0.4 + rnd() * 1.1).toFixed(2) +
-        '" style="animation-delay:' + (rnd() * 4).toFixed(2) + 's"/>';
+    var fond = '';
+    for (var e = 0; e < 30; e++) {
+      fond += '<circle class="etoile" cx="' + (x0 + rnd() * w).toFixed(1) + '" cy="' + (y0 + rnd() * hgt).toFixed(1) + '" r="' + (0.5 + rnd() * 0.8).toFixed(2) + '"/>';
     }
+    ['rappel', 'thematique'].forEach(function (cat) { // orbites en fond
+      if (liste.some(function (a) { return categorie(a) === cat; }) && ORBITES[cat] !== ORBITES_BASE.general)
+        fond += '<ellipse class="orbite" rx="' + ORBITES[cat][0] + '" ry="' + ORBITES[cat][1] + '"/>';
+    });
     function bord(a, b, marge) { // point sur le bord de l'astre a, en direction de b
       var A = pos[a], B = pos[b], dx = B.x - A.x, dy = B.y - A.y, d = Math.sqrt(dx * dx + dy * dy) || 1, r = info[a].r + marge;
       return { x: A.x + dx / d * r, y: A.y + dy / d * r };
     }
-    var traits = LIENS.map(function (l, i) {
-      var a = bord(l.de, l.vers, 5), b = bord(l.vers, l.de, l.type === 'prerequis' ? 9 : 5);
-      var mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2, dx = b.x - a.x, dy = b.y - a.y;
-      var c = { x: mx - dy * 0.15, y: my + dx * 0.15 }; // légère courbe
-      return '<path class="lien lien-' + l.type + '" data-de="' + esc(l.de) + '" data-vers="' + esc(l.vers) + '" d="M' + a.x.toFixed(1) + ' ' + a.y.toFixed(1) +
-        ' Q' + c.x.toFixed(1) + ' ' + c.y.toFixed(1) + ' ' + b.x.toFixed(1) + ' ' + b.y.toFixed(1) + '"' +
-        (l.type === 'prerequis' ? ' marker-end="url(#fleche)"' : '') + '><title>' +
+    var traits = LIENS.filter(function (l) { return visibles[l.de] && visibles[l.vers]; }).map(function (l) {
+      var a = bord(l.de, l.vers, 4), b = bord(l.vers, l.de, l.type === 'prerequis' ? 8 : 4);
+      var principal = l.type === 'prerequis' && categorie(astre(l.de)) !== 'thematique';
+      return '<path class="lien lien-' + l.type + (principal ? '' : ' secondaire') + '" data-de="' + esc(l.de) + '" data-vers="' + esc(l.vers) + '" d="M' + a.x.toFixed(1) + ' ' + a.y.toFixed(1) +
+        ' L' + b.x.toFixed(1) + ' ' + b.y.toFixed(1) + '"' + (l.type === 'prerequis' ? ' marker-end="url(#fleche)"' : '') + '><title>' +
         esc(astre(l.de).titre + (l.type === 'prerequis' ? ' → ' : ' ↔ ') + astre(l.vers).titre + (l.textes.length ? ' : ' + l.textes.join(', ') : '')) + '</title></path>';
     }).join('');
-    var astres = ASTRES.map(function (a) {
-      var P = pos[a.id], I = info[a.id], circ = 2 * Math.PI * (I.r + 4);
+    var astres = liste.map(function (a) {
+      var P = pos[a.id], I = info[a.id], circ = 2 * Math.PI * (I.r + 3.5), cat = categorie(a);
       var lignes = couper(a.titre, 18);
-      return '<g class="astre' + (a.chap ? '' : ' a-venir') + '" data-astre="' + esc(a.id) + '" tabindex="0" role="button" aria-label="' +
+      return '<g class="astre cat-' + cat + (a.chap ? '' : ' a-venir') + '" data-astre="' + esc(a.id) + '" tabindex="0" role="button" aria-label="' +
         esc(a.titre + (a.chap ? ', progression ' + I.p + ' %' + (I.nd ? ', ' + I.nd + ' à revoir' : '') : ', bientôt')) + '" transform="translate(' + P.x.toFixed(1) + ' ' + P.y.toFixed(1) + ')">' +
-        '<circle class="halo" r="' + (I.r + 10).toFixed(1) + '" fill="' + I.coul + '"/>' +
-        (a.chap ? '<circle class="orbite-prog" r="' + (I.r + 4).toFixed(1) + '"/>' +
-          '<circle class="anneau-prog" r="' + (I.r + 4).toFixed(1) + '" stroke-dasharray="' + (circ * I.p / 100).toFixed(1) + ' ' + circ.toFixed(1) + '" transform="rotate(-90)"/>' : '') +
+        (a.chap && I.p ? '<circle class="anneau-prog" r="' + (I.r + 3.5).toFixed(1) + '" stroke-dasharray="' + (circ * I.p / 100).toFixed(1) + ' ' + circ.toFixed(1) + '" transform="rotate(-90)"/>' : '') +
         '<circle class="corps" r="' + I.r.toFixed(1) + '" fill="' + (a.chap ? I.coul : 'none') + '" stroke="' + I.coul + '"/>' +
-        '<circle class="reflet" r="' + (I.r * 0.35).toFixed(1) + '" cx="' + (-I.r * 0.35).toFixed(1) + '" cy="' + (-I.r * 0.35).toFixed(1) + '"/>' +
-        (I.nd ? '<g class="pastille" transform="translate(' + (I.r * 0.75).toFixed(1) + ' ' + (-I.r * 0.75).toFixed(1) + ')"><circle r="8"/><text dy="3.5">' + (I.nd > 99 ? '99' : I.nd) + '</text></g>' : '') +
-        '<text class="nom" y="' + (I.r + 18).toFixed(1) + '">' + lignes.map(function (t, k) {
+        '<text class="nom" y="' + (I.r + 16).toFixed(1) + '">' + lignes.map(function (t, k) {
           return '<tspan x="0" dy="' + (k ? 12 : 0) + '">' + esc(t) + '</tspan>';
         }).join('') + (a.chap ? '' : '<tspan x="0" dy="12" class="bientot">bientôt</tspan>') + '</text></g>';
     }).join('');
+    var cats = {}; liste.forEach(function (a) { cats[categorie(a)] = 1; });
+    var noms = { general: 'cours généraux', rappel: 'rappels', thematique: 'cours thématiques' };
     zone.innerHTML = '<div class="galaxie">' +
-      '<svg viewBox="' + [x0, y0, w, hgt].map(function (v) { return v.toFixed(1); }).join(' ') + '" role="group" aria-label="Galaxie des chapitres : touche un astre pour voir ses liens">' +
+      '<svg viewBox="' + [x0, y0, w, hgt].map(function (v) { return v.toFixed(1); }).join(' ') + '" role="group" aria-label="Galaxie des chapitres : cours généraux au centre, cours thématiques au bord. Touche un astre pour voir ses liens.">' +
       '<defs><marker id="fleche" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">' +
       '<path d="M0 0 L10 5 L0 10 z" class="pointe"/></marker></defs>' +
-      etoiles + traits + astres + '</svg>' +
-      '<p class="legende"><span class="l-prerequis"></span> à voir avant · <span class="l-commun"></span> notions communes · <span class="l-anneau"></span> progression</p></div>' +
+      fond + traits + astres + '</svg>' +
+      '<p class="legende">' + ['general', 'rappel', 'thematique'].filter(function (c) { return cats[c]; }).map(function (c) {
+        return '<span class="pastille-cat" style="background:' + COULEURS_CAT[c] + '"></span> ' + noms[c];
+      }).join(' · ') + '<br><span class="l-prerequis"></span> à voir avant · <span class="l-commun"></span> notions communes<br><small>Touche un astre pour voir tous ses liens.</small></p></div>' +
       '<div id="fiche-astre" class="fiche-astre" aria-live="polite"><p class="note">Touche un astre pour voir ses liens avec les autres chapitres.</p></div>';
     function choisir(id) {
       var a = astre(id), L = liensDe(id), voisins = {};
+      ['avant', 'apres', 'communs'].forEach(function (k) { L[k] = L[k].filter(function (v) { return visibles[v.id]; }); });
       voisins[id] = 1;
       L.avant.concat(L.apres, L.communs).forEach(function (v) { voisins[v.id] = 1; });
       $$('.astre', zone).forEach(function (g) {

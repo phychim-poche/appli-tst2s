@@ -14,13 +14,15 @@
       "id": "tst2s-outils-maths",
       "titre": "Outils maths pour la chimie",
       "ordre": 0,
-      "version": 1
+      "version": 1,
+      "categorie": "rappel"
     },
     {
       "id": "tst2s-acides-amines",
       "titre": "Acides aminés",
       "ordre": 1,
-      "version": 1
+      "version": 1,
+      "categorie": "thematique"
     }
   ]
 }

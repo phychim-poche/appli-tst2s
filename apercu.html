@@ -158,38 +158,34 @@ main { max-width: 640px; margin: 0 auto; padding: 1em 1em 4em; outline: none; }
 .bascule-vue { display: flex; gap: .3em; }
 .bascule-vue .btn { background: var(--bleu-clair); color: var(--bleu); }
 .bascule-vue .btn[aria-pressed=true] { background: var(--bleu); color: #fff; }
-.galaxie { margin-top: .6em; border-radius: var(--rayon); overflow: hidden; background: radial-gradient(ellipse at 50% 45%, #2a3d6b 0%, #141c38 55%, #0a0f22 100%); }
-.galaxie svg { display: block; width: 100%; height: auto; max-height: 70vh; font-family: inherit; }
-.etoile { fill: #fff; opacity: .55; animation: scintille 4s ease-in-out infinite; }
-@keyframes scintille { 50% { opacity: .15; } }
-.lien { fill: none; stroke: #b9c7ea; stroke-width: 1.6; opacity: .7; transition: opacity .2s; }
-.lien-commun { stroke: #f2b632; stroke-dasharray: 5 4; }
-.lien.actif { opacity: 1; stroke-width: 2.4; }
-.lien.eteint { opacity: .15; }
+.option-rappels { display: flex; align-items: center; gap: .5em; font-size: .92em; color: var(--gris); margin: .5em 0 0; }
+.option-rappels input { width: 22px; height: 22px; }
+.galaxie { margin-top: .6em; border-radius: var(--rayon); overflow: hidden; background: #131b36; }
+.galaxie svg { display: block; width: 100%; height: auto; max-height: 75vh; font-family: inherit; }
+.etoile { fill: #fff; opacity: .35; }
+.orbite { fill: none; stroke: rgba(255, 255, 255, .1); stroke-width: 1; }
+.lien { fill: none; stroke: #b9c7ea; stroke-width: 1.5; opacity: .6; transition: opacity .2s; }
+.lien-commun { stroke: #f2b632; stroke-dasharray: 4 4; }
+.lien.actif { opacity: 1; stroke-width: 2.2; }
+.lien.eteint { opacity: .12; }
+.lien.secondaire:not(.actif) { opacity: 0; }
 .pointe { fill: #b9c7ea; }
 .astre { cursor: pointer; transition: opacity .2s; outline: none; }
-.astre .halo { opacity: .18; }
 .astre .corps { stroke-width: 2; }
-.astre .reflet { fill: #fff; opacity: .35; pointer-events: none; }
-.astre .orbite-prog { fill: none; stroke: rgba(255, 255, 255, .15); stroke-width: 3; }
-.astre .anneau-prog { fill: none; stroke: #7fe0a0; stroke-width: 3; stroke-linecap: round; }
-.astre .nom { fill: #fff; font-size: 11px; font-weight: 600; text-anchor: middle; paint-order: stroke; stroke: #0a0f22; stroke-width: 3px; }
+.astre .anneau-prog { fill: none; stroke: #7fe0a0; stroke-width: 2.5; stroke-linecap: round; }
+.astre .nom { fill: #fff; font-size: 11px; font-weight: 600; text-anchor: middle; paint-order: stroke; stroke: #131b36; stroke-width: 3px; }
+.astre.cat-rappel .nom { font-weight: 400; fill: #d5ddf0; }
 .astre .bientot { font-weight: 400; font-style: italic; fill: #b9c7ea; }
 .astre.a-venir .corps { stroke-dasharray: 3 3; }
-.astre.a-venir .halo { opacity: .07; }
-.astre .pastille circle { fill: var(--jaune); stroke: #0a0f22; stroke-width: 1.5; }
-.astre .pastille text { fill: #3a2a00; font-size: 9px; font-weight: 700; text-anchor: middle; }
-.astre:hover .halo, .astre:focus-visible .halo, .astre.choisi .halo { opacity: .45; }
-.astre:focus-visible .corps { stroke: #fff; stroke-width: 3; }
+.astre:focus-visible .corps, .astre.choisi .corps { stroke: #fff; stroke-width: 3; }
 .astre.eteint { opacity: .3; }
-.legende { color: #d5ddf0; font-size: .78em; margin: 0; padding: .3em .8em .6em; text-align: center; }
+.legende { color: #d5ddf0; font-size: .78em; margin: 0; padding: .3em .8em .6em; text-align: center; line-height: 1.7; }
 .legende span { display: inline-block; width: 1.6em; height: 0; vertical-align: middle; border-top: 2px solid #b9c7ea; }
 .legende .l-commun { border-top: 2px dashed #f2b632; }
-.legende .l-anneau { width: .9em; height: .9em; border: 2px solid #7fe0a0; border-radius: 50%; }
+.legende .pastille-cat { width: .8em; height: .8em; border: 0; border-radius: 50%; }
 .fiche-astre { background: var(--carte); border: 1px solid var(--bord); border-radius: var(--rayon); padding: .8em 1em; margin-top: .6em; }
 .fiche-astre .note { margin: .3em 0; }
 a.lien-point { text-decoration: none; }
-@media (prefers-reduced-motion: reduce) { .etoile { animation: none; } }
 
 </style>
 </head>
@@ -203,7 +199,7 @@ a.lien-point { text-decoration: none; }
 </header>
 <main id="app" tabindex="-1"><p class="chargement">Chargement…</p></main>
 <div id="modale" class="modale" hidden></div>
-<script>window.PARCOURS_INLINE = {"parcours": "tst2s", "titre": "Terminale ST2S", "reglages": {"nb_questions": {"2": 6, "5": 12, "10": 20}}, "messages_erreurs": {}, "chapitres": [{"id": "tst2s-outils-maths", "titre": "Outils maths pour la chimie", "ordre": 0, "version": 1}, {"id": "tst2s-acides-amines", "titre": "Acides aminés", "ordre": 1, "version": 1}]};
+<script>window.PARCOURS_INLINE = {"parcours": "tst2s", "titre": "Terminale ST2S", "reglages": {"nb_questions": {"2": 6, "5": 12, "10": 20}}, "messages_erreurs": {}, "chapitres": [{"id": "tst2s-outils-maths", "titre": "Outils maths pour la chimie", "ordre": 0, "version": 1, "categorie": "rappel"}, {"id": "tst2s-acides-amines", "titre": "Acides aminés", "ordre": 1, "version": 1, "categorie": "thematique"}]};
 window.CHAPITRES_INLINE = [{"id": "tst2s-outils-maths", "parcours": "tst2s", "titre": "Outils maths pour la chimie", "ordre": 0, "version": 1, "pearltrees": "", "reglages": {"nb_questions": {"2": 8}, "tolerance": 0.001}, "_note": "MINI-ÉCHANTILLON DE TEST (conversions, puissances de 10) pour les sessions de 2 min. À remplacer par le vrai chapitre transversal.", "savoirs": [{"id": "om-conversions-volume", "titre": "Convertir des volumes (mL, L)", "nature": "procedural", "partie": "I. Unités", "prerequis": []}, {"id": "om-puissances", "titre": "Puissances de 10 et affichage de la calculatrice", "nature": "procedural", "partie": "II. Nombres", "prerequis": []}], "competences": [{"id": "unites", "titre": "Unités et conversions", "transversale": true}, {"id": "outils-maths", "titre": "Outils maths", "transversale": true}], "cartes_cours": [{"savoir": "om-conversions-volume", "titre": "Convertir des volumes", "essentiel": "1 L = [[1000 mL]] et 1 mL = [[0,001 L]]", "unites": "mL → L : [[diviser par 1000]]", "exemple": "250 mL = 250 × 1 mL = 250 × 0,001 L = [[0,250 L]]", "piege": "Un volume en litres est plus petit en nombre qu'en millilitres."}, {"savoir": "om-puissances", "titre": "Puissances de 10", "essentiel": "10⁻³ = [[0,001]] ; 10³ = [[1000]]", "unites": "Calculatrice : « 5E-04 » signifie [[5 × 10⁻⁴ = 0,0005]]", "exemple": "2,5 × 10⁻² = [[0,025]]", "piege": "« E-04 » n'est pas une décimale : c'est l'exposant de 10."}], "cartes": [{"id": "om-k001", "faux": ["1 L = 100 mL"], "savoir": "om-conversions-volume", "competence": "unites", "recto": "1 L = combien de mL ?", "verso": "1 L = 1000 mL", "sessions": [2, 5, 10]}, {"id": "om-k002", "faux": ["multiplie par 1000"], "savoir": "om-conversions-volume", "competence": "unites", "recto": "Pour passer de mL à L, on…", "verso": "divise par 1000", "sessions": [2, 5, 10]}, {"id": "om-k003", "faux": ["0,0001"], "savoir": "om-puissances", "competence": "outils-maths", "recto": "Que vaut 10⁻³ ?", "verso": "0,001", "sessions": [2, 5, 10]}, {"id": "om-k004", "faux": ["3,02"], "savoir": "om-puissances", "competence": "outils-maths", "recto": "La calculatrice affiche 3E-02. Quelle valeur ?", "verso": "3 × 10⁻² = 0,03", "sessions": [2, 5, 10]}], "exercices": [{"id": "om-e001", "savoir": "om-conversions-volume", "competence": "unites", "type": "conversion", "sessions": [2, 5, 10], "variables": {"V": [25, 950, 25]}, "enonce": "Convertir {V} mL en litres.", "reponse": "V / 1000", "unite": "L", "tolerance": 0.001, "chiffres_significatifs": 3, "erreurs": {"U1": ["V * 1000", "V / 100", "V / 10"]}, "correction": "{V} mL = {V} × 0,001 L = {reponse} L"}, {"id": "om-e002", "savoir": "om-conversions-volume", "competence": "unites", "type": "conversion", "sessions": [2, 5, 10], "variables": {"V": [0.05, 2.0, 0.05]}, "enonce": "Convertir {V} L en millilitres.", "reponse": "V * 1000", "unite": "mL", "tolerance": 0.001, "chiffres_significatifs": 3, "erreurs": {"U1": ["V / 1000", "V * 100"]}, "correction": "{V} L = {V} × 1000 mL = {reponse} mL"}, {"id": "om-e003", "savoir": "om-puissances", "competence": "outils-maths", "type": "qcm", "sessions": [2, 5, 10], "variables": {"a": [2, 9, 1], "e": [2, 3, 1]}, "enonce": "La calculatrice affiche {a}E-0{e}. Quelle est la valeur ?", "choix": [{"texte": "{=a/10^e}", "juste": true}, {"texte": "{a},0{e}", "erreur": "M5"}, {"texte": "{=a*10^e}", "erreur": "M5"}], "chiffres_significatifs": 1, "correction": "{a}E-0{e} = {a} × 10^-{e} = {=a/10^e}"}, {"id": "om-e004", "savoir": "om-puissances", "competence": "outils-maths", "type": "qcm", "sessions": [2, 5, 10], "enonce": "Quelle concentration est la plus grande ?", "choix": [{"texte": "0,3 mol/L", "juste": true}, {"texte": "0,25 mol/L", "erreur": "M2"}, {"texte": "0,125 mol/L", "erreur": "M2"}], "correction": "0,3 = 0,300 > 0,250 > 0,125 : on compare chiffre par chiffre."}]}, {"id": "tst2s-acides-amines", "parcours": "tst2s", "titre": "Acides aminés", "ordre": 1, "version": 1, "pearltrees": "", "reglages": {"part_nouveau": 0.6}, "messages_erreurs": {"C4": "n se mesure en mol, m en g. Quelle grandeur relie les deux pour un acide aminé ?"}, "_note": "ÉCHANTILLON DE TEST du moteur, rédigé sans le cours du professeur. Le vrai chapitre sera produit avec la compétence preparer-chapitre-appli.", "savoirs": [{"id": "aa-structure", "titre": "Structure d'un acide aminé", "nature": "declaratif", "partie": "I. Structure des acides aminés", "prerequis": []}, {"id": "aa-chiralite", "titre": "Carbone asymétrique et chiralité", "nature": "declaratif", "partie": "I. Structure des acides aminés", "prerequis": ["se-carbone-asymetrique"]}, {"id": "aa-fischer", "titre": "Représentation de Fischer, séries D et L", "nature": "declaratif", "partie": "I. Structure des acides aminés", "prerequis": []}, {"id": "aa-peptide", "titre": "Liaison peptidique, condensation et hydrolyse", "nature": "declaratif", "partie": "II. Des acides aminés aux protéines", "prerequis": []}, {"id": "aa-quantite", "titre": "Masse molaire et quantité de matière", "nature": "procedural", "partie": "III. Calculs", "prerequis": ["om-conversions-volume"]}], "competences": [{"id": "restituer", "titre": "Restituer une connaissance", "transversale": false}, {"id": "identifier", "titre": "Identifier un groupe caractéristique, un carbone asymétrique", "transversale": false}, {"id": "calculer", "titre": "Effectuer un calcul", "transversale": false}, {"id": "unites", "titre": "Unités et conversions", "transversale": true}, {"id": "outils-maths", "titre": "Outils maths", "transversale": true}, {"id": "vocabulaire", "titre": "Vocabulaire scientifique", "transversale": true}], "cartes_cours": [{"savoir": "aa-structure", "titre": "Structure d'un acide aminé", "essentiel": "Formule générale : [[H₂N–CH(R)–COOH]]", "unites": "Deux groupes caractéristiques : [[amine –NH₂]] et [[carboxyle –COOH]], portés par le même carbone (carbone α)", "exemple": "Glycine : R = H ; alanine : R = [[CH₃]]", "piege": "R est la chaîne latérale : c'est elle qui change d'un acide aminé à l'autre."}, {"savoir": "aa-chiralite", "titre": "Carbone asymétrique et chiralité", "essentiel": "Carbone asymétrique : carbone lié à [[4 atomes ou groupes d'atomes différents]]", "unites": "Molécule chirale : [[non superposable à son image dans un miroir]] ; les deux formes sont des [[énantiomères]]", "exemple": "Alanine : le carbone α porte H, CH₃, NH₂, COOH → [[asymétrique]]", "piege": "La glycine (R = H) n'a pas de carbone asymétrique : elle n'est pas chirale."}, {"savoir": "aa-fischer", "titre": "Représentation de Fischer", "essentiel": "Chaîne carbonée verticale, [[–COOH en haut]], R en bas", "unites": "–NH₂ à gauche : série [[L]] ; –NH₂ à droite : série [[D]]", "exemple": "Les acides aminés naturels des protéines sont de la série [[L]]", "piege": "Les traits horizontaux pointent vers l'observateur, les verticaux vers l'arrière."}, {"savoir": "aa-peptide", "titre": "Liaison peptidique", "essentiel": "Liaison peptidique : [[–CO–NH–]]", "unites": "Formation : [[condensation]] avec élimination d'[[une molécule d'eau]] ; réaction inverse : [[hydrolyse]]", "exemple": "Glycine + alanine → [[Gly-Ala ou Ala-Gly]] + H₂O", "piege": "Gly-Ala et Ala-Gly sont deux dipeptides différents : l'ordre compte."}, {"savoir": "aa-quantite", "titre": "Masse molaire et quantité de matière", "essentiel": "n = [[m / M]] et C = [[n / V]]", "unites": "n en [[mol]] · m en [[g]] · M en [[g/mol]] · V en [[L]] · C en [[mol/L]]", "exemple": "7,5 g de glycine (M = 75 g/mol) → n = [[0,10 mol]]", "piege": "Convertir le volume en litres avant de calculer une concentration."}], "cartes": [{"id": "aa-k001", "faux": ["H₂N–CH₂–CH₂–OH"], "savoir": "aa-structure", "competence": "restituer", "recto": "Formule générale d'un acide aminé ?", "verso": "H₂N–CH(R)–COOH", "sessions": [2, 5, 10]}, {"id": "aa-k002", "faux": ["Le groupe hydroxyle –OH et le groupe carbonyle C=O"], "savoir": "aa-structure", "competence": "identifier", "recto": "Quels sont les deux groupes caractéristiques d'un acide aminé ?", "verso": "Le groupe amine –NH₂ et le groupe carboxyle –COOH", "sessions": [2, 5, 10]}, {"id": "aa-k003", "faux": ["Le groupe carboxyle"], "savoir": "aa-structure", "competence": "vocabulaire", "recto": "Que désigne R dans la formule d'un acide aminé ?", "verso": "La chaîne latérale, propre à chaque acide aminé", "sessions": [2, 5, 10]}, {"id": "aa-k004", "faux": ["Un carbone lié à quatre atomes identiques"], "savoir": "aa-chiralite", "competence": "restituer", "recto": "Qu'est-ce qu'un carbone asymétrique ?", "verso": "Un carbone lié à quatre atomes ou groupes d'atomes différents", "sessions": [2, 5, 10]}, {"id": "aa-k005", "faux": ["Une molécule qui contient un atome de chlore"], "savoir": "aa-chiralite", "competence": "vocabulaire", "recto": "Qu'est-ce qu'une molécule chirale ?", "verso": "Une molécule non superposable à son image dans un miroir", "sessions": [2, 5, 10]}, {"id": "aa-k006", "faux": ["L'alanine (R = CH₃)"], "savoir": "aa-chiralite", "competence": "identifier", "recto": "Quel acide aminé n'a pas de carbone asymétrique ?", "verso": "La glycine (R = H)", "sessions": [2, 5, 10]}, {"id": "aa-k007", "faux": ["Des isotopes"], "savoir": "aa-chiralite", "competence": "vocabulaire", "recto": "Comment appelle-t-on deux molécules images l'une de l'autre dans un miroir, non superposables ?", "verso": "Des énantiomères", "sessions": [2, 5, 10]}, {"id": "aa-k008", "faux": ["En bas de la chaîne carbonée verticale"], "savoir": "aa-fischer", "competence": "restituer", "recto": "En représentation de Fischer d'un acide aminé, où place-t-on –COOH ?", "verso": "En haut de la chaîne carbonée verticale", "sessions": [2, 5, 10]}, {"id": "aa-k009", "faux": ["Série D"], "savoir": "aa-fischer", "competence": "identifier", "recto": "Fischer : –NH₂ est à gauche. Série D ou L ?", "verso": "Série L", "sessions": [2, 5, 10]}, {"id": "aa-k010", "faux": ["À la série D"], "savoir": "aa-fischer", "competence": "restituer", "recto": "À quelle série appartiennent les acides aminés naturels ?", "verso": "À la série L", "sessions": [2, 5, 10]}, {"id": "aa-k011", "faux": ["–COO–"], "savoir": "aa-peptide", "competence": "restituer", "recto": "Formule de la liaison peptidique ?", "verso": "–CO–NH–", "sessions": [2, 5, 10]}, {"id": "aa-k012", "faux": ["Une hydrolyse (avec ajout d'une molécule d'eau)"], "savoir": "aa-peptide", "competence": "vocabulaire", "recto": "Comment s'appelle la réaction qui forme un dipeptide ?", "verso": "Une condensation (avec élimination d'une molécule d'eau)", "sessions": [2, 5, 10]}, {"id": "aa-k013", "faux": ["Une condensation"], "savoir": "aa-peptide", "competence": "vocabulaire", "recto": "Comment s'appelle la réaction qui coupe une liaison peptidique ?", "verso": "Une hydrolyse", "sessions": [2, 5, 10]}, {"id": "aa-k014", "faux": ["n = M / m"], "savoir": "aa-quantite", "competence": "restituer", "recto": "Relation entre n, m et M ?", "verso": "n = m / M", "sessions": [2, 5, 10]}, {"id": "aa-k015", "faux": ["mol/g"], "savoir": "aa-quantite", "competence": "unites", "recto": "Unité de la masse molaire ?", "verso": "g/mol (g·mol⁻¹)", "sessions": [2, 5, 10]}], "exercices": [{"id": "aa-e001", "savoir": "aa-quantite", "competence": "calculer", "type": "numerique", "sessions": [2, 5, 10], "variables": {"m": [1.5, 15.0, 1.5]}, "enonce": "On pèse {m} g de glycine (M = 75 g/mol). Calculer la quantité de matière n.", "reponse": "m / 75", "unite": "mol", "tolerance": 0.02, "chiffres_significatifs": 2, "erreurs": {"C4": "m", "K1": ["75 / m", "m * 75"]}, "correction": "n = m / M = {m} / 75 = {reponse} mol"}, {"id": "aa-e002", "savoir": "aa-quantite", "competence": "calculer", "type": "numerique", "sessions": [5, 10], "variables": {"n": [0.01, 0.2, 0.01]}, "enonce": "Quelle masse d'alanine (M = 89 g/mol) faut-il peser pour avoir n = {n} mol ?", "reponse": "n * 89", "unite": "g", "tolerance": 0.02, "chiffres_significatifs": 2, "erreurs": {"K1": ["n / 89", "89 / n"]}, "correction": "m = n × M = {n} × 89 = {reponse} g"}, {"id": "aa-e003", "savoir": "aa-quantite", "competence": "calculer", "type": "numerique", "sessions": [2, 5, 10], "variables": {"m": [0.5, 5.0, 0.5], "V": [100, 500, 50]}, "enonce": "On dissout {m} g de glycine pour obtenir {V} mL de solution. Calculer la concentration massique Cm.", "reponse": "m / (V / 1000)", "unite": "g/L", "tolerance": 0.02, "chiffres_significatifs": 2, "erreurs": {"U1": "m / V", "M1": "(V / 1000) / m"}, "correction": "V = {V} mL = {=V/1000} L ; Cm = m / V = {reponse} g/L"}, {"id": "aa-e004", "savoir": "aa-quantite", "competence": "calculer", "type": "numerique", "sessions": [5, 10], "variables": {"m": [0.89, 8.9, 0.89], "V": [100, 500, 100]}, "enonce": "On dissout {m} g d'alanine (M = 89 g/mol) pour obtenir {V} mL de solution. Calculer la concentration molaire C.", "reponse": "(m / 89) / (V / 1000)", "unite": "mol/L", "tolerance": 0.02, "chiffres_significatifs": 2, "erreurs": {"C5": "m / (V / 1000)", "U1": "(m / 89) / V", "C4": "m / V"}, "correction": "n = {m} / 89 = {=m/89} mol ; V = {=V/1000} L ; C = n / V = {reponse} mol/L"}, {"id": "aa-e005", "savoir": "aa-quantite", "competence": "outils-maths", "type": "isoler", "sessions": [2, 5, 10], "enonce": "n = m / M. Exprimer la masse m.", "choix": [{"texte": "m = n × M", "juste": true}, {"texte": "m = n / M", "erreur": "K1"}, {"texte": "m = M / n", "erreur": "M3"}, {"texte": "m = n + M", "erreur": "K2"}], "correction": "On multiplie les deux membres par M : n × M = m."}, {"id": "aa-e006", "savoir": "aa-quantite", "competence": "outils-maths", "type": "isoler", "sessions": [2, 5, 10], "enonce": "n = m / M. Exprimer la masse molaire M.", "choix": [{"texte": "M = m / n", "juste": true}, {"texte": "M = n / m", "erreur": "K1"}, {"texte": "M = n × m", "erreur": "M3"}], "correction": "n × M = m, puis on divise par n : M = m / n. Vérification : si m double, M double."}, {"id": "aa-e007", "savoir": "aa-peptide", "competence": "calculer", "type": "numerique", "sessions": [5, 10], "enonce": "M(glycine) = 75 g/mol et M(alanine) = 89 g/mol. Calculer la masse molaire du dipeptide Gly-Ala (M(H₂O) = 18 g/mol).", "reponse": "75 + 89 - 18", "unite": "g/mol", "tolerance": 0.005, "chiffres_significatifs": 3, "erreurs": {"EAU": "75 + 89"}, "messages": {"EAU": "La condensation libère quelque chose. Qu'est-ce qui part ?"}, "correction": "M = 75 + 89 − 18 = 146 g/mol (une molécule d'eau est éliminée)."}, {"id": "aa-e008", "savoir": "aa-peptide", "competence": "restituer", "type": "qcm", "sessions": [2, 5, 10], "enonce": "Avec la glycine (Gly) et l'alanine (Ala), combien de dipeptides différents peut-on former si chacun peut être utilisé deux fois ?", "choix": [{"texte": "4 : Gly-Gly, Gly-Ala, Ala-Gly, Ala-Ala", "juste": true}, {"texte": "2 : Gly-Ala et Ala-Gly"}, {"texte": "3 : Gly-Gly, Gly-Ala, Ala-Ala"}], "messages": {"faux": "L'ordre compte, et un acide aminé peut se lier à lui-même."}, "correction": "4 dipeptides : Gly-Gly, Gly-Ala, Ala-Gly, Ala-Ala."}, {"id": "aa-e009", "savoir": "aa-chiralite", "competence": "identifier", "type": "qcm", "sessions": [2, 5, 10], "enonce": "L'alanine H₂N–CH(CH₃)–COOH possède-t-elle un carbone asymétrique ?", "choix": [{"texte": "Oui, le carbone qui porte –NH₂", "juste": true}, {"texte": "Oui, le carbone du groupe –COOH"}, {"texte": "Non, aucun"}], "messages": {"faux": "Compte les quatre voisins de chaque carbone : sont-ils tous différents ?"}, "correction": "Le carbone α porte H, CH₃, NH₂ et COOH : quatre groupes différents."}, {"id": "aa-e010", "savoir": "aa-quantite", "competence": "calculer", "type": "enchainement", "sessions": [5, 10], "variables": {"m": [1.5, 9.0, 0.75], "V": [100, 500, 50]}, "enonce": "On dissout {m} g de glycine C₂H₅NO₂ dans de l'eau pour obtenir {V} mL de solution. Données : M(H) = 1, M(C) = 12, M(N) = 14, M(O) = 16 g/mol. Calculer la concentration molaire C.", "etapes": [{"titre": "Masse molaire de la glycine", "question": "Calculer M(C₂H₅NO₂).", "nom": "M", "reponse": "2*12 + 5*1 + 14 + 2*16", "unite": "g/mol", "erreurs": {"K2": ["12 + 1 + 14 + 16"]}}, {"titre": "Quantité de matière", "question": "Calculer n.", "nom": "n", "reponse": "m / M", "unite": "mol", "erreurs": {"C4": "m", "K1": ["M / m", "m * M"]}}, {"titre": "Concentration molaire", "question": "Calculer C (le volume en litres !).", "nom": "C", "reponse": "n / (V / 1000)", "unite": "mol/L", "erreurs": {"U1": "n / V", "C5": "m / (V / 1000)"}}], "leurres": ["Convertir la masse en kg"], "question_finale": "Donne directement la concentration molaire C.", "tolerance": 0.02, "chiffres_significatifs": 2, "correction": "M = 75 g/mol ; n = {m} / 75 = {=m/75} mol ; V = {=V/1000} L ; C = n / V = {reponse} mol/L"}, {"id": "aa-e011", "savoir": "aa-quantite", "competence": "calculer", "type": "enchainement", "sessions": [5, 10], "variables": {"C": [0.05, 0.5, 0.05], "V": [100, 500, 100]}, "enonce": "On veut préparer {V} mL d'une solution d'alanine (M = 89 g/mol) de concentration C = {C} mol/L. Quelle masse faut-il peser ?", "etapes": [{"titre": "Volume en litres", "question": "Convertir V en L.", "nom": "VL", "reponse": "V / 1000", "unite": "L"}, {"titre": "Quantité de matière", "question": "Calculer n.", "nom": "n", "reponse": "C * VL", "unite": "mol", "erreurs": {"K1": "C / VL", "U1": "C * V"}}, {"titre": "Masse à peser", "question": "Calculer m.", "nom": "mm", "reponse": "n * 89", "unite": "g", "erreurs": {"K1": ["n / 89", "89 / n"], "U1": "C * V * 89"}}], "leurres": ["Calculer la concentration massique de l'eau"], "question_finale": "Donne directement la masse m à peser.", "tolerance": 0.02, "chiffres_significatifs": 2, "correction": "V = {=V/1000} L ; n = C × V = {=C*V/1000} mol ; m = n × M = {reponse} g"}]}];</script>
 <script>
 /* Physique-chimie de poche — moteur V1
@@ -770,12 +766,14 @@ window.CHAPITRES_INLINE = [{"id": "tst2s-outils-maths", "parcours": "tst2s", "ti
         '<div class="bascule-vue" role="group" aria-label="Affichage des chapitres">' +
         '<button class="btn petit" data-vue="liste" aria-pressed="' + (vueChapitres() === 'liste') + '">☰ Liste</button>' +
         '<button class="btn petit" data-vue="galaxie" aria-pressed="' + (vueChapitres() === 'galaxie') + '">✦ Galaxie</button></div>' : '') + '</div>' +
+      (aDesRappels() ? '<label class="option-rappels"><input type="checkbox" id="voir-rappels"' + (rappelsVisibles() ? ' checked' : '') + '> Afficher les cours de rappel</label>' : '') +
       (vueChapitres() === 'galaxie' && ASTRES.length > 1 ? '<div id="galaxie"></div>' : listeChapitres());
     rendre(h);
     brancherBoutonsSession();
     $$('[data-vue]').forEach(function (b) {
       b.onclick = function () { etat.reglages.vueChapitres = b.getAttribute('data-vue'); sauver(); ecranAccueil(); };
     });
+    if ($('#voir-rappels')) $('#voir-rappels').onchange = function () { etat.reglages.rappels = this.checked; sauver(); ecranAccueil(); };
     if ($('#galaxie')) dessinerGalaxie($('#galaxie'));
     var r = $('[data-action=reprendre]');
     if (r) r.onclick = function () { location.hash = '#/session'; };
@@ -785,7 +783,7 @@ window.CHAPITRES_INLINE = [{"id": "tst2s-outils-maths", "parcours": "tst2s", "ti
   }
   function listeChapitres() {
     return '<ul class="liste-chapitres">' +
-      CHAPITRES.map(function (ch) {
+      CHAPITRES.filter(function (ch) { return rappelsVisibles() || !astre(ch.id) || categorie(astre(ch.id)) !== 'rappel'; }).map(function (ch) {
         var p = progressionChapitre(ch), nd = dus(itemsDuChapitre(ch)).length;
         return '<li><a href="#/chapitre/' + esc(ch.id) + '"><span class="titre">' + esc(ch.titre) + '</span>' +
           '<span class="barre-prog" aria-label="Progression ' + p + ' %"><span style="width:' + p + '%"></span></span>' +
@@ -794,60 +792,68 @@ window.CHAPITRES_INLINE = [{"id": "tst2s-outils-maths", "parcours": "tst2s", "ti
   }
 
   // ---------------------------------------------------------------- Galaxie des chapitres
-  // Chaque chapitre est un astre (taille = nombre de points à voir, anneau vert = progression).
-  // Les chapitres de base sont au cœur, ceux qui en dépendent sur les orbites suivantes.
-  var COULEURS_ASTRES = ['#f2b632', '#5fb3e6', '#e57c5b', '#7fd18b', '#c49cf0', '#f08fb8', '#6fd6c8', '#e8d36a'];
-  function placerAstres() {
-    var n = ASTRES.length, pos = {}, prof = {};
-    // profondeur = plus long chemin de prérequis menant à l'astre
-    ASTRES.forEach(function (a) { prof[a.id] = 0; });
-    for (var k = 0; k < n; k++) LIENS.forEach(function (l) {
-      if (l.type === 'prerequis' && prof[l.vers] < prof[l.de] + 1 && prof[l.de] + 1 < n) prof[l.vers] = prof[l.de] + 1;
-    });
-    var maxP = Math.max.apply(null, ASTRES.map(function (a) { return prof[a.id]; }).concat([1]));
-    // orbites elliptiques, plus hautes que larges (écran de téléphone)
-    var RX = 125, RY = 200, E = RY / RX, R = (RX - 15) / maxP;
-    ASTRES.forEach(function (a, i) {
-      var ang = i * 2.39996 + 0.6; // angle d'or : astres bien répartis
-      var r = prof[a.id] * R + 25 + (i % 3) * 8;
-      pos[a.id] = { x: Math.cos(ang) * r, y: Math.sin(ang) * r * E, p: prof[a.id] };
-    });
-    // relaxation : répulsion (les noms prennent de la place en largeur), ressorts sur les liens, orbites
-    for (var it = 0; it < 300; it++) {
-      ASTRES.forEach(function (a) {
-        var A = pos[a.id], fx = 0, fy = 0;
-        ASTRES.forEach(function (b) {
-          if (a === b) return;
-          var B = pos[b.id], dx = (A.x - B.x) * 1.6, dy = A.y - B.y, d2 = dx * dx + dy * dy + 0.01, d = Math.sqrt(d2);
-          var f = 14000 / d2; fx += f * dx / d; fy += f * dy / d;
-        });
-        LIENS.forEach(function (l) {
-          var autre = l.de === a.id ? l.vers : l.vers === a.id ? l.de : null;
-          if (!autre) return;
-          var B = pos[autre], dx = B.x - A.x, dy = B.y - A.y, d = Math.sqrt(dx * dx + dy * dy) + 0.01;
-          var f = (d - 110) * 0.03; fx += f * dx / d; fy += f * dy / d;
-        });
-        var u = A.y / E, rc = Math.sqrt(A.x * A.x + u * u) + 0.01, cible = A.p * R + (A.p ? 10 : 0);
-        var fr = (cible - rc) * 0.05; fx += fr * A.x / rc; fy += fr * u / rc * E;
-        A.vx = fx; A.vy = fy;
+  // Disposition simple en orbites : cours généraux au centre, cours de rappel sur l'orbite du milieu
+  // (affichables ou non), cours thématiques au bord. Catégorie : champ "categorie" de l'entrée
+  // de index.json (ou du fichier du chapitre) : "general", "thematique" ou "rappel".
+  // Sans catégorie : général si le chapitre sert de base à d'autres sans en demander lui-même, sinon thématique.
+  var COULEURS_CAT = { general: '#f2b632', rappel: '#9fb4d9', thematique: '#5fb3e6' };
+  function categorie(a) {
+    var c = (a.entree && a.entree.categorie) || (a.chap && a.chap.categorie);
+    if (c) { c = String(c).toLowerCase().replace('é', 'e'); if (COULEURS_CAT[c]) return c; }
+    var L = liensDe(a.id);
+    return L.apres.length && !L.avant.length ? 'general' : 'thematique';
+  }
+  function rappelsVisibles() {
+    var r = etat.reglages.rappels;
+    return r == null ? conf('afficher_rappels') !== false : !!r;
+  }
+  function astresVisibles() {
+    return ASTRES.filter(function (a) { return rappelsVisibles() || categorie(a) !== 'rappel'; });
+  }
+  function aDesRappels() { return ASTRES.some(function (a) { return categorie(a) === 'rappel'; }); }
+  var ORBITES_BASE = { general: [48, 62], rappel: [92, 125], thematique: [140, 215] }; // demi-axes (largeur, hauteur)
+  var ORBITES = ORBITES_BASE;
+  function placerAstres(liste) {
+    var pos = {};
+    // sans cours général, les rappels prennent le centre
+    var sansGeneral = !liste.some(function (a) { return categorie(a) === 'general'; });
+    ORBITES = { general: ORBITES_BASE.general, rappel: sansGeneral ? ORBITES_BASE.general : ORBITES_BASE.rappel, thematique: ORBITES_BASE.thematique };
+    function angleMoyen(a) { // direction moyenne des astres déjà placés auxquels il est relié
+      var sx = 0, sy = 0;
+      LIENS.forEach(function (l) {
+        var autre = l.de === a.id ? l.vers : l.vers === a.id ? l.de : null;
+        if (autre && pos[autre] && (pos[autre].x || pos[autre].y)) { sx += pos[autre].x; sy += pos[autre].y; }
       });
-      var pas = 1 - it / 340;
-      ASTRES.forEach(function (a) {
-        var A = pos[a.id];
-        A.x = Math.max(-RX, Math.min(RX, A.x + Math.max(-12, Math.min(12, A.vx)) * pas));
-        A.y = Math.max(-RY, Math.min(RY, A.y + Math.max(-12, Math.min(12, A.vy)) * pas));
-      });
+      return sx || sy ? Math.atan2(sy, sx) : null;
     }
-    // dernière passe : écarter les astres dont les boîtes (astre + nom) se chevauchent
-    var boite = {};
-    ASTRES.forEach(function (a) {
-      var r = rayonAstre(a), l = couper(a.titre, 18), lw = Math.max.apply(null, l.map(function (t) { return t.length; })) * 6.2;
-      boite[a.id] = { dx: Math.max(r + 10, lw / 2 + 3), haut: r + 10, bas: r + 22 + l.length * 12 + (a.chap ? 0 : 12) };
+    ['general', 'rappel', 'thematique'].forEach(function (cat, c) {
+      var groupe = liste.filter(function (a) { return categorie(a) === cat; });
+      var n = groupe.length; if (!n) return;
+      var o = ORBITES[cat];
+      if (n === 1 && (cat === 'general' || ORBITES[cat] === ORBITES_BASE.general)) { pos[groupe[0].id] = { x: 0, y: 0 }; return; }
+      var pas = 2 * Math.PI / n;
+      // angle souhaité (près des astres liés), puis répartition régulière dans cet ordre
+      var voulu = groupe.map(function (a, i) {
+        var m = angleMoyen(a); return { a: a, t: m == null ? -Math.PI / 2 + i * pas + c * 0.5 : m };
+      }).sort(function (u, v) { return u.t - v.t; });
+      var sx = 0, sy = 0;
+      voulu.forEach(function (v, i) { sx += Math.cos(v.t - i * pas); sy += Math.sin(v.t - i * pas); });
+      var depart = Math.atan2(sy, sx);
+      voulu.forEach(function (v, i) {
+        var t = depart + i * pas;
+        pos[v.a.id] = { x: Math.cos(t) * o[0], y: Math.sin(t) * o[1] };
+      });
     });
-    for (var k2 = 0; k2 < 200; k2++) {
+    // écarter les astres dont les boîtes (astre + nom) se chevauchent
+    var boite = {};
+    liste.forEach(function (a) {
+      var r = rayonAstre(a), l = couper(a.titre, 18), lw = Math.max.apply(null, l.map(function (t) { return t.length; })) * 6.2;
+      boite[a.id] = { dx: Math.max(r + 8, lw / 2 + 3), haut: r + 8, bas: r + 20 + l.length * 12 + (a.chap ? 0 : 12) };
+    });
+    for (var k = 0; k < 200; k++) {
       var bouge = false;
-      ASTRES.forEach(function (a, i) {
-        ASTRES.slice(i + 1).forEach(function (b) {
+      liste.forEach(function (a, i) {
+        liste.slice(i + 1).forEach(function (b) {
           var A = pos[a.id], B = pos[b.id], ba = boite[a.id], bb = boite[b.id];
           var ox = ba.dx + bb.dx - Math.abs(A.x - B.x);
           var oy = A.y < B.y ? (A.y + ba.bas) - (B.y - bb.haut) : (B.y + bb.bas) - (A.y - ba.haut);
@@ -861,7 +867,10 @@ window.CHAPITRES_INLINE = [{"id": "tst2s-outils-maths", "parcours": "tst2s", "ti
     }
     return pos;
   }
-  function rayonAstre(a) { return 13 + 3.2 * Math.sqrt(a.chap ? (a.chap.savoirs || []).length : 2); }
+  function rayonAstre(a) {
+    var base = categorie(a) === 'rappel' ? 9 : categorie(a) === 'general' ? 15 : 12;
+    return base + 2.5 * Math.sqrt(a.chap ? (a.chap.savoirs || []).length : 2);
+  }
   function couper(t, n) { // découpe un titre en lignes courtes
     var mots = String(t).split(' '), lignes = [''];
     mots.forEach(function (m) {
@@ -871,65 +880,74 @@ window.CHAPITRES_INLINE = [{"id": "tst2s-outils-maths", "parcours": "tst2s", "ti
     return lignes.slice(0, 3);
   }
   function dessinerGalaxie(zone) {
-    var pos = placerAstres(), rnd = aleaGraine(hash(PARCOURS || 'galaxie'));
+    var liste = astresVisibles(), visibles = {};
+    liste.forEach(function (a) { visibles[a.id] = 1; });
+    var pos = placerAstres(liste), rnd = aleaGraine(hash(PARCOURS || 'galaxie'));
     var info = {};
-    ASTRES.forEach(function (a, i) {
+    liste.forEach(function (a) {
       info[a.id] = {
-        r: rayonAstre(a), coul: COULEURS_ASTRES[i % COULEURS_ASTRES.length],
+        r: rayonAstre(a), coul: COULEURS_CAT[categorie(a)],
         p: a.chap ? progressionChapitre(a.chap) : 0, nd: a.chap ? dus(itemsDuChapitre(a.chap)).length : 0
       };
     });
     var x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
-    ASTRES.forEach(function (a) {
+    liste.forEach(function (a) {
       var P = pos[a.id], r = info[a.id].r;
       x0 = Math.min(x0, P.x - r - 40); x1 = Math.max(x1, P.x + r + 40);
       y0 = Math.min(y0, P.y - r - 12); y1 = Math.max(y1, P.y + r + 50);
     });
+    ['rappel', 'thematique'].forEach(function (cat) { // garder les orbites entières dans le cadre
+      if (!liste.some(function (a) { return categorie(a) === cat; }) || ORBITES[cat] === ORBITES_BASE.general) return;
+      x0 = Math.min(x0, -ORBITES[cat][0] - 6); x1 = Math.max(x1, ORBITES[cat][0] + 6);
+      y0 = Math.min(y0, -ORBITES[cat][1] - 6); y1 = Math.max(y1, ORBITES[cat][1] + 6);
+    });
     var w = x1 - x0, hgt = y1 - y0;
     if (w < 320) { x0 -= (320 - w) / 2; w = 320; }
     if (hgt < 260) { y0 -= (260 - hgt) / 2; hgt = 260; }
-    var etoiles = '';
-    for (var e = 0; e < 70; e++) {
-      etoiles += '<circle class="etoile" cx="' + (x0 + rnd() * w).toFixed(1) + '" cy="' + (y0 + rnd() * hgt).toFixed(1) + '" r="' + (0.4 + rnd() * 1.1).toFixed(2) +
-        '" style="animation-delay:' + (rnd() * 4).toFixed(2) + 's"/>';
+    var fond = '';
+    for (var e = 0; e < 30; e++) {
+      fond += '<circle class="etoile" cx="' + (x0 + rnd() * w).toFixed(1) + '" cy="' + (y0 + rnd() * hgt).toFixed(1) + '" r="' + (0.5 + rnd() * 0.8).toFixed(2) + '"/>';
     }
+    ['rappel', 'thematique'].forEach(function (cat) { // orbites en fond
+      if (liste.some(function (a) { return categorie(a) === cat; }) && ORBITES[cat] !== ORBITES_BASE.general)
+        fond += '<ellipse class="orbite" rx="' + ORBITES[cat][0] + '" ry="' + ORBITES[cat][1] + '"/>';
+    });
     function bord(a, b, marge) { // point sur le bord de l'astre a, en direction de b
       var A = pos[a], B = pos[b], dx = B.x - A.x, dy = B.y - A.y, d = Math.sqrt(dx * dx + dy * dy) || 1, r = info[a].r + marge;
       return { x: A.x + dx / d * r, y: A.y + dy / d * r };
     }
-    var traits = LIENS.map(function (l, i) {
-      var a = bord(l.de, l.vers, 5), b = bord(l.vers, l.de, l.type === 'prerequis' ? 9 : 5);
-      var mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2, dx = b.x - a.x, dy = b.y - a.y;
-      var c = { x: mx - dy * 0.15, y: my + dx * 0.15 }; // légère courbe
-      return '<path class="lien lien-' + l.type + '" data-de="' + esc(l.de) + '" data-vers="' + esc(l.vers) + '" d="M' + a.x.toFixed(1) + ' ' + a.y.toFixed(1) +
-        ' Q' + c.x.toFixed(1) + ' ' + c.y.toFixed(1) + ' ' + b.x.toFixed(1) + ' ' + b.y.toFixed(1) + '"' +
-        (l.type === 'prerequis' ? ' marker-end="url(#fleche)"' : '') + '><title>' +
+    var traits = LIENS.filter(function (l) { return visibles[l.de] && visibles[l.vers]; }).map(function (l) {
+      var a = bord(l.de, l.vers, 4), b = bord(l.vers, l.de, l.type === 'prerequis' ? 8 : 4);
+      var principal = l.type === 'prerequis' && categorie(astre(l.de)) !== 'thematique';
+      return '<path class="lien lien-' + l.type + (principal ? '' : ' secondaire') + '" data-de="' + esc(l.de) + '" data-vers="' + esc(l.vers) + '" d="M' + a.x.toFixed(1) + ' ' + a.y.toFixed(1) +
+        ' L' + b.x.toFixed(1) + ' ' + b.y.toFixed(1) + '"' + (l.type === 'prerequis' ? ' marker-end="url(#fleche)"' : '') + '><title>' +
         esc(astre(l.de).titre + (l.type === 'prerequis' ? ' → ' : ' ↔ ') + astre(l.vers).titre + (l.textes.length ? ' : ' + l.textes.join(', ') : '')) + '</title></path>';
     }).join('');
-    var astres = ASTRES.map(function (a) {
-      var P = pos[a.id], I = info[a.id], circ = 2 * Math.PI * (I.r + 4);
+    var astres = liste.map(function (a) {
+      var P = pos[a.id], I = info[a.id], circ = 2 * Math.PI * (I.r + 3.5), cat = categorie(a);
       var lignes = couper(a.titre, 18);
-      return '<g class="astre' + (a.chap ? '' : ' a-venir') + '" data-astre="' + esc(a.id) + '" tabindex="0" role="button" aria-label="' +
+      return '<g class="astre cat-' + cat + (a.chap ? '' : ' a-venir') + '" data-astre="' + esc(a.id) + '" tabindex="0" role="button" aria-label="' +
         esc(a.titre + (a.chap ? ', progression ' + I.p + ' %' + (I.nd ? ', ' + I.nd + ' à revoir' : '') : ', bientôt')) + '" transform="translate(' + P.x.toFixed(1) + ' ' + P.y.toFixed(1) + ')">' +
-        '<circle class="halo" r="' + (I.r + 10).toFixed(1) + '" fill="' + I.coul + '"/>' +
-        (a.chap ? '<circle class="orbite-prog" r="' + (I.r + 4).toFixed(1) + '"/>' +
-          '<circle class="anneau-prog" r="' + (I.r + 4).toFixed(1) + '" stroke-dasharray="' + (circ * I.p / 100).toFixed(1) + ' ' + circ.toFixed(1) + '" transform="rotate(-90)"/>' : '') +
+        (a.chap && I.p ? '<circle class="anneau-prog" r="' + (I.r + 3.5).toFixed(1) + '" stroke-dasharray="' + (circ * I.p / 100).toFixed(1) + ' ' + circ.toFixed(1) + '" transform="rotate(-90)"/>' : '') +
         '<circle class="corps" r="' + I.r.toFixed(1) + '" fill="' + (a.chap ? I.coul : 'none') + '" stroke="' + I.coul + '"/>' +
-        '<circle class="reflet" r="' + (I.r * 0.35).toFixed(1) + '" cx="' + (-I.r * 0.35).toFixed(1) + '" cy="' + (-I.r * 0.35).toFixed(1) + '"/>' +
-        (I.nd ? '<g class="pastille" transform="translate(' + (I.r * 0.75).toFixed(1) + ' ' + (-I.r * 0.75).toFixed(1) + ')"><circle r="8"/><text dy="3.5">' + (I.nd > 99 ? '99' : I.nd) + '</text></g>' : '') +
-        '<text class="nom" y="' + (I.r + 18).toFixed(1) + '">' + lignes.map(function (t, k) {
+        '<text class="nom" y="' + (I.r + 16).toFixed(1) + '">' + lignes.map(function (t, k) {
           return '<tspan x="0" dy="' + (k ? 12 : 0) + '">' + esc(t) + '</tspan>';
         }).join('') + (a.chap ? '' : '<tspan x="0" dy="12" class="bientot">bientôt</tspan>') + '</text></g>';
     }).join('');
+    var cats = {}; liste.forEach(function (a) { cats[categorie(a)] = 1; });
+    var noms = { general: 'cours généraux', rappel: 'rappels', thematique: 'cours thématiques' };
     zone.innerHTML = '<div class="galaxie">' +
-      '<svg viewBox="' + [x0, y0, w, hgt].map(function (v) { return v.toFixed(1); }).join(' ') + '" role="group" aria-label="Galaxie des chapitres : touche un astre pour voir ses liens">' +
+      '<svg viewBox="' + [x0, y0, w, hgt].map(function (v) { return v.toFixed(1); }).join(' ') + '" role="group" aria-label="Galaxie des chapitres : cours généraux au centre, cours thématiques au bord. Touche un astre pour voir ses liens.">' +
       '<defs><marker id="fleche" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">' +
       '<path d="M0 0 L10 5 L0 10 z" class="pointe"/></marker></defs>' +
-      etoiles + traits + astres + '</svg>' +
-      '<p class="legende"><span class="l-prerequis"></span> à voir avant · <span class="l-commun"></span> notions communes · <span class="l-anneau"></span> progression</p></div>' +
+      fond + traits + astres + '</svg>' +
+      '<p class="legende">' + ['general', 'rappel', 'thematique'].filter(function (c) { return cats[c]; }).map(function (c) {
+        return '<span class="pastille-cat" style="background:' + COULEURS_CAT[c] + '"></span> ' + noms[c];
+      }).join(' · ') + '<br><span class="l-prerequis"></span> à voir avant · <span class="l-commun"></span> notions communes<br><small>Touche un astre pour voir tous ses liens.</small></p></div>' +
       '<div id="fiche-astre" class="fiche-astre" aria-live="polite"><p class="note">Touche un astre pour voir ses liens avec les autres chapitres.</p></div>';
     function choisir(id) {
       var a = astre(id), L = liensDe(id), voisins = {};
+      ['avant', 'apres', 'communs'].forEach(function (k) { L[k] = L[k].filter(function (v) { return visibles[v.id]; }); });
       voisins[id] = 1;
       L.avant.concat(L.apres, L.communs).forEach(function (v) { voisins[v.id] = 1; });
       $$('.astre', zone).forEach(function (g) {
