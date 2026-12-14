@@ -152,6 +152,45 @@ main { max-width: 640px; margin: 0 auto; padding: 1em 1em 4em; outline: none; }
 
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
 
+/* Galaxie des chapitres */
+.titre-vue { display: flex; justify-content: space-between; align-items: center; gap: .5em; flex-wrap: wrap; margin-top: 1.4em; }
+.titre-vue h2 { margin: 0; }
+.bascule-vue { display: flex; gap: .3em; }
+.bascule-vue .btn { background: var(--bleu-clair); color: var(--bleu); }
+.bascule-vue .btn[aria-pressed=true] { background: var(--bleu); color: #fff; }
+.galaxie { margin-top: .6em; border-radius: var(--rayon); overflow: hidden; background: radial-gradient(ellipse at 50% 45%, #2a3d6b 0%, #141c38 55%, #0a0f22 100%); }
+.galaxie svg { display: block; width: 100%; height: auto; max-height: 70vh; font-family: inherit; }
+.etoile { fill: #fff; opacity: .55; animation: scintille 4s ease-in-out infinite; }
+@keyframes scintille { 50% { opacity: .15; } }
+.lien { fill: none; stroke: #b9c7ea; stroke-width: 1.6; opacity: .7; transition: opacity .2s; }
+.lien-commun { stroke: #f2b632; stroke-dasharray: 5 4; }
+.lien.actif { opacity: 1; stroke-width: 2.4; }
+.lien.eteint { opacity: .15; }
+.pointe { fill: #b9c7ea; }
+.astre { cursor: pointer; transition: opacity .2s; outline: none; }
+.astre .halo { opacity: .18; }
+.astre .corps { stroke-width: 2; }
+.astre .reflet { fill: #fff; opacity: .35; pointer-events: none; }
+.astre .orbite-prog { fill: none; stroke: rgba(255, 255, 255, .15); stroke-width: 3; }
+.astre .anneau-prog { fill: none; stroke: #7fe0a0; stroke-width: 3; stroke-linecap: round; }
+.astre .nom { fill: #fff; font-size: 11px; font-weight: 600; text-anchor: middle; paint-order: stroke; stroke: #0a0f22; stroke-width: 3px; }
+.astre .bientot { font-weight: 400; font-style: italic; fill: #b9c7ea; }
+.astre.a-venir .corps { stroke-dasharray: 3 3; }
+.astre.a-venir .halo { opacity: .07; }
+.astre .pastille circle { fill: var(--jaune); stroke: #0a0f22; stroke-width: 1.5; }
+.astre .pastille text { fill: #3a2a00; font-size: 9px; font-weight: 700; text-anchor: middle; }
+.astre:hover .halo, .astre:focus-visible .halo, .astre.choisi .halo { opacity: .45; }
+.astre:focus-visible .corps { stroke: #fff; stroke-width: 3; }
+.astre.eteint { opacity: .3; }
+.legende { color: #d5ddf0; font-size: .78em; margin: 0; padding: .3em .8em .6em; text-align: center; }
+.legende span { display: inline-block; width: 1.6em; height: 0; vertical-align: middle; border-top: 2px solid #b9c7ea; }
+.legende .l-commun { border-top: 2px dashed #f2b632; }
+.legende .l-anneau { width: .9em; height: .9em; border: 2px solid #7fe0a0; border-radius: 50%; }
+.fiche-astre { background: var(--carte); border: 1px solid var(--bord); border-radius: var(--rayon); padding: .8em 1em; margin-top: .6em; }
+.fiche-astre .note { margin: .3em 0; }
+a.lien-point { text-decoration: none; }
+@media (prefers-reduced-motion: reduce) { .etoile { animation: none; } }
+
 </style>
 </head>
 <body>
@@ -407,6 +446,7 @@ window.CHAPITRES_INLINE = [{"id": "tst2s-outils-maths", "parcours": "tst2s", "ti
       if (!Array.isArray(idx)) PARCOURS_INFO = idx;
       var liste = idx.chapitres || idx;
       return Promise.all(liste.map(function (c) {
+        if (c.a_venir) return null;
         return fetch(base + (c.fichier || c.id + '.json'), { cache: 'no-cache' }).then(function (r) { return r.json(); })
           .catch(function () { console.warn('Chapitre introuvable', c.id); return null; });
       }));
@@ -421,7 +461,71 @@ window.CHAPITRES_INLINE = [{"id": "tst2s-outils-maths", "parcours": "tst2s", "ti
       (ch.cartes || []).forEach(function (c) { ITEMS[c.id] = { item: c, type: 'carte', chap: ch }; });
       (ch.exercices || []).forEach(function (e) { ITEMS[e.id] = { item: e, type: 'exercice', chap: ch }; });
     });
+    construireLiens();
   }
+  // ---------------------------------------------------------------- Liens entre chapitres (galaxie)
+  // Sources des liens :
+  //  - automatique : un savoir d'un chapitre a pour prérequis un savoir d'un autre chapitre ;
+  //  - déclarés dans index.json (ou dans le fichier du chapitre) : "liens": [{"chapitre": "id", "type": "prerequis"|"commun", "texte": "…"}]
+  //    « prerequis » = le chapitre nommé est à voir AVANT celui-ci ; « commun » = notions partagées.
+  // Les entrées de index.json marquées "a_venir": true apparaissent en astres pâles (pas de fichier à charger).
+  var ASTRES = [];   // [{id, titre, chap (ou null si à venir), entree}]
+  var LIENS = [];    // [{de, vers, type, textes:[]}] ; pour un prérequis : de = chapitre à voir avant
+  function construireLiens() {
+    var entrees = (PARCOURS_INFO.chapitres || []).slice();
+    var parId = {};
+    ASTRES = [];
+    entrees.sort(function (a, b) { return (a.ordre || 0) - (b.ordre || 0); }).forEach(function (e) {
+      var ch = CHAPITRES.filter(function (c) { return c.id === e.id; })[0] || null;
+      if (!ch && !e.a_venir) return;
+      parId[e.id] = { id: e.id, titre: (ch && ch.titre) || e.titre || e.id, chap: ch, entree: e };
+      ASTRES.push(parId[e.id]);
+    });
+    CHAPITRES.forEach(function (ch) { // chapitres chargés sans entrée (mode ancien)
+      if (!parId[ch.id]) { parId[ch.id] = { id: ch.id, titre: ch.titre, chap: ch, entree: {} }; ASTRES.push(parId[ch.id]); }
+    });
+    var cles = {};
+    LIENS = [];
+    function ajouter(de, vers, type, texte) {
+      if (!parId[de] || !parId[vers] || de === vers) return;
+      if (type === 'commun' && de > vers) { var t = de; de = vers; vers = t; }
+      var k = type + '|' + de + '|' + vers;
+      if (type === 'commun' && cles['prerequis|' + de + '|' + vers] || cles['prerequis|' + vers + '|' + de]) {
+        if (type === 'commun') return;
+      }
+      if (!cles[k]) { cles[k] = { de: de, vers: vers, type: type, textes: [] }; LIENS.push(cles[k]); }
+      if (texte && cles[k].textes.indexOf(texte) < 0) cles[k].textes.push(texte);
+    }
+    CHAPITRES.forEach(function (ch) {
+      (ch.savoirs || []).forEach(function (s) {
+        (s.prerequis || []).forEach(function (pid) {
+          var src = SAVOIRS[pid];
+          if (src && src.chap.id !== ch.id) ajouter(src.chap.id, ch.id, 'prerequis', src.savoir.titre);
+        });
+      });
+    });
+    ASTRES.forEach(function (a) {
+      [].concat(a.entree.liens || [], (a.chap && a.chap.liens) || []).forEach(function (l) {
+        var type = l.type === 'commun' ? 'commun' : 'prerequis';
+        ajouter(l.chapitre, a.id, type, l.texte);
+      });
+    });
+    // un lien « commun » doublé par un prérequis n'apporte rien
+    LIENS = LIENS.filter(function (l) {
+      return l.type !== 'commun' || !(cles['prerequis|' + l.de + '|' + l.vers] || cles['prerequis|' + l.vers + '|' + l.de]);
+    });
+  }
+  function liensDe(id) {
+    var r = { avant: [], apres: [], communs: [] };
+    LIENS.forEach(function (l) {
+      if (l.type === 'prerequis' && l.vers === id) r.avant.push({ id: l.de, textes: l.textes });
+      else if (l.type === 'prerequis' && l.de === id) r.apres.push({ id: l.vers, textes: l.textes });
+      else if (l.type === 'commun' && (l.de === id || l.vers === id)) r.communs.push({ id: l.de === id ? l.vers : l.de, textes: l.textes });
+    });
+    return r;
+  }
+  function astre(id) { return ASTRES.filter(function (a) { return a.id === id; })[0]; }
+
   function itemsDuChapitre(ch) {
     return (ch.cartes || []).concat(ch.exercices || []).map(function (x) { return x.id; });
   }
@@ -662,17 +766,204 @@ window.CHAPITRES_INLINE = [{"id": "tst2s-outils-maths", "parcours": "tst2s", "ti
       (d ? '<p class="note">Dernière session : ' + dateLisible(d.date) + ', ' + d.duree + ' min, ' + d.bonnes + '/' + d.faites + ' réussies.</p>' : '<p class="note">Bienvenue ! Commence par une session de 2 ou 5 minutes.</p>') +
       reprise +
       '<h2>S\'entraîner (tous chapitres)</h2>' + boutonsSession(null) +
-      '<h2>Chapitres</h2><ul class="liste-chapitres">' +
+      '<div class="titre-vue"><h2>Chapitres</h2>' + (ASTRES.length > 1 ?
+        '<div class="bascule-vue" role="group" aria-label="Affichage des chapitres">' +
+        '<button class="btn petit" data-vue="liste" aria-pressed="' + (vueChapitres() === 'liste') + '">☰ Liste</button>' +
+        '<button class="btn petit" data-vue="galaxie" aria-pressed="' + (vueChapitres() === 'galaxie') + '">✦ Galaxie</button></div>' : '') + '</div>' +
+      (vueChapitres() === 'galaxie' && ASTRES.length > 1 ? '<div id="galaxie"></div>' : listeChapitres());
+    rendre(h);
+    brancherBoutonsSession();
+    $$('[data-vue]').forEach(function (b) {
+      b.onclick = function () { etat.reglages.vueChapitres = b.getAttribute('data-vue'); sauver(); ecranAccueil(); };
+    });
+    if ($('#galaxie')) dessinerGalaxie($('#galaxie'));
+    var r = $('[data-action=reprendre]');
+    if (r) r.onclick = function () { location.hash = '#/session'; };
+  }
+  function vueChapitres() {
+    return etat.reglages.vueChapitres || conf('vue_chapitres') || 'liste';
+  }
+  function listeChapitres() {
+    return '<ul class="liste-chapitres">' +
       CHAPITRES.map(function (ch) {
         var p = progressionChapitre(ch), nd = dus(itemsDuChapitre(ch)).length;
         return '<li><a href="#/chapitre/' + esc(ch.id) + '"><span class="titre">' + esc(ch.titre) + '</span>' +
           '<span class="barre-prog" aria-label="Progression ' + p + ' %"><span style="width:' + p + '%"></span></span>' +
           '<span class="sous">' + p + ' %' + (nd ? ' · ' + nd + ' à revoir' : '') + '</span></a></li>';
       }).join('') + '</ul>';
-    rendre(h);
-    brancherBoutonsSession();
-    var r = $('[data-action=reprendre]');
-    if (r) r.onclick = function () { location.hash = '#/session'; };
+  }
+
+  // ---------------------------------------------------------------- Galaxie des chapitres
+  // Chaque chapitre est un astre (taille = nombre de points à voir, anneau vert = progression).
+  // Les chapitres de base sont au cœur, ceux qui en dépendent sur les orbites suivantes.
+  var COULEURS_ASTRES = ['#f2b632', '#5fb3e6', '#e57c5b', '#7fd18b', '#c49cf0', '#f08fb8', '#6fd6c8', '#e8d36a'];
+  function placerAstres() {
+    var n = ASTRES.length, pos = {}, prof = {};
+    // profondeur = plus long chemin de prérequis menant à l'astre
+    ASTRES.forEach(function (a) { prof[a.id] = 0; });
+    for (var k = 0; k < n; k++) LIENS.forEach(function (l) {
+      if (l.type === 'prerequis' && prof[l.vers] < prof[l.de] + 1 && prof[l.de] + 1 < n) prof[l.vers] = prof[l.de] + 1;
+    });
+    var maxP = Math.max.apply(null, ASTRES.map(function (a) { return prof[a.id]; }).concat([1]));
+    // orbites elliptiques, plus hautes que larges (écran de téléphone)
+    var RX = 125, RY = 200, E = RY / RX, R = (RX - 15) / maxP;
+    ASTRES.forEach(function (a, i) {
+      var ang = i * 2.39996 + 0.6; // angle d'or : astres bien répartis
+      var r = prof[a.id] * R + 25 + (i % 3) * 8;
+      pos[a.id] = { x: Math.cos(ang) * r, y: Math.sin(ang) * r * E, p: prof[a.id] };
+    });
+    // relaxation : répulsion (les noms prennent de la place en largeur), ressorts sur les liens, orbites
+    for (var it = 0; it < 300; it++) {
+      ASTRES.forEach(function (a) {
+        var A = pos[a.id], fx = 0, fy = 0;
+        ASTRES.forEach(function (b) {
+          if (a === b) return;
+          var B = pos[b.id], dx = (A.x - B.x) * 1.6, dy = A.y - B.y, d2 = dx * dx + dy * dy + 0.01, d = Math.sqrt(d2);
+          var f = 14000 / d2; fx += f * dx / d; fy += f * dy / d;
+        });
+        LIENS.forEach(function (l) {
+          var autre = l.de === a.id ? l.vers : l.vers === a.id ? l.de : null;
+          if (!autre) return;
+          var B = pos[autre], dx = B.x - A.x, dy = B.y - A.y, d = Math.sqrt(dx * dx + dy * dy) + 0.01;
+          var f = (d - 110) * 0.03; fx += f * dx / d; fy += f * dy / d;
+        });
+        var u = A.y / E, rc = Math.sqrt(A.x * A.x + u * u) + 0.01, cible = A.p * R + (A.p ? 10 : 0);
+        var fr = (cible - rc) * 0.05; fx += fr * A.x / rc; fy += fr * u / rc * E;
+        A.vx = fx; A.vy = fy;
+      });
+      var pas = 1 - it / 340;
+      ASTRES.forEach(function (a) {
+        var A = pos[a.id];
+        A.x = Math.max(-RX, Math.min(RX, A.x + Math.max(-12, Math.min(12, A.vx)) * pas));
+        A.y = Math.max(-RY, Math.min(RY, A.y + Math.max(-12, Math.min(12, A.vy)) * pas));
+      });
+    }
+    // dernière passe : écarter les astres dont les boîtes (astre + nom) se chevauchent
+    var boite = {};
+    ASTRES.forEach(function (a) {
+      var r = rayonAstre(a), l = couper(a.titre, 18), lw = Math.max.apply(null, l.map(function (t) { return t.length; })) * 6.2;
+      boite[a.id] = { dx: Math.max(r + 10, lw / 2 + 3), haut: r + 10, bas: r + 22 + l.length * 12 + (a.chap ? 0 : 12) };
+    });
+    for (var k2 = 0; k2 < 200; k2++) {
+      var bouge = false;
+      ASTRES.forEach(function (a, i) {
+        ASTRES.slice(i + 1).forEach(function (b) {
+          var A = pos[a.id], B = pos[b.id], ba = boite[a.id], bb = boite[b.id];
+          var ox = ba.dx + bb.dx - Math.abs(A.x - B.x);
+          var oy = A.y < B.y ? (A.y + ba.bas) - (B.y - bb.haut) : (B.y + bb.bas) - (A.y - ba.haut);
+          if (ox <= 0 || oy <= 0) return;
+          bouge = true;
+          if (ox * 1.4 < oy) { var sx = A.x < B.x ? -1 : 1; A.x += sx * (ox / 2 + 1); B.x -= sx * (ox / 2 + 1); }
+          else { var sy = A.y < B.y ? -1 : 1; A.y += sy * (oy / 2 + 1); B.y -= sy * (oy / 2 + 1); }
+        });
+      });
+      if (!bouge) break;
+    }
+    return pos;
+  }
+  function rayonAstre(a) { return 13 + 3.2 * Math.sqrt(a.chap ? (a.chap.savoirs || []).length : 2); }
+  function couper(t, n) { // découpe un titre en lignes courtes
+    var mots = String(t).split(' '), lignes = [''];
+    mots.forEach(function (m) {
+      var l = lignes[lignes.length - 1];
+      if (l && (l + ' ' + m).length > n) lignes.push(m); else lignes[lignes.length - 1] = l ? l + ' ' + m : m;
+    });
+    return lignes.slice(0, 3);
+  }
+  function dessinerGalaxie(zone) {
+    var pos = placerAstres(), rnd = aleaGraine(hash(PARCOURS || 'galaxie'));
+    var info = {};
+    ASTRES.forEach(function (a, i) {
+      info[a.id] = {
+        r: rayonAstre(a), coul: COULEURS_ASTRES[i % COULEURS_ASTRES.length],
+        p: a.chap ? progressionChapitre(a.chap) : 0, nd: a.chap ? dus(itemsDuChapitre(a.chap)).length : 0
+      };
+    });
+    var x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    ASTRES.forEach(function (a) {
+      var P = pos[a.id], r = info[a.id].r;
+      x0 = Math.min(x0, P.x - r - 40); x1 = Math.max(x1, P.x + r + 40);
+      y0 = Math.min(y0, P.y - r - 12); y1 = Math.max(y1, P.y + r + 50);
+    });
+    var w = x1 - x0, hgt = y1 - y0;
+    if (w < 320) { x0 -= (320 - w) / 2; w = 320; }
+    if (hgt < 260) { y0 -= (260 - hgt) / 2; hgt = 260; }
+    var etoiles = '';
+    for (var e = 0; e < 70; e++) {
+      etoiles += '<circle class="etoile" cx="' + (x0 + rnd() * w).toFixed(1) + '" cy="' + (y0 + rnd() * hgt).toFixed(1) + '" r="' + (0.4 + rnd() * 1.1).toFixed(2) +
+        '" style="animation-delay:' + (rnd() * 4).toFixed(2) + 's"/>';
+    }
+    function bord(a, b, marge) { // point sur le bord de l'astre a, en direction de b
+      var A = pos[a], B = pos[b], dx = B.x - A.x, dy = B.y - A.y, d = Math.sqrt(dx * dx + dy * dy) || 1, r = info[a].r + marge;
+      return { x: A.x + dx / d * r, y: A.y + dy / d * r };
+    }
+    var traits = LIENS.map(function (l, i) {
+      var a = bord(l.de, l.vers, 5), b = bord(l.vers, l.de, l.type === 'prerequis' ? 9 : 5);
+      var mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2, dx = b.x - a.x, dy = b.y - a.y;
+      var c = { x: mx - dy * 0.15, y: my + dx * 0.15 }; // légère courbe
+      return '<path class="lien lien-' + l.type + '" data-de="' + esc(l.de) + '" data-vers="' + esc(l.vers) + '" d="M' + a.x.toFixed(1) + ' ' + a.y.toFixed(1) +
+        ' Q' + c.x.toFixed(1) + ' ' + c.y.toFixed(1) + ' ' + b.x.toFixed(1) + ' ' + b.y.toFixed(1) + '"' +
+        (l.type === 'prerequis' ? ' marker-end="url(#fleche)"' : '') + '><title>' +
+        esc(astre(l.de).titre + (l.type === 'prerequis' ? ' → ' : ' ↔ ') + astre(l.vers).titre + (l.textes.length ? ' : ' + l.textes.join(', ') : '')) + '</title></path>';
+    }).join('');
+    var astres = ASTRES.map(function (a) {
+      var P = pos[a.id], I = info[a.id], circ = 2 * Math.PI * (I.r + 4);
+      var lignes = couper(a.titre, 18);
+      return '<g class="astre' + (a.chap ? '' : ' a-venir') + '" data-astre="' + esc(a.id) + '" tabindex="0" role="button" aria-label="' +
+        esc(a.titre + (a.chap ? ', progression ' + I.p + ' %' + (I.nd ? ', ' + I.nd + ' à revoir' : '') : ', bientôt')) + '" transform="translate(' + P.x.toFixed(1) + ' ' + P.y.toFixed(1) + ')">' +
+        '<circle class="halo" r="' + (I.r + 10).toFixed(1) + '" fill="' + I.coul + '"/>' +
+        (a.chap ? '<circle class="orbite-prog" r="' + (I.r + 4).toFixed(1) + '"/>' +
+          '<circle class="anneau-prog" r="' + (I.r + 4).toFixed(1) + '" stroke-dasharray="' + (circ * I.p / 100).toFixed(1) + ' ' + circ.toFixed(1) + '" transform="rotate(-90)"/>' : '') +
+        '<circle class="corps" r="' + I.r.toFixed(1) + '" fill="' + (a.chap ? I.coul : 'none') + '" stroke="' + I.coul + '"/>' +
+        '<circle class="reflet" r="' + (I.r * 0.35).toFixed(1) + '" cx="' + (-I.r * 0.35).toFixed(1) + '" cy="' + (-I.r * 0.35).toFixed(1) + '"/>' +
+        (I.nd ? '<g class="pastille" transform="translate(' + (I.r * 0.75).toFixed(1) + ' ' + (-I.r * 0.75).toFixed(1) + ')"><circle r="8"/><text dy="3.5">' + (I.nd > 99 ? '99' : I.nd) + '</text></g>' : '') +
+        '<text class="nom" y="' + (I.r + 18).toFixed(1) + '">' + lignes.map(function (t, k) {
+          return '<tspan x="0" dy="' + (k ? 12 : 0) + '">' + esc(t) + '</tspan>';
+        }).join('') + (a.chap ? '' : '<tspan x="0" dy="12" class="bientot">bientôt</tspan>') + '</text></g>';
+    }).join('');
+    zone.innerHTML = '<div class="galaxie">' +
+      '<svg viewBox="' + [x0, y0, w, hgt].map(function (v) { return v.toFixed(1); }).join(' ') + '" role="group" aria-label="Galaxie des chapitres : touche un astre pour voir ses liens">' +
+      '<defs><marker id="fleche" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">' +
+      '<path d="M0 0 L10 5 L0 10 z" class="pointe"/></marker></defs>' +
+      etoiles + traits + astres + '</svg>' +
+      '<p class="legende"><span class="l-prerequis"></span> à voir avant · <span class="l-commun"></span> notions communes · <span class="l-anneau"></span> progression</p></div>' +
+      '<div id="fiche-astre" class="fiche-astre" aria-live="polite"><p class="note">Touche un astre pour voir ses liens avec les autres chapitres.</p></div>';
+    function choisir(id) {
+      var a = astre(id), L = liensDe(id), voisins = {};
+      voisins[id] = 1;
+      L.avant.concat(L.apres, L.communs).forEach(function (v) { voisins[v.id] = 1; });
+      $$('.astre', zone).forEach(function (g) {
+        var k = g.getAttribute('data-astre');
+        g.classList.toggle('choisi', k === id); g.classList.toggle('eteint', !voisins[k]);
+      });
+      $$('.lien', zone).forEach(function (p) {
+        var actif = p.getAttribute('data-de') === id || p.getAttribute('data-vers') === id;
+        p.classList.toggle('actif', actif); p.classList.toggle('eteint', !actif);
+      });
+      function ligne(titre, liste) {
+        if (!liste.length) return '';
+        return '<p class="partie">' + titre + '</p><ul class="points">' + liste.map(function (v) {
+          var b = astre(v.id);
+          return '<li><button class="lien-point" data-aller="' + esc(v.id) + '"><span>' + esc(b.titre) +
+            (v.textes.length ? '<small class="note"> · ' + esc(v.textes.join(', ')) + '</small>' : '') + '</span>' +
+            '<span aria-hidden="true">✦</span></button></li>';
+        }).join('') + '</ul>';
+      }
+      var I = info[id];
+      $('#fiche-astre').innerHTML = '<h3>' + esc(a.titre) + '</h3>' +
+        (a.chap ? '<span class="barre-prog"><span style="width:' + I.p + '%"></span></span><p class="note">' + I.p + ' %' + (I.nd ? ' · ' + I.nd + ' à revoir' : '') + '</p>'
+          : '<p class="note">Ce chapitre arrive bientôt.</p>') +
+        ligne('À voir avant', L.avant) + ligne('Ouvre la voie à', L.apres) + ligne('Notions communes avec', L.communs) +
+        (L.avant.length + L.apres.length + L.communs.length ? '' : '<p class="note">Aucun lien déclaré pour ce chapitre.</p>') +
+        (a.chap ? '<a class="btn large" href="#/chapitre/' + esc(id) + '">Ouvrir le chapitre</a>' : '');
+      $$('[data-aller]', $('#fiche-astre')).forEach(function (b) { b.onclick = function () { choisir(b.getAttribute('data-aller')); }; });
+    }
+    $$('.astre', zone).forEach(function (g) {
+      g.addEventListener('click', function () { choisir(g.getAttribute('data-astre')); });
+      g.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choisir(g.getAttribute('data-astre')); }
+      });
+    });
   }
   function dateLisible(j) {
     var e = ecartJours(j, aujourdhui());
@@ -727,7 +1018,7 @@ window.CHAPITRES_INLINE = [{"id": "tst2s-outils-maths", "parcours": "tst2s", "ti
         return '<li><button class="lien-point" data-savoir="' + esc(s.id) + '"><span>' + esc(s.titre) + '</span>' +
           '<span class="niveau n-' + n + '">' + NIVEAUX[n] + '</span></button></li>';
       }).join('') + '</ul>' +
-      '<h2>S\'entraîner sur ce chapitre</h2>' + boutonsSession(ch.id);
+      '<h2>S\'entraîner sur ce chapitre</h2>' + boutonsSession(ch.id) + chapitresLies(ch.id);
     rendre(h);
     brancherBoutonsSession();
     function montrer() {
@@ -759,6 +1050,20 @@ window.CHAPITRES_INLINE = [{"id": "tst2s-outils-maths", "parcours": "tst2s", "ti
         if (k >= 0) { pos = k; montrer(); $('.carrousel').scrollIntoView({ behavior: 'smooth' }); }
       };
     });
+  }
+
+  function chapitresLies(id) {
+    var L = liensDe(id);
+    function bloc(titre, liste) {
+      return liste.map(function (v) {
+        var b = astre(v.id);
+        return '<li>' + (b.chap ? '<a class="lien-point" href="#/chapitre/' + esc(v.id) + '">' : '<span class="lien-point">') +
+          '<span><small class="etiquette">' + titre + '</small> ' + esc(b.titre) + (v.textes.length ? '<small class="note"> · ' + esc(v.textes.join(', ')) + '</small>' : '') +
+          '</span>' + (b.chap ? '</a>' : '<small class="note">bientôt</small></span>') + '</li>';
+      }).join('');
+    }
+    var h = bloc('Avant', L.avant) + bloc('Ensuite', L.apres) + bloc('En commun', L.communs);
+    return h ? '<h2>Chapitres liés</h2><ul class="points">' + h + '</ul>' : '';
   }
 
   // ---------------------------------------------------------------- Écran : session

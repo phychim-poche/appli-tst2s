@@ -7,7 +7,7 @@ liste = json.loads((racine / 'chapitres' / 'parcours.json').read_text(encoding='
 pid = sys.argv[1] if len(sys.argv) > 1 else liste['parcours'][0]['id']
 base = racine / 'chapitres' / pid
 idx = json.loads((base / 'index.json').read_text(encoding='utf-8'))
-chaps = [json.loads((base / (c.get('fichier') or c['id'] + '.json')).read_text(encoding='utf-8')) for c in idx['chapitres']]
+chaps = [json.loads((base / (c.get('fichier') or c['id'] + '.json')).read_text(encoding='utf-8')) for c in idx['chapitres'] if not c.get('a_venir')]
 html = (racine / 'index.html').read_text(encoding='utf-8')
 css = (racine / 'styles.css').read_text(encoding='utf-8')
 js = (racine / 'app.js').read_text(encoding='utf-8')

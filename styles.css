@@ -138,3 +138,42 @@ main { max-width: 640px; margin: 0 auto; padding: 1em 1em 4em; outline: none; }
 .toast { position: fixed; bottom: 1.2em; left: 50%; transform: translateX(-50%); background: var(--texte); color: #fff; padding: .7em 1.1em; border-radius: 99px; z-index: 20; margin: 0; max-width: 90vw; }
 
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+
+/* Galaxie des chapitres */
+.titre-vue { display: flex; justify-content: space-between; align-items: center; gap: .5em; flex-wrap: wrap; margin-top: 1.4em; }
+.titre-vue h2 { margin: 0; }
+.bascule-vue { display: flex; gap: .3em; }
+.bascule-vue .btn { background: var(--bleu-clair); color: var(--bleu); }
+.bascule-vue .btn[aria-pressed=true] { background: var(--bleu); color: #fff; }
+.galaxie { margin-top: .6em; border-radius: var(--rayon); overflow: hidden; background: radial-gradient(ellipse at 50% 45%, #2a3d6b 0%, #141c38 55%, #0a0f22 100%); }
+.galaxie svg { display: block; width: 100%; height: auto; max-height: 70vh; font-family: inherit; }
+.etoile { fill: #fff; opacity: .55; animation: scintille 4s ease-in-out infinite; }
+@keyframes scintille { 50% { opacity: .15; } }
+.lien { fill: none; stroke: #b9c7ea; stroke-width: 1.6; opacity: .7; transition: opacity .2s; }
+.lien-commun { stroke: #f2b632; stroke-dasharray: 5 4; }
+.lien.actif { opacity: 1; stroke-width: 2.4; }
+.lien.eteint { opacity: .15; }
+.pointe { fill: #b9c7ea; }
+.astre { cursor: pointer; transition: opacity .2s; outline: none; }
+.astre .halo { opacity: .18; }
+.astre .corps { stroke-width: 2; }
+.astre .reflet { fill: #fff; opacity: .35; pointer-events: none; }
+.astre .orbite-prog { fill: none; stroke: rgba(255, 255, 255, .15); stroke-width: 3; }
+.astre .anneau-prog { fill: none; stroke: #7fe0a0; stroke-width: 3; stroke-linecap: round; }
+.astre .nom { fill: #fff; font-size: 11px; font-weight: 600; text-anchor: middle; paint-order: stroke; stroke: #0a0f22; stroke-width: 3px; }
+.astre .bientot { font-weight: 400; font-style: italic; fill: #b9c7ea; }
+.astre.a-venir .corps { stroke-dasharray: 3 3; }
+.astre.a-venir .halo { opacity: .07; }
+.astre .pastille circle { fill: var(--jaune); stroke: #0a0f22; stroke-width: 1.5; }
+.astre .pastille text { fill: #3a2a00; font-size: 9px; font-weight: 700; text-anchor: middle; }
+.astre:hover .halo, .astre:focus-visible .halo, .astre.choisi .halo { opacity: .45; }
+.astre:focus-visible .corps { stroke: #fff; stroke-width: 3; }
+.astre.eteint { opacity: .3; }
+.legende { color: #d5ddf0; font-size: .78em; margin: 0; padding: .3em .8em .6em; text-align: center; }
+.legende span { display: inline-block; width: 1.6em; height: 0; vertical-align: middle; border-top: 2px solid #b9c7ea; }
+.legende .l-commun { border-top: 2px dashed #f2b632; }
+.legende .l-anneau { width: .9em; height: .9em; border: 2px solid #7fe0a0; border-radius: 50%; }
+.fiche-astre { background: var(--carte); border: 1px solid var(--bord); border-radius: var(--rayon); padding: .8em 1em; margin-top: .6em; }
+.fiche-astre .note { margin: .3em 0; }
+a.lien-point { text-decoration: none; }
+@media (prefers-reduced-motion: reduce) { .etoile { animation: none; } }
