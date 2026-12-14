@@ -27,6 +27,13 @@
       "titre": "Additifs alimentaires",
       "ordre": 5,
       "version": 1
+    },
+    {
+      "id": "tst2s-ta-etalonnage",
+      "titre": "Techniques analytiques · Dosage par étalonnage",
+      "ordre": 8,
+      "version": 1,
+      "groupe": "Techniques analytiques"
     }
   ],
   "collecte": {

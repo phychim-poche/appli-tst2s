@@ -1,0 +1,909 @@
+{
+ "id": "tst2s-ta-etalonnage",
+ "parcours": "tst2s",
+ "titre": "Techniques analytiques · Dosage par étalonnage",
+ "groupe": "Techniques analytiques",
+ "sous_titre": "Dosage par étalonnage",
+ "ordre": 8,
+ "version": 1,
+ "pearltrees": "",
+ "messages_erreurs": {
+  "F1": "La mesure porte sur la solution diluée. L'échantillon de départ est-il plus ou moins concentré ?",
+  "B1": "A = k × C : pour retrouver C (ou k), multiplies-tu ou divises-tu ?"
+ },
+ "savoirs": [
+  {
+   "id": "ta-spectre",
+   "titre": "Spectre d'absorption et choix de λ",
+   "nature": "declaratif",
+   "partie": "Dosage par étalonnage",
+   "prerequis": [
+    "add-couleur"
+   ]
+  },
+  {
+   "id": "ta-beer-lambert",
+   "titre": "Absorbance et loi de Beer-Lambert",
+   "nature": "declaratif",
+   "partie": "Dosage par étalonnage",
+   "prerequis": []
+  },
+  {
+   "id": "ta-gamme",
+   "titre": "Préparer une gamme d'étalons",
+   "nature": "procedural",
+   "partie": "Dosage par étalonnage",
+   "prerequis": [
+    "cg-dilution"
+   ]
+  },
+  {
+   "id": "ta-exploiter",
+   "titre": "Exploiter la courbe d'étalonnage",
+   "nature": "procedural",
+   "partie": "Dosage par étalonnage",
+   "prerequis": []
+  }
+ ],
+ "competences": [
+  {
+   "id": "restituer",
+   "titre": "Restituer une connaissance",
+   "transversale": false
+  },
+  {
+   "id": "interpreter",
+   "titre": "Interpréter un chromatogramme, un spectre ou une courbe",
+   "transversale": false
+  },
+  {
+   "id": "calculer",
+   "titre": "Effectuer un calcul",
+   "transversale": false
+  },
+  {
+   "id": "unites",
+   "titre": "Unités et conversions",
+   "transversale": true
+  },
+  {
+   "id": "outils-maths",
+   "titre": "Outils maths",
+   "transversale": true
+  },
+  {
+   "id": "vocabulaire",
+   "titre": "Vocabulaire scientifique",
+   "transversale": true
+  }
+ ],
+ "cartes_cours": [
+  {
+   "savoir": "ta-spectre",
+   "titre": "Spectre d'absorption",
+   "essentiel": "Spectre d'absorption : [[A en fonction de λ]]",
+   "unites": "On règle le spectrophotomètre à [[λmax]], la longueur d'onde où A est maximale.",
+   "exemple": "Tartrazine (E102) : maximum A ≈ 0,80 à λmax ≈ [[427 nm]] ; E124 : λmax ≈ [[507 nm]]",
+   "piege": "Chaque colorant a son propre spectre : λmax dépend de l'espèce dosée.",
+   "schema": {
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 300\" font-family=\"Arial, sans-serif\"><rect width=\"400\" height=\"300\" fill=\"#fff\"/><line x1=\"55\" y1=\"240\" x2=\"380\" y2=\"240\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"55\" y1=\"240\" x2=\"55\" y2=\"22\" stroke=\"#333\" stroke-width=\"1.6\"/><rect x=\"55.0\" y=\"244\" width=\"11.4\" height=\"8\" fill=\"#7a00c8\"/><rect x=\"65.8\" y=\"244\" width=\"11.4\" height=\"8\" fill=\"#6a00f0\"/><rect x=\"76.7\" y=\"244\" width=\"11.4\" height=\"8\" fill=\"#3d1fff\"/><rect x=\"87.5\" y=\"244\" width=\"11.4\" height=\"8\" fill=\"#0046ff\"/><rect x=\"98.3\" y=\"244\" width=\"11.4\" height=\"8\" fill=\"#0080ff\"/><rect x=\"109.2\" y=\"244\" width=\"11.4\" height=\"8\" fill=\"#00b4ff\"/><rect x=\"120.0\" y=\"244\" width=\"11.4\" height=\"8\" fill=\"#00e0e0\"/><rect x=\"130.8\" y=\"244\" width=\"11.4\" height=\"8\" fill=\"#00f0a0\"/><rect x=\"141.7\" y=\"244\" width=\"11.4\" height=\"8\" fill=\"#00ff40\"/><rect x=\"152.5\" y=\"244\" width=\"11.4\" height=\"8\" fill=\"#40ff00\"/><rect x=\"163.3\" y=\"244\" width=\"11.4\" height=\"8\" fill=\"#90ff00\"/><rect x=\"174.2\" y=\"244\" width=\"11.4\" height=\"8\" fill=\"#c8ff00\"/><rect x=\"185.0\" y=\"244\" width=\"11.4\" height=\"8\" fill=\"#f0ff00\"/><rect x=\"195.8\" y=\"244\" width=\"11.4\" height=\"8\" fill=\"#fff000\"/><rect x=\"206.7\" y=\"244\" width=\"11.4\" height=\"8\" fill=\"#ffd000\"/><rect x=\"217.5\" y=\"244\" width=\"11.4\" height=\"8\" fill=\"#ffb000\"/><rect x=\"228.3\" y=\"244\" width=\"11.4\" height=\"8\" fill=\"#ff9000\"/><rect x=\"239.2\" y=\"244\" width=\"11.4\" height=\"8\" fill=\"#ff7000\"/><rect x=\"250.0\" y=\"244\" width=\"11.4\" height=\"8\" fill=\"#ff5000\"/><rect x=\"260.8\" y=\"244\" width=\"11.4\" height=\"8\" fill=\"#ff3000\"/><rect x=\"271.7\" y=\"244\" width=\"11.4\" height=\"8\" fill=\"#ff1000\"/><rect x=\"282.5\" y=\"244\" width=\"11.4\" height=\"8\" fill=\"#ff0000\"/><rect x=\"293.3\" y=\"244\" width=\"11.4\" height=\"8\" fill=\"#f00000\"/><rect x=\"304.2\" y=\"244\" width=\"11.4\" height=\"8\" fill=\"#e00000\"/><rect x=\"315.0\" y=\"244\" width=\"11.4\" height=\"8\" fill=\"#d00000\"/><rect x=\"325.8\" y=\"244\" width=\"11.4\" height=\"8\" fill=\"#c00000\"/><rect x=\"336.7\" y=\"244\" width=\"11.4\" height=\"8\" fill=\"#b00000\"/><rect x=\"347.5\" y=\"244\" width=\"11.4\" height=\"8\" fill=\"#a00000\"/><rect x=\"358.3\" y=\"244\" width=\"11.4\" height=\"8\" fill=\"#900000\"/><rect x=\"369.2\" y=\"244\" width=\"11.4\" height=\"8\" fill=\"#800000\"/><text x=\"55\" y=\"268\" text-anchor=\"middle\" font-size=\"13\" fill=\"#333\">400</text><text x=\"163\" y=\"268\" text-anchor=\"middle\" font-size=\"13\" fill=\"#333\">500</text><text x=\"272\" y=\"268\" text-anchor=\"middle\" font-size=\"13\" fill=\"#333\">600</text><text x=\"380\" y=\"268\" text-anchor=\"middle\" font-size=\"13\" fill=\"#333\">700</text><text x=\"380\" y=\"286\" text-anchor=\"end\" font-size=\"14\" fill=\"#333\">λ (nm)</text><text x=\"47\" y=\"18\" font-size=\"15\" font-weight=\"bold\" fill=\"#333\">A</text><text x=\"49\" y=\"202\" text-anchor=\"end\" font-size=\"12\" fill=\"#555\">0,2</text><line x1=\"55\" y1=\"198.0\" x2=\"59\" y2=\"198.0\" stroke=\"#333\"/><text x=\"49\" y=\"160\" text-anchor=\"end\" font-size=\"12\" fill=\"#555\">0,4</text><line x1=\"55\" y1=\"156.0\" x2=\"59\" y2=\"156.0\" stroke=\"#333\"/><text x=\"49\" y=\"118\" text-anchor=\"end\" font-size=\"12\" fill=\"#555\">0,6</text><line x1=\"55\" y1=\"114.0\" x2=\"59\" y2=\"114.0\" stroke=\"#333\"/><text x=\"49\" y=\"76\" text-anchor=\"end\" font-size=\"12\" fill=\"#555\">0,8</text><line x1=\"55\" y1=\"72.0\" x2=\"59\" y2=\"72.0\" stroke=\"#333\"/><polyline points=\"55.0,136.3 58.2,125.3 61.5,114.5 64.8,104.4 68.0,95.1 71.2,87.0 74.5,80.4 77.8,75.5 81.0,72.6 84.2,71.6 87.5,72.7 90.8,75.9 94.0,81.0 97.2,87.8 100.5,96.1 103.8,105.7 107.0,116.2 110.2,127.2 113.5,138.6 116.8,149.9 120.0,161.0 123.2,171.5 126.5,181.4 129.8,190.5 133.0,198.7 136.2,205.9 139.5,212.3 142.8,217.7 146.0,222.3 149.2,226.1 152.5,229.2 155.8,231.8 159.0,233.8 162.2,235.4 165.5,236.6 168.8,237.5 172.0,238.2 175.2,238.7 178.5,239.1 181.8,239.4 185.0,239.6 188.2,239.7 191.5,239.8 194.8,239.9 198.0,239.9 201.2,239.9 204.5,240.0 207.8,240.0 211.0,240.0 214.2,240.0 217.5,240.0 220.8,240.0 224.0,240.0 227.2,240.0 230.5,240.0 233.8,240.0 237.0,240.0 240.2,240.0 243.5,240.0 246.8,240.0 250.0,240.0 253.2,240.0 256.5,240.0 259.8,240.0 263.0,240.0 266.2,240.0 269.5,240.0 272.8,240.0 276.0,240.0 279.2,240.0 282.5,240.0 285.8,240.0 289.0,240.0 292.2,240.0 295.5,240.0 298.8,240.0 302.0,240.0 305.2,240.0 308.5,240.0 311.8,240.0 315.0,240.0 318.2,240.0 321.5,240.0 324.8,240.0 328.0,240.0 331.2,240.0 334.5,240.0 337.8,240.0 341.0,240.0 344.2,240.0 347.5,240.0 350.8,240.0 354.0,240.0 357.2,240.0 360.5,240.0 363.8,240.0 367.0,240.0 370.2,240.0 373.5,240.0 376.8,240.0 380.0,240.0\" fill=\"none\" stroke=\"#C99700\" stroke-width=\"3\"/><line x1=\"84.2\" y1=\"71.6\" x2=\"84.2\" y2=\"240\" stroke=\"#C0392B\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\"/><line x1=\"55\" y1=\"71.6\" x2=\"84.2\" y2=\"71.6\" stroke=\"#C0392B\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\"/><circle cx=\"84.2\" cy=\"71.6\" r=\"5\" fill=\"#C0392B\"/><text x=\"94\" y=\"66\" font-size=\"15\" font-weight=\"bold\" fill=\"#C0392B\">A max = 0,80</text><line x1=\"88.2\" y1=\"185\" x2=\"132.2\" y2=\"185\" stroke=\"#C0392B\" stroke-width=\"1.4\"/><polygon points=\"86.2,185 94.2,181 94.2,189\" fill=\"#C0392B\"/><text x=\"136\" y=\"190\" font-size=\"15\" font-weight=\"bold\" fill=\"#C0392B\">λmax = 427 nm</text><text x=\"380\" y=\"50\" text-anchor=\"end\" font-size=\"14\" fill=\"#333\">Tartrazine (E102)</text></svg>",
+    "alt": "Spectre d'absorption de la tartrazine : l'absorbance A passe par un maximum, A ≈ 0,80, à λmax = 427 nm, puis devient presque nulle au-delà de 500 nm.",
+    "legende": "Spectre d'absorption de la tartrazine (E102)",
+    "masquer_en_partiel": true
+   }
+  },
+  {
+   "savoir": "ta-beer-lambert",
+   "titre": "Loi de Beer-Lambert",
+   "essentiel": "A = [[k × C]] : l'absorbance est [[proportionnelle]] à la concentration.",
+   "unites": "k : coefficient de proportionnalité, qui dépend de [[l'espèce]], de [[λ]] et de l'épaisseur de la cuve. A [[sans unité]] ; si C est en mg/L, k est en [[L/mg]].",
+   "exemple": "Si C est multipliée par 2, A est [[multipliée par 2]].",
+   "piege": "Valable seulement pour des solutions peu concentrées : au-delà de A ≈ 1,5, la courbe sature."
+  },
+  {
+   "savoir": "ta-gamme",
+   "titre": "Gamme d'étalons",
+   "essentiel": "Étalons : solutions de concentrations [[connues]], préparées par [[dilution]] d'une solution mère.",
+   "unites": "Pour chaque étalon (solution fille) : V(mère) = [[C(fille) × V(fille) / C(mère)]]",
+   "exemple": "S₀ : C(mère) = 20,0 mg/L ; fiole de 50,0 mL ; étalon à 4,0 mg/L → V(mère) = [[10,0 mL]]",
+   "piege": "Un seul étalon ne suffit pas : il en faut plusieurs pour tracer la droite et vérifier la proportionnalité.",
+   "schema": {
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 250\" font-family=\"Arial, sans-serif\"><rect width=\"400\" height=\"250\" fill=\"#fff\"/><path d=\"M30,30 L30,150 A15,15 0 0 0 60,150 L60,30\" fill=\"#fff\" stroke=\"#666\" stroke-width=\"2\"/><path d=\"M31.5,62 L31.5,150 A13.5,13.5 0 0 0 58.5,150 L58.5,62 Z\" fill=\"rgb(226,160,12)\"/><line x1=\"27\" y1=\"30\" x2=\"63\" y2=\"30\" stroke=\"#666\" stroke-width=\"2\"/><text x=\"45\" y=\"190\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#222\">S0</text><text x=\"45\" y=\"208\" text-anchor=\"middle\" font-size=\"13\" fill=\"#333\">20</text><text x=\"45\" y=\"20\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#8a5a00\">mère</text><path d=\"M82,30 L82,150 A15,15 0 0 0 112,150 L112,30\" fill=\"#fff\" stroke=\"#666\" stroke-width=\"2\"/><path d=\"M83.5,62 L83.5,150 A13.5,13.5 0 0 0 110.5,150 L110.5,62 Z\" fill=\"rgb(240,207,133)\"/><line x1=\"79\" y1=\"30\" x2=\"115\" y2=\"30\" stroke=\"#666\" stroke-width=\"2\"/><text x=\"97\" y=\"190\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#222\">S5</text><text x=\"97\" y=\"208\" text-anchor=\"middle\" font-size=\"13\" fill=\"#333\">10</text><path d=\"M134,30 L134,150 A15,15 0 0 0 164,150 L164,30\" fill=\"#fff\" stroke=\"#666\" stroke-width=\"2\"/><path d=\"M135.5,62 L135.5,150 A13.5,13.5 0 0 0 162.5,150 L162.5,62 Z\" fill=\"rgb(243,217,157)\"/><line x1=\"131\" y1=\"30\" x2=\"167\" y2=\"30\" stroke=\"#666\" stroke-width=\"2\"/><text x=\"149\" y=\"190\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#222\">S4</text><text x=\"149\" y=\"208\" text-anchor=\"middle\" font-size=\"13\" fill=\"#333\">8</text><path d=\"M186,30 L186,150 A15,15 0 0 0 216,150 L216,30\" fill=\"#fff\" stroke=\"#666\" stroke-width=\"2\"/><path d=\"M187.5,62 L187.5,150 A13.5,13.5 0 0 0 214.5,150 L214.5,62 Z\" fill=\"rgb(246,226,182)\"/><line x1=\"183\" y1=\"30\" x2=\"219\" y2=\"30\" stroke=\"#666\" stroke-width=\"2\"/><text x=\"201\" y=\"190\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#222\">S3</text><text x=\"201\" y=\"208\" text-anchor=\"middle\" font-size=\"13\" fill=\"#333\">6</text><path d=\"M238,30 L238,150 A15,15 0 0 0 268,150 L268,30\" fill=\"#fff\" stroke=\"#666\" stroke-width=\"2\"/><path d=\"M239.5,62 L239.5,150 A13.5,13.5 0 0 0 266.5,150 L266.5,62 Z\" fill=\"rgb(249,236,206)\"/><line x1=\"235\" y1=\"30\" x2=\"271\" y2=\"30\" stroke=\"#666\" stroke-width=\"2\"/><text x=\"253\" y=\"190\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#222\">S2</text><text x=\"253\" y=\"208\" text-anchor=\"middle\" font-size=\"13\" fill=\"#333\">4</text><path d=\"M290,30 L290,150 A15,15 0 0 0 320,150 L320,30\" fill=\"#fff\" stroke=\"#666\" stroke-width=\"2\"/><path d=\"M291.5,62 L291.5,150 A13.5,13.5 0 0 0 318.5,150 L318.5,62 Z\" fill=\"rgb(252,245,230)\"/><line x1=\"287\" y1=\"30\" x2=\"323\" y2=\"30\" stroke=\"#666\" stroke-width=\"2\"/><text x=\"305\" y=\"190\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#222\">S1</text><text x=\"305\" y=\"208\" text-anchor=\"middle\" font-size=\"13\" fill=\"#333\">2</text><path d=\"M342,30 L342,150 A15,15 0 0 0 372,150 L372,30\" fill=\"#fff\" stroke=\"#666\" stroke-width=\"2\"/><path d=\"M343.5,62 L343.5,150 A13.5,13.5 0 0 0 370.5,150 L370.5,62 Z\" fill=\"rgb(255,255,255)\"/><line x1=\"339\" y1=\"30\" x2=\"375\" y2=\"30\" stroke=\"#666\" stroke-width=\"2\"/><text x=\"357\" y=\"190\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#222\">blanc</text><text x=\"357\" y=\"208\" text-anchor=\"middle\" font-size=\"13\" fill=\"#333\">0</text><text x=\"30\" y=\"232\" font-size=\"13\" fill=\"#555\">mg/L</text><line x1=\"95\" y1=\"20\" x2=\"360\" y2=\"20\" stroke=\"#555\" stroke-width=\"1.5\"/><polygon points=\"360,15 370,20 360,25\" fill=\"#555\"/><text x=\"230\" y=\"14\" text-anchor=\"middle\" font-size=\"13\" fill=\"#555\">de plus en plus dilué</text></svg>",
+    "alt": "Sept tubes à essai : la solution mère S0 à 20 mg/L, très colorée, puis les étalons S5 à S1 (10, 8, 6, 4 et 2 mg/L), de plus en plus pâles, et le blanc (0 mg/L), incolore.",
+    "legende": "Gamme d'étalons préparée à partir de la solution mère S0",
+    "masquer_en_partiel": false
+   }
+  },
+  {
+   "savoir": "ta-exploiter",
+   "titre": "Exploiter la courbe d'étalonnage",
+   "essentiel": "On mesure A de l'échantillon puis C = [[A / k]] (ou lecture graphique).",
+   "unites": "La courbe A = f(C) est une [[droite passant par l'origine]] ; k est son coefficient directeur. Le blanc (solvant seul) règle A = 0.",
+   "exemple": "k = 0,0503 L/mg ; A = 0,278 → C = [[5,53 mg/L]] ; échantillon dilué 10 fois → [[55,3 mg/L]]",
+   "piege": "Si A dépasse celle du plus grand étalon, on dilue l'échantillon, puis on multiplie le résultat par F.",
+   "schema": {
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 320\" font-family=\"Arial, sans-serif\"><rect width=\"400\" height=\"320\" fill=\"#fff\"/><line x1=\"60\" y1=\"250\" x2=\"370\" y2=\"250\" stroke=\"#333\" stroke-width=\"1.6\"/><line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"22\" stroke=\"#333\" stroke-width=\"1.6\"/><text x=\"60\" y=\"268\" text-anchor=\"middle\" font-size=\"12\" fill=\"#333\">0</text><text x=\"116\" y=\"268\" text-anchor=\"middle\" font-size=\"12\" fill=\"#333\">2</text><text x=\"173\" y=\"268\" text-anchor=\"middle\" font-size=\"12\" fill=\"#333\">4</text><text x=\"229\" y=\"268\" text-anchor=\"middle\" font-size=\"12\" fill=\"#333\">6</text><text x=\"285\" y=\"268\" text-anchor=\"middle\" font-size=\"12\" fill=\"#333\">8</text><text x=\"342\" y=\"268\" text-anchor=\"middle\" font-size=\"12\" fill=\"#333\">10</text><text x=\"54\" y=\"217\" text-anchor=\"end\" font-size=\"12\" fill=\"#333\">0,1</text><line x1=\"60\" y1=\"213.3\" x2=\"370\" y2=\"213.3\" stroke=\"#eeeeee\"/><text x=\"54\" y=\"181\" text-anchor=\"end\" font-size=\"12\" fill=\"#333\">0,2</text><line x1=\"60\" y1=\"176.7\" x2=\"370\" y2=\"176.7\" stroke=\"#eeeeee\"/><text x=\"54\" y=\"144\" text-anchor=\"end\" font-size=\"12\" fill=\"#333\">0,3</text><line x1=\"60\" y1=\"140.0\" x2=\"370\" y2=\"140.0\" stroke=\"#eeeeee\"/><text x=\"54\" y=\"107\" text-anchor=\"end\" font-size=\"12\" fill=\"#333\">0,4</text><line x1=\"60\" y1=\"103.3\" x2=\"370\" y2=\"103.3\" stroke=\"#eeeeee\"/><text x=\"54\" y=\"71\" text-anchor=\"end\" font-size=\"12\" fill=\"#333\">0,5</text><line x1=\"60\" y1=\"66.7\" x2=\"370\" y2=\"66.7\" stroke=\"#eeeeee\"/><text x=\"370\" y=\"286\" text-anchor=\"end\" font-size=\"14\" fill=\"#333\">C (mg/L)</text><text x=\"50\" y=\"18\" font-size=\"15\" font-weight=\"bold\" fill=\"#333\">A</text><line x1=\"60.0\" y1=\"250.0\" x2=\"364.4\" y2=\"50.8\" stroke=\"#2563EB\" stroke-width=\"2.5\"/><circle cx=\"60.0\" cy=\"250.0\" r=\"5\" fill=\"#1E3A8A\"/><circle cx=\"116.4\" cy=\"213.0\" r=\"5\" fill=\"#1E3A8A\"/><circle cx=\"172.7\" cy=\"177.0\" r=\"5\" fill=\"#1E3A8A\"/><circle cx=\"229.1\" cy=\"138.2\" r=\"5\" fill=\"#1E3A8A\"/><circle cx=\"285.5\" cy=\"102.6\" r=\"5\" fill=\"#1E3A8A\"/><circle cx=\"341.8\" cy=\"65.6\" r=\"5\" fill=\"#1E3A8A\"/><line x1=\"60\" y1=\"148.1\" x2=\"215.8\" y2=\"148.1\" stroke=\"#C0392B\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/><line x1=\"215.8\" y1=\"148.1\" x2=\"215.8\" y2=\"250\" stroke=\"#C0392B\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/><polygon points=\"210.8,240 220.8,240 215.8,250\" fill=\"#C0392B\"/><rect x=\"63\" y=\"124\" width=\"122\" height=\"19\" fill=\"#fff\"/><rect x=\"219\" y=\"218\" width=\"140\" height=\"19\" fill=\"#fff\"/><text x=\"66\" y=\"140\" font-size=\"14\" font-weight=\"bold\" fill=\"#C0392B\">A(éch.) = 0,278</text><text x=\"222\" y=\"234\" font-size=\"14\" font-weight=\"bold\" fill=\"#C0392B\">C(éch.) ≈ 5,5 mg/L</text><text x=\"68\" y=\"38\" font-size=\"14\" fill=\"#2563EB\">A = 0,0503 × C</text><text x=\"200.0\" y=\"310\" text-anchor=\"middle\" font-size=\"13\" fill=\"#555\">points : étalons ; pointillés : lecture pour l'échantillon</text></svg>",
+    "alt": "Courbe d'étalonnage : les étalons sont alignés sur une droite passant par l'origine, A = 0,0503 × C. Pour l'échantillon, A = 0,278 se lit horizontalement jusqu'à la droite, puis verticalement : C ≈ 5,5 mg/L.",
+    "legende": "Exemple : lecture graphique de la concentration de l'échantillon",
+    "masquer_en_partiel": true
+   }
+  }
+ ],
+ "cartes": [
+  {
+   "id": "ta-k101",
+   "savoir": "ta-spectre",
+   "competence": "restituer",
+   "recto": "Que représente un spectre d'absorption ?",
+   "verso": "A en fonction de la longueur d'onde λ",
+   "faux": [
+    "A en fonction de la concentration C"
+   ],
+   "sessions": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "id": "ta-k102",
+   "savoir": "ta-spectre",
+   "competence": "restituer",
+   "recto": "À quelle longueur d'onde règle-t-on le spectrophotomètre ?",
+   "verso": "À λmax, où A est maximale",
+   "faux": [
+    "À λmin, où A est minimale"
+   ],
+   "sessions": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "id": "ta-k103",
+   "savoir": "ta-spectre",
+   "competence": "restituer",
+   "recto": "Deux colorants différents ont-ils le même spectre ?",
+   "verso": "Non, chaque colorant a son spectre",
+   "faux": [
+    "Oui, s'ils ont la même concentration"
+   ],
+   "sessions": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "id": "ta-k104",
+   "savoir": "ta-beer-lambert",
+   "competence": "restituer",
+   "recto": "Loi de Beer-Lambert ?",
+   "verso": "A = k × C",
+   "faux": [
+    "A = k / C"
+   ],
+   "sessions": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "id": "ta-k105",
+   "savoir": "ta-beer-lambert",
+   "competence": "unites",
+   "recto": "Unité de l'absorbance A ?",
+   "verso": "Sans unité",
+   "faux": [
+    "En mg/L"
+   ],
+   "sessions": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "id": "ta-k106",
+   "savoir": "ta-beer-lambert",
+   "competence": "outils-maths",
+   "recto": "La concentration est divisée par 2. L'absorbance…",
+   "verso": "est divisée par 2",
+   "faux": [
+    "est multipliée par 2"
+   ],
+   "sessions": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "id": "ta-k107",
+   "savoir": "ta-beer-lambert",
+   "competence": "restituer",
+   "recto": "Quand la loi de Beer-Lambert n'est-elle plus valable ?",
+   "verso": "Solutions trop concentrées (A > 1,5 environ)",
+   "faux": [
+    "Solutions trop diluées (A < 0,1 environ)"
+   ],
+   "sessions": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "id": "ta-k108",
+   "savoir": "ta-beer-lambert",
+   "competence": "restituer",
+   "recto": "À quoi sert le blanc ?",
+   "verso": "À régler A = 0 avec le solvant seul",
+   "faux": [
+    "À mesurer A de l'échantillon"
+   ],
+   "sessions": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "id": "ta-k109",
+   "savoir": "ta-gamme",
+   "competence": "vocabulaire",
+   "recto": "Qu'est-ce qu'une solution étalon ?",
+   "verso": "Une solution de concentration connue",
+   "faux": [
+    "Une solution de concentration inconnue"
+   ],
+   "sessions": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "id": "ta-k110",
+   "savoir": "ta-gamme",
+   "competence": "restituer",
+   "recto": "Pourquoi préparer plusieurs étalons ?",
+   "verso": "Pour tracer la droite et vérifier la proportionnalité",
+   "faux": [
+    "Pour faire la moyenne des absorbances mesurées"
+   ],
+   "sessions": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "id": "ta-k111",
+   "savoir": "ta-gamme",
+   "competence": "outils-maths",
+   "recto": "Étalon (solution fille) dans une fiole V(fille), solution mère C(mère) : V(mère) = ?",
+   "verso": "V(mère) = C(fille) × V(fille) / C(mère)",
+   "faux": [
+    "V(mère) = C(mère) × V(fille) / C(fille)"
+   ],
+   "sessions": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "id": "ta-k112",
+   "savoir": "ta-exploiter",
+   "competence": "interpreter",
+   "recto": "Allure de la courbe d'étalonnage A = f(C) ?",
+   "verso": "Une droite qui passe par l'origine",
+   "faux": [
+    "Une droite qui ne passe pas par l'origine"
+   ],
+   "sessions": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "id": "ta-k113",
+   "savoir": "ta-exploiter",
+   "competence": "outils-maths",
+   "recto": "Comment obtenir C à partir de A ?",
+   "verso": "C = A / k",
+   "faux": [
+    "C = A × k"
+   ],
+   "sessions": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "id": "ta-k114",
+   "savoir": "ta-exploiter",
+   "competence": "interpreter",
+   "recto": "A de l'échantillon dépasse A du plus grand étalon. Que faire ?",
+   "verso": "Diluer l'échantillon, mesurer, multiplier par F",
+   "faux": [
+    "Prolonger la droite au-delà des étalons"
+   ],
+   "sessions": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "id": "ta-k115",
+   "savoir": "ta-exploiter",
+   "competence": "outils-maths",
+   "recto": "Échantillon dilué 20 fois : la courbe donne C(fille). Concentration de l'échantillon ?",
+   "verso": "C = 20 × C(fille)",
+   "faux": [
+    "C = C(fille) / 20"
+   ],
+   "sessions": [
+    2,
+    5,
+    10
+   ]
+  }
+ ],
+ "exercices": [
+  {
+   "id": "ta-e101",
+   "savoir": "ta-spectre",
+   "competence": "interpreter",
+   "type": "qcm",
+   "sessions": [
+    2,
+    5,
+    10
+   ],
+   "enonce": "Le spectre du colorant E124 donne A = 0,10 à 420 nm, A = 0,82 à 507 nm et A = 0,05 à 620 nm. À quelle longueur d'onde régler le spectrophotomètre ?",
+   "choix": [
+    {
+     "texte": "507 nm",
+     "juste": true
+    },
+    {
+     "texte": "420 nm"
+    },
+    {
+     "texte": "620 nm"
+    }
+   ],
+   "messages": {
+    "faux": "On se place là où le colorant absorbe le plus : c'est λmax."
+   },
+   "correction": "On règle l'appareil à λmax = 507 nm, où l'absorbance est maximale."
+  },
+  {
+   "id": "ta-e102",
+   "savoir": "ta-beer-lambert",
+   "competence": "calculer",
+   "type": "numerique",
+   "sessions": [
+    2,
+    5,
+    10
+   ],
+   "variables": {
+    "kt": [
+     0.0431,
+     0.048,
+     0.0503,
+     0.052
+    ],
+    "C": [
+     2,
+     10,
+     1
+    ]
+   },
+   "enonce": "Un étalon de concentration C = {C} mg/L a une absorbance A = {=kt*C}. Calculer le coefficient k de la loi A = k × C.",
+   "reponse": "kt",
+   "unite": "L/mg",
+   "tolerance": 0.02,
+   "chiffres_significatifs": 3,
+   "erreurs": {
+    "B1": "1 / kt",
+    "K2": "kt * C * C"
+   },
+   "correction": "k = A / C = {=kt*C} / {C} = {reponse} L/mg"
+  },
+  {
+   "id": "ta-e103",
+   "savoir": "ta-beer-lambert",
+   "competence": "outils-maths",
+   "type": "numerique",
+   "sessions": [
+    2,
+    5,
+    10
+   ],
+   "variables": {
+    "A": [
+     0.1,
+     0.4,
+     0.02
+    ],
+    "m": [
+     2,
+     3,
+     4
+    ]
+   },
+   "enonce": "Une solution a une absorbance A = {A}. On prépare une solution du même colorant {m} fois plus concentrée. Quelle est sa nouvelle absorbance ?",
+   "reponse": "A * m",
+   "unite": "",
+   "tolerance": 0.02,
+   "chiffres_significatifs": 3,
+   "erreurs": {
+    "K3": "A / m"
+   },
+   "messages": {
+    "K3": "A = k × C : si C augmente, A augmente-t-elle ou diminue-t-elle ?"
+   },
+   "correction": "A est proportionnelle à C : A' = {m} × {A} = {reponse}"
+  },
+  {
+   "id": "ta-e104",
+   "savoir": "ta-beer-lambert",
+   "competence": "restituer",
+   "type": "qcm",
+   "sessions": [
+    2,
+    5,
+    10
+   ],
+   "enonce": "Pourquoi choisit-on des étalons d'absorbance inférieure à 1,5 environ ?",
+   "choix": [
+    {
+     "texte": "Au-delà, A n'est plus proportionnelle à C",
+     "juste": true
+    },
+    {
+     "texte": "Au-delà, la solution n'est plus colorée"
+    },
+    {
+     "texte": "Au-delà, le blanc n'est plus nécessaire"
+    }
+   ],
+   "correction": "Pour des solutions trop concentrées, la courbe sature : la loi de Beer-Lambert ne s'applique plus."
+  },
+  {
+   "id": "ta-e105",
+   "savoir": "ta-gamme",
+   "competence": "calculer",
+   "type": "numerique",
+   "sessions": [
+    2,
+    5,
+    10
+   ],
+   "variables": {
+    "C0": [
+     20,
+     40,
+     80
+    ],
+    "C1": [
+     2,
+     4,
+     5,
+     10
+    ],
+    "V1": [
+     50,
+     100
+    ]
+   },
+   "enonce": "Solution mère S₀ de colorant : C(mère) = {C0} mg/L. On veut l'étalon S₁ (solution fille) de concentration C(fille) = {C1} mg/L dans une fiole jaugée de {V1} mL. Calculer le volume V(mère) de S₀ à prélever.",
+   "reponse": "C1 * V1 / C0",
+   "unite": "mL",
+   "tolerance": 0.02,
+   "chiffres_significatifs": 3,
+   "erreurs": {
+    "K3": "C0 * V1 / C1",
+    "K2": "C0 * C1 / V1"
+   },
+   "correction": "C(mère) × V(mère) = C(fille) × V(fille) donc V(mère) = C(fille) × V(fille) / C(mère) = {C1} × {V1} / {C0} = {reponse} mL"
+  },
+  {
+   "id": "ta-e106",
+   "savoir": "ta-exploiter",
+   "competence": "outils-maths",
+   "type": "isoler",
+   "sessions": [
+    2,
+    5,
+    10
+   ],
+   "enonce": "A = k × C. Exprimer la concentration C.",
+   "choix": [
+    {
+     "texte": "C = A / k",
+     "juste": true
+    },
+    {
+     "texte": "C = A × k",
+     "erreur": "B1"
+    },
+    {
+     "texte": "C = k / A",
+     "erreur": "M3"
+    }
+   ],
+   "correction": "On divise les deux membres par k : C = A / k."
+  },
+  {
+   "id": "ta-e107",
+   "savoir": "ta-exploiter",
+   "competence": "calculer",
+   "type": "numerique",
+   "sessions": [
+    2,
+    5,
+    10
+   ],
+   "variables": {
+    "kt": [
+     0.0431,
+     0.048,
+     0.0503,
+     0.052,
+     0.164
+    ],
+    "A": [
+     0.15,
+     0.65,
+     0.025
+    ]
+   },
+   "enonce": "La courbe d'étalonnage d'un colorant a pour équation A = {kt} × C (C en mg/L). L'échantillon a une absorbance A = {A}. Calculer sa concentration C.",
+   "reponse": "A / kt",
+   "unite": "mg/L",
+   "tolerance": 0.02,
+   "chiffres_significatifs": 3,
+   "erreurs": {
+    "B1": "A * kt",
+    "K1": "kt / A"
+   },
+   "correction": "C = A / k = {A} / {kt} = {reponse} mg/L"
+  },
+  {
+   "id": "ta-e108",
+   "savoir": "ta-exploiter",
+   "competence": "calculer",
+   "type": "numerique",
+   "sessions": [
+    2,
+    5,
+    10
+   ],
+   "variables": {
+    "F": [
+     5,
+     10,
+     20
+    ],
+    "C1": [
+     2.0,
+     9.0,
+     0.5
+    ]
+   },
+   "enonce": "Un sirop a été dilué {F} fois avant la mesure. La courbe d'étalonnage donne C(fille) = {C1} mg/L pour la solution diluée. Quelle est la concentration du sirop ?",
+   "reponse": "F * C1",
+   "unite": "mg/L",
+   "tolerance": 0.02,
+   "chiffres_significatifs": 3,
+   "erreurs": {
+    "F1": [
+     "C1",
+     "C1 / F"
+    ]
+   },
+   "correction": "Le sirop est {F} fois plus concentré : C = F × C(fille) = {F} × {C1} = {reponse} mg/L"
+  },
+  {
+   "id": "ta-e109",
+   "savoir": "ta-exploiter",
+   "competence": "interpreter",
+   "type": "qcm",
+   "sessions": [
+    2,
+    5,
+    10
+   ],
+   "enonce": "L'échantillon a une absorbance de 1,90 alors que le plus grand étalon a une absorbance de 0,50. Que faire ?",
+   "choix": [
+    {
+     "texte": "Diluer l'échantillon et refaire la mesure",
+     "juste": true
+    },
+    {
+     "texte": "Prolonger la droite pour lire C"
+    },
+    {
+     "texte": "Calculer directement C = A / k"
+    }
+   ],
+   "messages": {
+    "faux": "La droite n'est vérifiée qu'entre les étalons, et au-delà de 1,5 la loi sature."
+   },
+   "correction": "On dilue l'échantillon pour que son absorbance tombe dans la gamme des étalons, puis on multiplie le résultat par F."
+  },
+  {
+   "id": "ta-e110",
+   "savoir": "ta-gamme",
+   "competence": "calculer",
+   "type": "enchainement",
+   "sessions": [
+    5,
+    10
+   ],
+   "variables": {
+    "C0": [
+     20,
+     50,
+     100
+    ],
+    "C1": [
+     2,
+     4,
+     5,
+     10
+    ],
+    "V1": [
+     50,
+     100
+    ]
+   },
+   "enonce": "Solution mère S₀ : C(mère) = {C0} mg/L. On veut préparer l'étalon S₁ (solution fille) à C(fille) = {C1} mg/L dans une fiole jaugée de {V1} mL.",
+   "etapes": [
+    {
+     "titre": "Facteur de dilution",
+     "question": "Calculer F.",
+     "nom": "F",
+     "reponse": "C0 / C1",
+     "unite": "",
+     "erreurs": {
+      "K3": "C1 / C0"
+     }
+    },
+    {
+     "titre": "Volume à prélever",
+     "question": "Calculer V(mère).",
+     "nom": "V0",
+     "reponse": "V1 / F",
+     "unite": "mL",
+     "erreurs": {
+      "K3": "V1 * F"
+     }
+    }
+   ],
+   "leurres": [
+    "Calculer la masse de colorant"
+   ],
+   "question_finale": "Donne directement le volume V(mère) à prélever.",
+   "tolerance": 0.02,
+   "chiffres_significatifs": 3,
+   "correction": "F = {C0} / {C1} = {=C0/C1} ; V(mère) = {V1} / {=C0/C1} = {reponse} mL"
+  },
+  {
+   "id": "ta-e111",
+   "savoir": "ta-exploiter",
+   "competence": "calculer",
+   "type": "enchainement",
+   "sessions": [
+    5,
+    10
+   ],
+   "variables": {
+    "kt": [
+     0.0431,
+     0.0487,
+     0.0503
+    ],
+    "Ce": [
+     4,
+     5,
+     10
+    ],
+    "A": [
+     0.1,
+     0.45,
+     0.01
+    ]
+   },
+   "enonce": "Un étalon de concentration {Ce} mg/L a une absorbance de {=kt*Ce}. L'échantillon, mesuré dans les mêmes conditions, a une absorbance A = {A}.",
+   "etapes": [
+    {
+     "titre": "Coefficient k",
+     "question": "Calculer k.",
+     "nom": "k",
+     "reponse": "kt",
+     "unite": "L/mg",
+     "erreurs": {
+      "B1": "1 / kt"
+     }
+    },
+    {
+     "titre": "Concentration",
+     "question": "Calculer C.",
+     "nom": "C",
+     "reponse": "A / k",
+     "unite": "mg/L",
+     "erreurs": {
+      "B1": "A * k"
+     }
+    }
+   ],
+   "leurres": [
+    "Faire le blanc avec l'échantillon"
+   ],
+   "question_finale": "Donne directement la concentration C de l'échantillon.",
+   "tolerance": 0.02,
+   "chiffres_significatifs": 3,
+   "correction": "k = {=kt*Ce} / {Ce} = {kt} L/mg ; C = A / k = {A} / {kt} = {reponse} mg/L"
+  },
+  {
+   "id": "ta-e112",
+   "savoir": "ta-exploiter",
+   "competence": "calculer",
+   "type": "enchainement",
+   "sessions": [
+    5,
+    10
+   ],
+   "variables": {
+    "kt": [
+     0.048,
+     0.0503,
+     0.052
+    ],
+    "F": [
+     5,
+     10,
+     20
+    ],
+    "A1": [
+     0.15,
+     0.5,
+     0.01
+    ]
+   },
+   "enonce": "Un soda est trop concentré : son absorbance sature. On le dilue {F} fois ; la solution diluée a une absorbance A₁ = {A1}. La courbe d'étalonnage a pour équation A = {kt} × C (C en mg/L).",
+   "etapes": [
+    {
+     "titre": "Solution diluée",
+     "question": "Calculer la concentration C(fille) de la solution diluée.",
+     "nom": "C1",
+     "reponse": "A1 / kt",
+     "unite": "mg/L",
+     "erreurs": {
+      "B1": "A1 * kt"
+     }
+    },
+    {
+     "titre": "Soda",
+     "question": "Calculer la concentration C du soda.",
+     "nom": "C",
+     "reponse": "F * C1",
+     "unite": "mg/L",
+     "erreurs": {
+      "F1": [
+       "C1",
+       "C1 / F"
+      ]
+     }
+    }
+   ],
+   "leurres": [
+    "Diviser l'absorbance par F"
+   ],
+   "question_finale": "Donne directement la concentration C du soda.",
+   "tolerance": 0.02,
+   "chiffres_significatifs": 3,
+   "correction": "C(fille) = {A1} / {kt} = {=A1/kt} mg/L ; C = {F} × C(fille) = {reponse} mg/L"
+  },
+  {
+   "id": "ta-e113",
+   "savoir": "ta-exploiter",
+   "competence": "calculer",
+   "type": "enchainement",
+   "sessions": [
+    5,
+    10
+   ],
+   "variables": {
+    "kt": [
+     0.0487,
+     0.0503
+    ],
+    "F": [
+     10,
+     20
+    ],
+    "A1": [
+     0.2,
+     0.48,
+     0.01
+    ],
+    "V": [
+     250,
+     330
+    ],
+    "DJA": [
+     4,
+     5
+    ],
+    "mc": [
+     25,
+     30,
+     40
+    ]
+   },
+   "enonce": "Un sirop est dilué {F} fois ; la solution diluée a une absorbance A₁ = {A1}. Courbe d'étalonnage : A = {kt} × C (C en mg/L). On boit le sirop pur en verres de {V} mL. DJA du colorant : {DJA} mg par kg et par jour ; enfant de {mc} kg.",
+   "etapes": [
+    {
+     "titre": "Concentration du sirop",
+     "question": "Calculer la concentration C du sirop.",
+     "nom": "C",
+     "reponse": "F * A1 / kt",
+     "unite": "mg/L",
+     "erreurs": {
+      "F1": "A1 / kt",
+      "B1": "F * A1 * kt"
+     }
+    },
+    {
+     "titre": "Masse par verre",
+     "question": "Calculer la masse m de colorant dans un verre.",
+     "nom": "m",
+     "reponse": "C * V / 1000",
+     "unite": "mg",
+     "erreurs": {
+      "U1": "C * V"
+     }
+    },
+    {
+     "titre": "Dose maximale",
+     "question": "Calculer la masse maximale de colorant par jour pour l'enfant.",
+     "nom": "mmax",
+     "reponse": "DJA * mc",
+     "unite": "mg",
+     "erreurs": {
+      "K1": "DJA / mc"
+     }
+    },
+    {
+     "titre": "Nombre de verres",
+     "question": "Combien de verres l'enfant peut-il boire au maximum par jour ?",
+     "nom": "n",
+     "reponse": "mmax / m",
+     "unite": "",
+     "erreurs": {
+      "K1": "m / mmax"
+     }
+    }
+   ],
+   "leurres": [
+    "Multiplier la DJA par le volume du verre"
+   ],
+   "question_finale": "Donne directement le nombre maximal de verres par jour.",
+   "tolerance": 0.02,
+   "chiffres_significatifs": 2,
+   "correction": "C = {F} × {A1} / {kt} = {=F*A1/kt} mg/L ; m = {=F*A1/kt} × {=V/1000} = {=F*A1/kt*V/1000} mg ; dose max = {DJA} × {mc} = {=DJA*mc} mg ; {reponse} verres au maximum"
+  }
+ ]
+}
