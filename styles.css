@@ -149,3 +149,5 @@ textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: .85em;
 
 .encadre-cle { background: var(--bleu-clair); border-radius: 12px; padding: .6em 1em; margin: .8em 0; }
 .encadre-cle p { margin: .3em 0; }
+
+details.secours { margin: 1em 0; } details.secours summary { cursor: pointer; color: var(--gris); font-size: .9em; }

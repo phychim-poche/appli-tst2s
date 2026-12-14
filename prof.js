@@ -23,6 +23,12 @@
     var p = lettre === 'Z' ? new Response(new Blob([o]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer().then(function (b) { return new Uint8Array(b); }) : Promise.resolve(o);
     return p.then(function (x) { return JSON.parse(new TextDecoder().decode(x)); });
   }
+  function semaineIso(j) {
+    var p = j.split('-'), t = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])), d = t.getUTCDay() || 7;
+    t.setUTCDate(t.getUTCDate() + 4 - d); var an = t.getUTCFullYear();
+    var sem = Math.ceil(((t - Date.UTC(an, 0, 1)) / 864e5 + 1) / 7);
+    return an + '-S' + ('0' + sem).slice(-2);
+  }
   function date(j) { return j ? j.split('-').reverse().join('/') : '—'; }
   var ST = { get: function (k) { try { return localStorage.getItem('pcdp-prof-' + k) || ''; } catch (e) { return ''; } },
              set: function (k, v) { try { localStorage.setItem('pcdp-prof-' + k, v); } catch (e) {} } };
@@ -97,12 +103,31 @@
       var h = '';
       LIGNES_CSV = [['type', 'eleve', 'cle', 'semaine', 'sessions', 'questions', 'reussite_%', 'minutes', 'notions_acquises', 'code_valide', 'derniere_session']];
       if (semaines.length) {
-        h += '<h2>Travail par semaine (' + semaines.length + ' code' + (semaines.length > 1 ? 's' : '') + ')</h2><div class="defile"><table class="tableau"><tr><th>Élève</th><th>Clé</th><th>Semaine</th><th>Sessions</th><th>Questions</th><th>Réussite</th><th>Minutes</th><th>Notions acquises</th><th>Code</th></tr>' +
+        h += '<h2>Anciens codes de la semaine (' + semaines.length + ')</h2><div class="defile"><table class="tableau"><tr><th>Élève</th><th>Clé</th><th>Semaine</th><th>Sessions</th><th>Questions</th><th>Réussite</th><th>Minutes</th><th>Notions acquises</th><th>Code</th></tr>' +
           semaines.map(function (s) {
             var valide = controle(s[1]) === s[10], q = +s[6], ok = +s[7];
             LIGNES_CSV.push(['semaine', nomDe(s[2]), s[2], '20' + s[3] + '-S' + s[4], s[5], q, q ? Math.round(100 * ok / q) : '', s[8], s[9], valide ? 'oui' : 'non', '']);
             return '<tr><td>' + esc(nomDe(s[2]) || '—') + '</td><td>' + esc(s[2]) + marque(s[2]) + '</td><td>S' + (+s[4]) + ' (20' + s[3] + ')</td><td class="n">' + s[5] + '</td><td class="n">' + q + '</td><td class="n">' + (q ? Math.round(100 * ok / q) + ' %' : '—') +
               '</td><td class="n">' + s[8] + '</td><td class="n">' + s[9] + '</td><td>' + (valide ? '<span class="ok">✔</span>' : '<span class="ko">✖ modifié</span>') + '</td></tr>';
+          }).join('') + '</table></div>';
+      }
+      // Travail par semaine, recalculé à partir du journal des sauvegardes
+      var lignesSem = [];
+      lus.forEach(function (e) {
+        var parSem = {};
+        Object.keys(e.journal || {}).forEach(function (j) {
+          var w = semaineIso(j), x = e.journal[j], t = parSem[w] || (parSem[w] = { s: 0, q: 0, ok: 0, min: 0 });
+          t.s += x.s; t.q += x.q; t.ok += x.ok; t.min += x.min;
+        });
+        Object.keys(parSem).sort().reverse().forEach(function (w) { lignesSem.push({ e: e, w: w, t: parSem[w] }); });
+      });
+      if (lignesSem.length) {
+        h += '<h2>Travail par semaine</h2><div class="defile"><table class="tableau"><tr><th>Élève</th><th>Clé</th><th>Semaine</th><th>Sessions</th><th>Questions</th><th>Réussite</th><th>Minutes</th></tr>' +
+          lignesSem.map(function (l) {
+            var t = l.t, w = l.w.split('-S');
+            LIGNES_CSV.push(['semaine', nomDe(l.e.cle), l.e.cle || '', l.w, t.s, t.q, t.q ? Math.round(100 * t.ok / t.q) : '', t.min, '', '', '']);
+            return '<tr><td>' + esc(nomDe(l.e.cle) || '—') + '</td><td>' + esc(l.e.cle || '(sans clé)') + '</td><td>S' + (+w[1]) + ' (' + w[0] + ')</td><td class="n">' + t.s + '</td><td class="n">' + t.q +
+              '</td><td class="n">' + (t.q ? Math.round(100 * t.ok / t.q) + ' %' : '—') + '</td><td class="n">' + t.min + '</td></tr>';
           }).join('') + '</table></div>';
       }
       if (lus.length || illisibles) {

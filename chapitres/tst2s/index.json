@@ -28,5 +28,13 @@
       "ordre": 5,
       "version": 1
     }
-  ]
+  ],
+  "collecte": {
+    "formulaire": "https://docs.google.com/forms/d/e/1FAIpQLSfJee1rLgdh90OgoOEFYYW5KaZUHYNNxTh83q245i18GcfyvQ/formResponse",
+    "champs": {
+      "cle": "entry.347152851",
+      "sauvegarde": "entry.1554300665"
+    },
+    "feuille_csv": "https://docs.google.com/spreadsheets/d/e/2PACX-1vRJveLrEVtKPYpplTjwGO_1ezv0UBmhaf4S6KUfIdVGMsHTdLKtpDQdwu7JXeA27aIP_IfGm7EdkGL-/pub?gid=181800160&single=true&output=csv"
+  }
 }

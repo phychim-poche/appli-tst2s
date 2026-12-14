@@ -1019,10 +1019,11 @@
   function envoyerAuProfesseur() {
     var col = PARCOURS_INFO.collecte;
     if (!navigator.onLine) return Promise.reject(new Error('hors-ligne'));
-    var cs = codeSemaine();
     return encoderSauvegarde(etat).then(function (code) {
       var corps = new URLSearchParams();
-      corps.append(col.champs.cle, etat.cle); corps.append(col.champs.semaine, cs.code); corps.append(col.champs.sauvegarde, code);
+      if (col.champs.cle) corps.append(col.champs.cle, etat.cle);
+      if (col.champs.semaine) corps.append(col.champs.semaine, codeSemaine().code);
+      corps.append(col.champs.sauvegarde, code);
       return fetch(col.formulaire, { method: 'POST', mode: 'no-cors', body: corps });
     }).then(function () { etat.dernierEnvoi = aujourdhui(); sauver(); });
   }
@@ -1033,17 +1034,16 @@
       '<h2>Ma clé élève</h2><p class="note">Donnée par ton professeur (par exemple K7M-4QX). Tous tes codes sont faits à partir d\'elle, et elle sert aussi à tirer les valeurs de tes exercices.</p>' +
       '<div class="saisie"><input id="cle-s" value="' + esc(etat.cle) + '" autocapitalize="characters" autocomplete="off" placeholder="XXX-XXX"><button class="btn" id="cle-s-ok">Enregistrer</button></div>' +
       (aCle ? (
-        '<h2>Envoyer mon travail à mon professeur</h2>' +
-        (col ? '<p class="note">Envoie ton travail de la semaine et ta sauvegarde en un geste (il faut être connecté). ' +
-          (etat.dernierEnvoi ? 'Dernier envoi : ' + etat.dernierEnvoi.split('-').reverse().join('/') + '.' : 'Aucun envoi pour l\'instant.') + '</p>' +
-          '<button class="btn large" id="envoyer">📤 Envoyer à mon professeur</button><p class="note">Ou, si l\'envoi ne marche pas, copie le code ci-dessous et envoie-le dans un message.</p>'
-          : '<p class="note">Copie ce code et envoie-le à ton professeur (message École Directe).</p>') +
-        '<h3>Mon code de la semaine</h3><p class="note">Semaine ' + cs.sem + ' : ' + t.s + ' session' + (t.s > 1 ? 's' : '') + ', ' + t.q + ' question' + (t.q > 1 ? 's' : '') +
+        '<h2>Envoyer mon travail à mon professeur</h2><p class="note">Cette semaine : ' + t.s + ' session' + (t.s > 1 ? 's' : '') + ', ' + t.q + ' question' + (t.q > 1 ? 's' : '') +
         (t.q ? ' (' + Math.round(100 * t.ok / t.q) + ' % de réussite)' : '') + ', ' + t.min + ' min, ' + cs.acquis + ' notion' + (cs.acquis > 1 ? 's' : '') + ' acquise' + (cs.acquis > 1 ? 's' : '') + '.</p>' +
-        '<p class="code-semaine">' + esc(cs.code) + '</p><button class="btn" id="copier-semaine">📋 Copier le code à envoyer</button>' +
-        '<h2>Mon code de sauvegarde</h2><p class="note">Il contient toute ta progression. Garde-le : il permet de tout retrouver sur un autre téléphone ou après un effacement.</p>' +
-        '<button class="btn secondaire" id="creer">Créer mon code de sauvegarde</button><div id="zone-code"></div>'
-      ) : '<div class="encadre-cle"><p><strong>Entre d\'abord ta clé élève</strong> (donnée par ton professeur), puis appuie sur « Enregistrer ».</p><p>Ton code à envoyer et ta sauvegarde apparaîtront alors ici.</p></div>') +
+        (col ? '<button class="btn large" id="envoyer">📤 Envoyer à mon professeur</button><p class="note">Il faut être connecté. ' +
+          (etat.dernierEnvoi ? 'Dernier envoi : ' + etat.dernierEnvoi.split('-').reverse().join('/') + '.' : 'Aucun envoi pour l\'instant.') + '</p>' +
+          '<details class="secours"><summary>Mon code de sauvegarde (secours, changement de téléphone)</summary>' +
+          '<p class="note">Il contient toute ta progression. Copie-le si ton professeur te le demande, ou pour tout retrouver sur un autre téléphone.</p>' +
+          '<button class="btn secondaire" id="creer">Créer mon code de sauvegarde</button><div id="zone-code"></div></details>'
+          : '<p class="note">Crée ton code de sauvegarde, copie-le et envoie-le à ton professeur (message École Directe). Il contient toute ta progression et sert aussi à la retrouver sur un autre téléphone.</p>' +
+          '<button class="btn" id="creer">Créer mon code de sauvegarde</button><div id="zone-code"></div>')
+      ) : '<div class="encadre-cle"><p><strong>Entre d\'abord ta clé élève</strong> (donnée par ton professeur), puis appuie sur « Enregistrer ».</p><p>Le bouton pour envoyer ton travail apparaîtra alors ici.</p></div>') +
       '<h2>Restaurer une sauvegarde</h2><p class="note">Colle ici un code de sauvegarde. Il remplace la progression de cet appareil.</p>' +
       '<textarea id="code-in" rows="3" placeholder="PCDP1Z.…"></textarea><button class="btn secondaire" id="restaurer">Restaurer</button>' +
       '<h2>Mes données</h2><p class="note">Tout reste sur cet appareil. Installe l\'appli sur l\'écran d\'accueil pour éviter que le navigateur n\'efface ta progression, et envoie régulièrement ton travail à ton professeur : c\'est aussi ta sauvegarde.</p>' +
@@ -1061,7 +1061,6 @@
           alerteDouce(e && e.message === 'hors-ligne' ? 'Pas de connexion : réessaie quand tu seras connecté.' : 'L\'envoi n\'a pas marché : réessaie plus tard.');
         });
       };
-      $('#copier-semaine').onclick = function () { copier(cs.code, 'Code de la semaine'); };
       $('#creer').onclick = function () {
         encoderSauvegarde(etat).then(function (code) {
           $('#zone-code').innerHTML = '<textarea id="code-out" rows="4" readonly></textarea><button class="btn" id="copier-code">Copier le code de sauvegarde</button>' +
