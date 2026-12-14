@@ -1,0 +1,470 @@
+{
+ "id": "tst2s-ta-ccm",
+ "parcours": "tst2s",
+ "titre": "Techniques analytiques · CCM",
+ "groupe": "Techniques analytiques",
+ "sous_titre": "CCM",
+ "ordre": 7,
+ "version": 1,
+ "pearltrees": "",
+ "messages_erreurs": {
+  "R1": "Un Rf est toujours inférieur ou égal à 1 : quelle distance va au dénominateur ?"
+ },
+ "savoirs": [
+  {
+   "id": "ta-ccm-principe",
+   "titre": "Principe et réalisation d'une CCM",
+   "nature": "declaratif",
+   "partie": "Chromatographie sur couche mince (CCM)",
+   "prerequis": []
+  },
+  {
+   "id": "ta-ccm-rf",
+   "titre": "Rapport frontal Rf et identification",
+   "nature": "procedural",
+   "partie": "Chromatographie sur couche mince (CCM)",
+   "prerequis": []
+  }
+ ],
+ "competences": [
+  {
+   "id": "restituer",
+   "titre": "Restituer une connaissance",
+   "transversale": false
+  },
+  {
+   "id": "interpreter",
+   "titre": "Interpréter un chromatogramme, un spectre ou une courbe",
+   "transversale": false
+  },
+  {
+   "id": "calculer",
+   "titre": "Effectuer un calcul",
+   "transversale": false
+  },
+  {
+   "id": "unites",
+   "titre": "Unités et conversions",
+   "transversale": true
+  },
+  {
+   "id": "vocabulaire",
+   "titre": "Vocabulaire scientifique",
+   "transversale": true
+  }
+ ],
+ "cartes_cours": [
+  {
+   "savoir": "ta-ccm-principe",
+   "titre": "Principe de la CCM",
+   "essentiel": "Entraînées par [[l'éluant]] le long de [[la phase fixe]] (la plaque), les espèces d'un mélange migrent plus ou moins haut : elles se séparent.",
+   "unites": "Ligne de dépôt au [[crayon à papier]], [[au-dessus]] du niveau de l'éluant. Espèces incolores : révélation aux [[UV]] ou au [[diiode]].",
+   "exemple": "Une boisson verte donne [[2 taches]], une jaune et une bleue : c'est un mélange de deux colorants.",
+   "piege": "Au stylo, l'encre migre aussi ; si la ligne trempe dans l'éluant, les dépôts se dissolvent. Cuve fermée, front marqué dès la sortie."
+  },
+  {
+   "savoir": "ta-ccm-rf",
+   "titre": "Rapport frontal Rf",
+   "essentiel": "Rf = [[d / D]]",
+   "unites": "d : de la ligne de dépôt à [[la tache]] ; D : de la ligne de dépôt au [[front de l'éluant]]. Rf [[sans unité]], entre 0 et 1.",
+   "exemple": "d = 2,4 cm ; D = 6,0 cm → Rf = [[0,40]]",
+   "piege": "Pour identifier, on compare à des références déposées sur la même plaque : même espèce ⇔ même hauteur (même Rf).",
+   "schema": {
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 590\" font-family=\"Arial, sans-serif\"><rect x=\"30\" y=\"15\" width=\"250\" height=\"345\" rx=\"4\" fill=\"#f7f7f2\" stroke=\"#888\" stroke-width=\"2\"/><line x1=\"30\" y1=\"50.0\" x2=\"280\" y2=\"50.0\" stroke=\"#666\" stroke-width=\"2\" stroke-dasharray=\"7 5\"/><line x1=\"30\" y1=\"320\" x2=\"280\" y2=\"320\" stroke=\"#555\" stroke-width=\"1.6\"/><text x=\"288\" y=\"46.0\" font-size=\"16\" fill=\"#555\">front de</text><text x=\"288\" y=\"65.0\" font-size=\"16\" fill=\"#555\">l'éluant</text><text x=\"288\" y=\"316\" font-size=\"16\" fill=\"#555\">ligne de</text><text x=\"288\" y=\"335\" font-size=\"16\" fill=\"#555\">dépôt</text><circle cx=\"70\" cy=\"320\" r=\"3\" fill=\"#555\"/><ellipse cx=\"70\" cy=\"152.6\" rx=\"14\" ry=\"10\" fill=\"#E5B800\" opacity=\"0.92\"/><ellipse cx=\"70\" cy=\"212.0\" rx=\"14\" ry=\"10\" fill=\"#2563EB\" opacity=\"0.92\"/><text x=\"70\" y=\"346\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"bold\" fill=\"#222\">M</text><circle cx=\"125\" cy=\"320\" r=\"3\" fill=\"#555\"/><ellipse cx=\"125\" cy=\"152.6\" rx=\"14\" ry=\"10\" fill=\"#E5B800\" opacity=\"0.92\"/><text x=\"125\" y=\"346\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"bold\" fill=\"#222\">E102</text><circle cx=\"180\" cy=\"320\" r=\"3\" fill=\"#555\"/><ellipse cx=\"180\" cy=\"212.0\" rx=\"14\" ry=\"10\" fill=\"#2563EB\" opacity=\"0.92\"/><text x=\"180\" y=\"346\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"bold\" fill=\"#222\">E133</text><circle cx=\"240\" cy=\"320\" r=\"3\" fill=\"#555\"/><ellipse cx=\"240\" cy=\"230.9\" rx=\"14\" ry=\"10\" fill=\"#D7263D\" opacity=\"0.92\"/><text x=\"240\" y=\"346\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"bold\" fill=\"#222\">E129</text><line x1=\"203\" y1=\"320\" x2=\"203\" y2=\"219.0\" stroke=\"#2563EB\" stroke-width=\"2.5\"/><polygon points=\"197,221.0 209,221.0 203,212.0\" fill=\"#2563EB\"/><text x=\"209\" y=\"272.0\" font-size=\"20\" font-weight=\"bold\" fill=\"#2563EB\">d</text><line x1=\"44\" y1=\"320\" x2=\"44\" y2=\"57.0\" stroke=\"#444\" stroke-width=\"2.5\"/><polygon points=\"38,59.0 50,59.0 44,50.0\" fill=\"#444\"/><text x=\"50\" y=\"191.0\" font-size=\"20\" font-weight=\"bold\" fill=\"#444\">D</text><text x=\"30\" y=\"400\" font-size=\"22\" font-weight=\"bold\" fill=\"#3B2A5C\">Rf = d / D</text><text x=\"175\" y=\"400\" font-size=\"19\" fill=\"#555\">avec D = 6,0 cm</text><text x=\"30\" y=\"434\" font-size=\"18\" font-weight=\"bold\" fill=\"#222\">tache</text><text x=\"150\" y=\"434\" font-size=\"18\" font-weight=\"bold\" fill=\"#222\">d</text><text x=\"260\" y=\"434\" font-size=\"18\" font-weight=\"bold\" fill=\"#222\">Rf</text><text x=\"30\" y=\"464\" font-size=\"19\" fill=\"#222\">E102</text><text x=\"150\" y=\"464\" font-size=\"19\" fill=\"#222\">3,7 cm</text><text x=\"260\" y=\"464\" font-size=\"19\" font-weight=\"bold\" fill=\"#222\">0,62</text><text x=\"30\" y=\"494\" font-size=\"19\" fill=\"#222\">E133</text><text x=\"150\" y=\"494\" font-size=\"19\" fill=\"#222\">2,4 cm</text><text x=\"260\" y=\"494\" font-size=\"19\" font-weight=\"bold\" fill=\"#222\">0,40</text><text x=\"30\" y=\"524\" font-size=\"19\" fill=\"#222\">E129</text><text x=\"150\" y=\"524\" font-size=\"19\" fill=\"#222\">2,0 cm</text><text x=\"260\" y=\"524\" font-size=\"19\" font-weight=\"bold\" fill=\"#222\">0,33</text><text x=\"30\" y=\"570\" font-size=\"18\" font-weight=\"bold\" fill=\"#2E7D32\">M (0,62 et 0,40) contient E102 et E133</text></svg>\n",
+    "alt": "Plaque de CCM : mélange M et références E102, E133, E129. Les distances d (ligne de dépôt → tache) et D (ligne de dépôt → front) sont fléchées. Rf : E102 0,62 ; E133 0,40 ; E129 0,33. M contient E102 et E133.",
+    "legende": "CCM d'un mélange M et de trois colorants de référence",
+    "masquer_en_partiel": true
+   }
+  }
+ ],
+ "cartes": [
+  {
+   "id": "ta-k001",
+   "savoir": "ta-ccm-principe",
+   "competence": "vocabulaire",
+   "recto": "Dans une CCM, comment s'appelle la plaque ?",
+   "verso": "La phase fixe",
+   "faux": [
+    "L'éluant"
+   ],
+   "sessions": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "id": "ta-k002",
+   "savoir": "ta-ccm-principe",
+   "competence": "vocabulaire",
+   "recto": "Comment s'appelle le solvant qui monte le long de la plaque ?",
+   "verso": "L'éluant",
+   "faux": [
+    "La phase fixe"
+   ],
+   "sessions": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "id": "ta-k003",
+   "savoir": "ta-ccm-principe",
+   "competence": "restituer",
+   "recto": "Avec quoi trace-t-on la ligne de dépôt ?",
+   "verso": "Un crayon à papier",
+   "faux": [
+    "Un stylo à bille"
+   ],
+   "sessions": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "id": "ta-k004",
+   "savoir": "ta-ccm-principe",
+   "competence": "restituer",
+   "recto": "Où doit se trouver la ligne de dépôt ?",
+   "verso": "Au-dessus du niveau de l'éluant",
+   "faux": [
+    "Sous le niveau de l'éluant"
+   ],
+   "sessions": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "id": "ta-k005",
+   "savoir": "ta-ccm-principe",
+   "competence": "restituer",
+   "recto": "Que fait-on dès que la plaque sort de la cuve ?",
+   "verso": "On repère le front de l'éluant",
+   "faux": [
+    "On mesure les Rf des taches"
+   ],
+   "sessions": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "id": "ta-k006",
+   "savoir": "ta-ccm-principe",
+   "competence": "restituer",
+   "recto": "Les espèces sont incolores : aucune tache visible. Que fait-on ?",
+   "verso": "On révèle (lampe UV ou diiode)",
+   "faux": [
+    "On élue plus longtemps"
+   ],
+   "sessions": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "id": "ta-k007",
+   "savoir": "ta-ccm-principe",
+   "competence": "interpreter",
+   "recto": "Un seul dépôt donne 2 taches. Que conclure ?",
+   "verso": "C'est un mélange d'au moins 2 espèces",
+   "faux": [
+    "C'est une seule espèce pure"
+   ],
+   "sessions": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "savoir": "ta-ccm-principe",
+   "competence": "restituer",
+   "recto": "Pourquoi fermer la cuve pendant l'élution ?",
+   "verso": "Pour saturer la cuve en vapeur d'éluant",
+   "faux": [
+    "Pour protéger la plaque de la lumière"
+   ],
+   "sessions": [
+    2,
+    5,
+    10
+   ],
+   "id": "ta-k008"
+  },
+  {
+   "id": "ta-k009",
+   "savoir": "ta-ccm-rf",
+   "competence": "interpreter",
+   "recto": "Comment identifier un colorant par CCM ?",
+   "verso": "Même hauteur qu'une référence de la même plaque",
+   "faux": [
+    "Même couleur qu'une référence, quelle que soit la hauteur"
+   ],
+   "sessions": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "id": "ta-k010",
+   "savoir": "ta-ccm-rf",
+   "competence": "restituer",
+   "recto": "Formule du rapport frontal ?",
+   "verso": "Rf = d(tache) / D(front)",
+   "faux": [
+    "Rf = D(front) / d(tache)"
+   ],
+   "sessions": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "id": "ta-k011",
+   "savoir": "ta-ccm-rf",
+   "competence": "restituer",
+   "recto": "À partir d'où mesure-t-on d et D ?",
+   "verso": "De la ligne de dépôt",
+   "faux": [
+    "Du bas de la plaque"
+   ],
+   "sessions": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "id": "ta-k012",
+   "savoir": "ta-ccm-rf",
+   "competence": "unites",
+   "recto": "Unité du rapport frontal Rf ?",
+   "verso": "Sans unité (entre 0 et 1)",
+   "faux": [
+    "En centimètres"
+   ],
+   "sessions": [
+    2,
+    5,
+    10
+   ]
+  },
+  {
+   "id": "ta-k013",
+   "savoir": "ta-ccm-rf",
+   "competence": "interpreter",
+   "recto": "Une tache a migré moins haut qu'une autre. Son Rf est…",
+   "verso": "plus petit",
+   "faux": [
+    "plus grand"
+   ],
+   "sessions": [
+    2,
+    5,
+    10
+   ]
+  }
+ ],
+ "exercices": [
+  {
+   "id": "ta-e001",
+   "savoir": "ta-ccm-rf",
+   "competence": "calculer",
+   "type": "numerique",
+   "sessions": [
+    2,
+    5,
+    10
+   ],
+   "variables": {
+    "d": [
+     1.2,
+     4.8,
+     0.3
+    ],
+    "D": [
+     5.0,
+     7.0,
+     0.5
+    ]
+   },
+   "enonce": "Sur un chromatogramme, une tache est à d = {d} cm de la ligne de dépôt et le front de l'éluant à D = {D} cm. Calculer le rapport frontal Rf.",
+   "reponse": "d / D",
+   "unite": "",
+   "tolerance": 0.02,
+   "chiffres_significatifs": 2,
+   "erreurs": {
+    "R1": "D / d",
+    "K2": [
+     "D - d"
+    ]
+   },
+   "correction": "Rf = d / D = {d} / {D} = {reponse} (sans unité)"
+  },
+  {
+   "id": "ta-e002",
+   "savoir": "ta-ccm-rf",
+   "competence": "calculer",
+   "type": "numerique",
+   "sessions": [
+    2,
+    5,
+    10
+   ],
+   "variables": {
+    "r": [
+     0.25,
+     0.3,
+     0.35,
+     0.4,
+     0.45,
+     0.5,
+     0.55,
+     0.6,
+     0.65,
+     0.7
+    ],
+    "D": [
+     5.0,
+     8.0,
+     0.5
+    ]
+   },
+   "enonce": "Dans cet éluant, le colorant E110 a un Rf de {r}. Le front de l'éluant est à D = {D} cm de la ligne de dépôt. À quelle distance d de la ligne de dépôt se trouve la tache de E110 ?",
+   "reponse": "r * D",
+   "unite": "cm",
+   "tolerance": 0.02,
+   "chiffres_significatifs": 2,
+   "erreurs": {
+    "K1": [
+     "D / r",
+     "r / D"
+    ]
+   },
+   "correction": "Rf = d / D, donc d = Rf × D = {r} × {D} = {reponse} cm"
+  },
+  {
+   "id": "ta-e003",
+   "savoir": "ta-ccm-principe",
+   "competence": "interpreter",
+   "type": "qcm",
+   "sessions": [
+    2,
+    5,
+    10
+   ],
+   "enonce": "Le dépôt d'un comprimé de médicament ne laisse aucune tache visible après l'élution. Que faire ?",
+   "choix": [
+    {
+     "texte": "Révéler la plaque sous lampe UV ou au diiode",
+     "juste": true
+    },
+    {
+     "texte": "Laisser éluer plus longtemps"
+    },
+    {
+     "texte": "Conclure que le comprimé ne contient rien"
+    }
+   ],
+   "messages": {
+    "faux": "Une espèce incolore peut être présente sans être visible. Comment la faire apparaître ?"
+   },
+   "correction": "Les espèces incolores (paracétamol, caféine…) sont révélées sous UV ou au diiode."
+  },
+  {
+   "id": "ta-e004",
+   "savoir": "ta-ccm-principe",
+   "competence": "restituer",
+   "type": "qcm",
+   "sessions": [
+    2,
+    5,
+    10
+   ],
+   "enonce": "Pourquoi la ligne de dépôt doit-elle être au-dessus du niveau de l'éluant ?",
+   "choix": [
+    {
+     "texte": "Sinon les dépôts se dissolvent dans l'éluant de la cuve",
+     "juste": true
+    },
+    {
+     "texte": "Sinon l'éluant ne peut pas monter"
+    },
+    {
+     "texte": "Pour que le Rf soit plus grand"
+    }
+   ],
+   "correction": "Si les dépôts trempent dans l'éluant, ils s'y dissolvent au lieu de migrer sur la plaque."
+  },
+  {
+   "savoir": "ta-ccm-rf",
+   "competence": "calculer",
+   "type": "enchainement",
+   "sessions": [
+    5,
+    10
+   ],
+   "variables": {
+    "D": [
+     6.0,
+     8.0,
+     0.5
+    ],
+    "d1": [
+     1.5,
+     2.5,
+     0.5
+    ],
+    "d2": [
+     3.5,
+     4.5,
+     0.5
+    ]
+   },
+   "enonce": "Le dépôt d'un bonbon donne deux taches, à {d1} cm et {d2} cm de la ligne de dépôt. Le front de l'éluant est à {D} cm. Calculer le Rf de chaque tache.",
+   "etapes": [
+    {
+     "titre": "Tache la plus basse",
+     "question": "Calculer le Rf de la tache à {d1} cm.",
+     "nom": "Rf1",
+     "reponse": "d1 / D",
+     "unite": "",
+     "erreurs": {
+      "R1": "D / d1"
+     }
+    },
+    {
+     "titre": "Tache la plus haute",
+     "question": "Calculer le Rf de la tache à {d2} cm.",
+     "nom": "Rf2",
+     "reponse": "d2 / D",
+     "unite": "",
+     "erreurs": {
+      "R1": "D / d2",
+      "K2": [
+       "d2 / d1"
+      ]
+     }
+    }
+   ],
+   "leurres": [
+    "Additionner les deux distances",
+    "Mesurer depuis le bord de la plaque"
+   ],
+   "question_finale": "Donne directement le Rf de la tache la plus haute.",
+   "chiffres_significatifs": 2,
+   "tolerance": 0.02,
+   "correction": "Rf₁ = {d1} / {D} = {=d1/D} ; Rf₂ = {d2} / {D} = {reponse}",
+   "id": "ta-e005"
+  }
+ ]
+}
