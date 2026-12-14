@@ -149,8 +149,12 @@ main { max-width: 640px; margin: 0 auto; padding: 1em 1em 4em; outline: none; }
 .option-rappels input { width: 22px; height: 22px; }
 .galaxie { margin-top: .6em; border-radius: var(--rayon); overflow: hidden; background: #131b36; }
 .galaxie svg { display: block; width: 100%; height: auto; max-height: 75vh; font-family: inherit; }
-.etoile { fill: #fff; opacity: .35; }
-.orbite { fill: none; stroke: rgba(255, 255, 255, .1); stroke-width: 1; }
+.etoile { fill: #fff; opacity: .35; animation: scintille 5s ease-in-out infinite; }
+@keyframes scintille { 50% { opacity: .08; } }
+.comete { fill: #fff; filter: drop-shadow(0 0 2px #b9c7ea); pointer-events: none; }
+.orbite { animation: orbite 60s linear infinite; }
+@keyframes orbite { to { stroke-dashoffset: -400; } }
+.orbite { fill: none; stroke: rgba(255, 255, 255, .12); stroke-width: 1; stroke-dasharray: 2 6; }
 .lien { fill: none; stroke: #b9c7ea; stroke-width: 1.5; opacity: .6; transition: opacity .2s; }
 .lien-commun { stroke: #f2b632; stroke-dasharray: 4 4; }
 .lien.actif { opacity: 1; stroke-width: 2.2; }
@@ -173,3 +177,4 @@ main { max-width: 640px; margin: 0 auto; padding: 1em 1em 4em; outline: none; }
 .fiche-astre { background: var(--carte); border: 1px solid var(--bord); border-radius: var(--rayon); padding: .8em 1em; margin-top: .6em; }
 .fiche-astre .note { margin: .3em 0; }
 a.lien-point { text-decoration: none; }
+@media (prefers-reduced-motion: reduce) { .etoile, .orbite { animation: none; } }

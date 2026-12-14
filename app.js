@@ -663,6 +663,49 @@
     }
     return pos;
   }
+  // Mouvement décoratif : les astres flottent, des comètes suivent les flèches principales.
+  // Rien ne bouge si l'appareil demande de réduire les animations.
+  function animerGalaxie(zone, pos, info, bord) {
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var svg = $('svg', zone); if (!svg || !window.requestAnimationFrame) return;
+    var base = {}, phase = {};
+    Object.keys(pos).forEach(function (id, i) { base[id] = { x: pos[id].x, y: pos[id].y }; phase[id] = hash(id) % 628 / 100; });
+    var groupes = $$('.astre', zone), chemins = $$('.lien', zone), cometes = [];
+    chemins.forEach(function (c, i) {
+      if (c.classList.contains('secondaire') || !c.classList.contains('lien-prerequis')) return;
+      var k = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      k.setAttribute('r', '2.2'); k.setAttribute('class', 'comete');
+      c.parentNode.insertBefore(k, groupes[0]);
+      cometes.push({ el: k, chemin: c, decal: (i * 0.37) % 1 });
+    });
+    var t0 = null;
+    function image(t) {
+      if (!document.body.contains(svg)) return; // écran quitté : on arrête
+      if (t0 == null) t0 = t;
+      var s = (t - t0) / 1000;
+      Object.keys(base).forEach(function (id) {
+        var f = phase[id];
+        pos[id].x = base[id].x + Math.sin(s * 0.55 + f) * 3.2;
+        pos[id].y = base[id].y + Math.cos(s * 0.43 + f * 1.3) * 3.2;
+      });
+      groupes.forEach(function (g) {
+        var P = pos[g.getAttribute('data-astre')];
+        g.setAttribute('transform', 'translate(' + P.x.toFixed(2) + ' ' + P.y.toFixed(2) + ')');
+      });
+      chemins.forEach(function (c) {
+        var de = c.getAttribute('data-de'), vers = c.getAttribute('data-vers'), pre = c.classList.contains('lien-prerequis');
+        var a = bord(de, vers, 4), b = bord(vers, de, pre ? 8 : 4);
+        c.setAttribute('d', 'M' + a.x.toFixed(2) + ' ' + a.y.toFixed(2) + ' L' + b.x.toFixed(2) + ' ' + b.y.toFixed(2));
+      });
+      cometes.forEach(function (k) {
+        var u = (s / 3.5 + k.decal) % 1, L = k.chemin.getTotalLength(), P = k.chemin.getPointAtLength(u * L);
+        k.el.setAttribute('cx', P.x.toFixed(2)); k.el.setAttribute('cy', P.y.toFixed(2));
+        k.el.style.opacity = (Math.sin(u * Math.PI) * (k.chemin.classList.contains('eteint') ? 0.15 : 0.9)).toFixed(2);
+      });
+      requestAnimationFrame(image);
+    }
+    requestAnimationFrame(image);
+  }
   function rayonAstre(a) {
     var base = categorie(a) === 'rappel' ? 9 : categorie(a) === 'general' ? 15 : 12;
     return base + 2.5 * Math.sqrt(a.chap ? (a.chap.savoirs || []).length : 2);
@@ -702,7 +745,7 @@
     if (hgt < 260) { y0 -= (260 - hgt) / 2; hgt = 260; }
     var fond = '';
     for (var e = 0; e < 30; e++) {
-      fond += '<circle class="etoile" cx="' + (x0 + rnd() * w).toFixed(1) + '" cy="' + (y0 + rnd() * hgt).toFixed(1) + '" r="' + (0.5 + rnd() * 0.8).toFixed(2) + '"/>';
+      fond += '<circle class="etoile" cx="' + (x0 + rnd() * w).toFixed(1) + '" cy="' + (y0 + rnd() * hgt).toFixed(1) + '" r="' + (0.5 + rnd() * 0.8).toFixed(2) + '" style="animation-delay:-' + (rnd() * 5).toFixed(2) + 's"/>';
     }
     ['rappel', 'thematique'].forEach(function (cat) { // orbites en fond
       if (liste.some(function (a) { return categorie(a) === cat; }) && ORBITES[cat] !== ORBITES_BASE.general)
@@ -741,6 +784,7 @@
         return '<span class="pastille-cat" style="background:' + COULEURS_CAT[c] + '"></span> ' + noms[c];
       }).join(' · ') + '<br><span class="l-prerequis"></span> à voir avant · <span class="l-commun"></span> notions communes<br><small>Touche un astre pour voir tous ses liens.</small></p></div>' +
       '<div id="fiche-astre" class="fiche-astre" aria-live="polite"><p class="note">Touche un astre pour voir ses liens avec les autres chapitres.</p></div>';
+    animerGalaxie(zone, pos, info, bord);
     function choisir(id) {
       var a = astre(id), L = liensDe(id), voisins = {};
       ['avant', 'apres', 'communs'].forEach(function (k) { L[k] = L[k].filter(function (v) { return visibles[v.id]; }); });
