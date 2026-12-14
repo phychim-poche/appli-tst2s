@@ -1,0 +1,1523 @@
+{
+  "id": "tst2s-vitamines",
+  "parcours": "tst2s",
+  "titre": "Vitamines",
+  "ordre": 3,
+  "version": 1,
+  "pearltrees": "",
+  "messages_erreurs": {
+    "S1": "Les groupes –OH sont polaires, comme l'eau. Beaucoup de –OH : la molécule va-t-elle vers l'eau ou vers les graisses ?",
+    "U1": "1 mg = 1000 µg et 1 L = 1000 mL : as-tu converti dans la bonne unité avant de calculer ?",
+    "P1": "Un pourcentage, c'est une part de 100 : as-tu multiplié par 100 ?",
+    "K1": "Si l'aliment est plus riche en vitamine, faut-il en manger plus ou moins ? Vérifie ton opération."
+  },
+  "savoirs": [
+    {
+      "id": "vit-definition",
+      "titre": "Les vitamines : définition et groupes",
+      "nature": "declaratif",
+      "partie": "I. Les vitamines",
+      "prerequis": []
+    },
+    {
+      "id": "vit-liposoluble",
+      "titre": "Lire la structure : vitamines liposolubles",
+      "nature": "declaratif",
+      "partie": "II. Structure et solubilité",
+      "prerequis": []
+    },
+    {
+      "id": "vit-hydrosoluble",
+      "titre": "Lire la structure : vitamines hydrosolubles",
+      "nature": "declaratif",
+      "partie": "II. Structure et solubilité",
+      "prerequis": []
+    },
+    {
+      "id": "vit-besoins",
+      "titre": "Besoins journaliers et part couverte",
+      "nature": "procedural",
+      "partie": "III. Besoins journaliers",
+      "prerequis": [
+        "om-conversions-volume",
+        "om-puissances"
+      ]
+    },
+    {
+      "id": "vit-carences",
+      "titre": "Sources, carences et surdosages",
+      "nature": "declaratif",
+      "partie": "IV. Carences et surdosages",
+      "prerequis": []
+    }
+  ],
+  "competences": [
+    {
+      "id": "restituer",
+      "titre": "Restituer une connaissance",
+      "transversale": false
+    },
+    {
+      "id": "analyser",
+      "titre": "Analyser une structure moléculaire",
+      "transversale": false
+    },
+    {
+      "id": "extraire",
+      "titre": "Extraire une information d'un document",
+      "transversale": false
+    },
+    {
+      "id": "calculer",
+      "titre": "Effectuer un calcul",
+      "transversale": false
+    },
+    {
+      "id": "argumenter",
+      "titre": "Argumenter un choix de santé",
+      "transversale": false
+    },
+    {
+      "id": "unites",
+      "titre": "Unités et conversions",
+      "transversale": true
+    }
+  ],
+  "cartes_cours": [
+    {
+      "savoir": "vit-definition",
+      "titre": "Les vitamines",
+      "essentiel": "Définition : molécule organique nécessaire en [[très petite quantité]], que l'organisme [[ne sait pas fabriquer]] (ou pas assez) : elle vient de l'[[alimentation]].",
+      "unites": "Groupes : [[13 vitamines]], désignées par des lettres dans l'ordre de leur découverte : A, [[B (8 vitamines, de B1 à B12)]], C, D, E et K.",
+      "exemple": "Une lettre peut regrouper plusieurs formes : D2 et [[D3]] ; B9 = acide folique, B12 = cobalamine. Une carence s'appelle une [[avitaminose]].",
+      "piege": "« Vitamine » vient de « amine vitale » (Funk, 1912), mais A, C, D et E ne contiennent pas d'azote. Et les numéros des B ne se suivent pas (pas de B4, B10, B11…)."
+    },
+    {
+      "savoir": "vit-liposoluble",
+      "titre": "Lire la structure pour prédire la solubilité · Liposoluble",
+      "essentiel": "Grand squelette [[apolaire]] (chaîne et cycles de C et H) et [[un seul –OH]] : la molécule ressemble aux graisses → [[liposoluble]].",
+      "unites": "Vitamines [[A, D, E et K]]. Dissoutes dans les graisses, elles sont [[stockées]] (tissu gras, foie) et éliminées lentement : des réserves existent, mais un excès peut [[intoxiquer]].",
+      "exemple": "Vitamine A (rétinol, C₂₀H₃₀O) : un seul groupe –OH polaire au bout de 20 carbones. La partie [[apolaire]] domine : elle se dissout dans les graisses, pas dans l'eau. La vitamine D3 (C₂₇H₄₄O) suit le même schéma.",
+      "piege": "Un –OH ne suffit pas pour se dissoudre dans l'eau : ici il est noyé dans un grand squelette apolaire. La vitamine D ressemble au cholestérol, liposoluble comme lui.",
+      "schema": {
+        "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 560 600'><text x='10' y='28' font-family='Arial, sans-serif' font-size='26' font-weight='bold'>Vitamine A (rétinol) · C₂₀H₃₀O</text><g transform='translate(0,15)'><line x1='391.9' y1='52.0' x2='425.3' y2='71.3' stroke='#2E86AB' stroke-width='16' stroke-linecap='round'/><line x1='425.3' y1='71.3' x2='425.3' y2='110.0' stroke='#2E86AB' stroke-width='16' stroke-linecap='round'/><line x1='425.3' y1='110.0' x2='458.7' y2='129.3' stroke='#2E86AB' stroke-width='16' stroke-linecap='round'/><line x1='458.7' y1='129.3' x2='433.9' y2='158.8' stroke='#2E86AB' stroke-width='16' stroke-linecap='round'/><line x1='458.7' y1='129.3' x2='483.5' y2='158.9' stroke='#2E86AB' stroke-width='16' stroke-linecap='round'/><line x1='458.7' y1='129.3' x2='492.2' y2='110.0' stroke='#2E86AB' stroke-width='16' stroke-linecap='round'/><line x1='492.2' y1='110.0' x2='492.2' y2='71.4' stroke='#2E86AB' stroke-width='16' stroke-linecap='round'/><line x1='492.2' y1='71.4' x2='458.8' y2='52.1' stroke='#2E86AB' stroke-width='16' stroke-linecap='round'/><line x1='425.3' y1='110.0' x2='391.8' y2='129.2' stroke='#2E86AB' stroke-width='16' stroke-linecap='round'/><line x1='391.8' y1='129.2' x2='358.4' y2='109.9' stroke='#2E86AB' stroke-width='16' stroke-linecap='round'/><line x1='358.4' y1='109.9' x2='325.0' y2='129.2' stroke='#2E86AB' stroke-width='16' stroke-linecap='round'/><line x1='325.0' y1='129.2' x2='324.9' y2='167.8' stroke='#2E86AB' stroke-width='16' stroke-linecap='round'/><line x1='325.0' y1='129.2' x2='291.5' y2='109.8' stroke='#2E86AB' stroke-width='16' stroke-linecap='round'/><line x1='291.5' y1='109.8' x2='258.1' y2='129.1' stroke='#2E86AB' stroke-width='16' stroke-linecap='round'/><line x1='258.1' y1='129.1' x2='224.7' y2='109.8' stroke='#2E86AB' stroke-width='16' stroke-linecap='round'/><line x1='224.7' y1='109.8' x2='191.2' y2='129.1' stroke='#2E86AB' stroke-width='16' stroke-linecap='round'/><line x1='191.2' y1='129.1' x2='191.2' y2='167.7' stroke='#2E86AB' stroke-width='16' stroke-linecap='round'/><line x1='191.2' y1='129.1' x2='157.8' y2='109.7' stroke='#2E86AB' stroke-width='16' stroke-linecap='round'/><line x1='157.8' y1='109.7' x2='124.3' y2='129.0' stroke='#2E86AB' stroke-width='16' stroke-linecap='round'/><line x1='124.3' y1='129.0' x2='90.9' y2='109.7' stroke='#E07A5F' stroke-width='16' stroke-linecap='round'/><line x1='458.8' y1='52.1' x2='425.3' y2='71.3' stroke='#2E86AB' stroke-width='16' stroke-linecap='round'/><circle cx='90.9' cy='109.7' r='17' fill='#E07A5F'/> <path d='M 391.9,52.0 L 425.3,71.3' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path d='M 425.3,71.3 L 425.3,110.0' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path d='M 431.1,74.7 L 431.1,106.6' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path d='M 425.3,110.0 L 458.7,129.3' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path d='M 458.7,129.3 L 433.9,158.8' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path d='M 458.7,129.3 L 483.5,158.9' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path d='M 458.7,129.3 L 492.2,110.0' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path d='M 492.2,110.0 L 492.2,71.4' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path d='M 492.2,71.4 L 458.8,52.1' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path d='M 425.3,110.0 L 391.8,129.2' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path d='M 391.8,129.2 L 358.4,109.9' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path d='M 391.8,122.5 L 361.3,104.9' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path d='M 358.4,109.9 L 325.0,129.2' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path d='M 325.0,129.2 L 324.9,167.8' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path d='M 325.0,129.2 L 291.5,109.8' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path d='M 319.2,132.5 L 291.5,116.5' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path d='M 291.5,109.8 L 258.1,129.1' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path d='M 258.1,129.1 L 224.7,109.8' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path d='M 258.1,122.4 L 227.6,104.8' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path d='M 224.7,109.8 L 191.2,129.1' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path d='M 191.2,129.1 L 191.2,167.7' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path d='M 191.2,129.1 L 157.8,109.7' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path d='M 185.4,132.4 L 157.8,116.4' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path d='M 157.8,109.7 L 124.3,129.0' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path d='M 124.3,129.0 L 99.7,114.8' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path d='M 458.8,52.1 L 425.3,71.3' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path d='M 490.5,111.0 L 492.2,110.0 L 492.2,108.1' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' /> <path d='M 492.2,73.3 L 492.2,71.4 L 490.5,70.4' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' /> <path d='M 460.4,53.0 L 458.8,52.1 L 457.1,53.0' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' /> <path d='M 393.5,128.3 L 391.8,129.2 L 390.2,128.3' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' /> <path d='M 360.1,110.9 L 358.4,109.9 L 356.7,110.9' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' /> <path d='M 293.2,110.8 L 291.5,109.8 L 289.9,110.8' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' /> <path d='M 259.8,128.2 L 258.1,129.1 L 256.4,128.2' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' /> <path d='M 226.3,110.8 L 224.7,109.8 L 223.0,110.8' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' /> <path d='M 159.5,110.7 L 157.8,109.7 L 156.1,110.7' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' /> <path d='M 126.0,128.1 L 124.3,129.0 L 123.1,128.3' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' /> <path d='M 67.2 101.6 L 69.4 101.6 L 69.4 108.6 L 77.8 108.6 L 77.8 101.6 L 80.0 101.6 L 80.0 118.0 L 77.8 118.0 L 77.8 110.4 L 69.4 110.4 L 69.4 118.0 L 67.2 118.0 L 67.2 101.6 ' fill='#000000'/> <path d='M 83.4 109.7 Q 83.4 105.8, 85.3 103.6 Q 87.3 101.4, 90.9 101.4 Q 94.6 101.4, 96.5 103.6 Q 98.5 105.8, 98.5 109.7 Q 98.5 113.7, 96.5 116.0 Q 94.5 118.2, 90.9 118.2 Q 87.3 118.2, 85.3 116.0 Q 83.4 113.7, 83.4 109.7 M 90.9 116.4 Q 93.4 116.4, 94.8 114.7 Q 96.1 113.0, 96.1 109.7 Q 96.1 106.5, 94.8 104.9 Q 93.4 103.2, 90.9 103.2 Q 88.4 103.2, 87.1 104.9 Q 85.7 106.5, 85.7 109.7 Q 85.7 113.0, 87.1 114.7 Q 88.4 116.4, 90.9 116.4 ' fill='#000000'/> </g><text x='10' y='265' font-family='Arial, sans-serif' font-size='26' font-weight='bold'>Vitamine D3 · C₂₇H₄₄O</text><g transform='translate(50,250)'><line x1='284.7' y1='117.4' x2='310.4' y2='122.8' stroke='#2E86AB' stroke-width='16' stroke-linecap='round'/><line x1='310.4' y1='122.8' x2='327.9' y2='103.2' stroke='#2E86AB' stroke-width='16' stroke-linecap='round'/><line x1='327.9' y1='103.2' x2='353.6' y2='108.6' stroke='#2E86AB' stroke-width='16' stroke-linecap='round'/><line x1='353.6' y1='108.6' x2='361.8' y2='133.6' stroke='#2E86AB' stroke-width='16' stroke-linecap='round'/><line x1='361.8' y1='133.6' x2='387.5' y2='139.0' stroke='#E07A5F' stroke-width='16' stroke-linecap='round'/><line x1='361.8' y1='133.6' x2='344.3' y2='153.1' stroke='#2E86AB' stroke-width='16' stroke-linecap='round'/><line x1='344.3' y1='153.1' x2='318.6' y2='147.7' stroke='#2E86AB' stroke-width='16' stroke-linecap='round'/><line x1='318.6' y1='147.7' x2='301.0' y2='167.3' stroke='#2E86AB' stroke-width='16' stroke-linecap='round'/><line x1='301.0' y1='167.3' x2='275.3' y2='161.9' stroke='#2E86AB' stroke-width='16' stroke-linecap='round'/><line x1='275.3' y1='161.9' x2='257.8' y2='181.5' stroke='#2E86AB' stroke-width='16' stroke-linecap='round'/><line x1='257.8' y1='181.5' x2='266.0' y2='206.4' stroke='#2E86AB' stroke-width='16' stroke-linecap='round'/><line x1='266.0' y1='206.4' x2='248.5' y2='226.0' stroke='#2E86AB' stroke-width='16' stroke-linecap='round'/><line x1='248.5' y1='226.0' x2='222.8' y2='220.6' stroke='#2E86AB' stroke-width='16' stroke-linecap='round'/><line x1='222.8' y1='220.6' x2='214.6' y2='195.6' stroke='#2E86AB' stroke-width='16' stroke-linecap='round'/><line x1='214.6' y1='195.6' x2='195.1' y2='213.2' stroke='#2E86AB' stroke-width='16' stroke-linecap='round'/><line x1='214.6' y1='195.6' x2='190.6' y2='185.0' stroke='#2E86AB' stroke-width='16' stroke-linecap='round'/><line x1='190.6' y1='185.0' x2='167.9' y2='198.2' stroke='#2E86AB' stroke-width='16' stroke-linecap='round'/><line x1='167.9' y1='198.2' x2='167.9' y2='224.4' stroke='#2E86AB' stroke-width='16' stroke-linecap='round'/><line x1='167.9' y1='198.2' x2='145.1' y2='185.1' stroke='#2E86AB' stroke-width='16' stroke-linecap='round'/><line x1='145.1' y1='185.1' x2='122.4' y2='198.3' stroke='#2E86AB' stroke-width='16' stroke-linecap='round'/><line x1='122.4' y1='198.3' x2='99.6' y2='185.2' stroke='#2E86AB' stroke-width='16' stroke-linecap='round'/><line x1='99.6' y1='185.2' x2='76.9' y2='198.4' stroke='#2E86AB' stroke-width='16' stroke-linecap='round'/><line x1='76.9' y1='198.4' x2='54.1' y2='185.3' stroke='#2E86AB' stroke-width='16' stroke-linecap='round'/><line x1='76.9' y1='198.4' x2='76.9' y2='224.6' stroke='#2E86AB' stroke-width='16' stroke-linecap='round'/><line x1='190.6' y1='185.0' x2='193.3' y2='158.9' stroke='#2E86AB' stroke-width='16' stroke-linecap='round'/><line x1='193.3' y1='158.9' x2='218.9' y2='153.3' stroke='#2E86AB' stroke-width='16' stroke-linecap='round'/><line x1='218.9' y1='153.3' x2='232.1' y2='176.1' stroke='#2E86AB' stroke-width='16' stroke-linecap='round'/><line x1='318.6' y1='147.7' x2='310.4' y2='122.8' stroke='#2E86AB' stroke-width='16' stroke-linecap='round'/><line x1='232.1' y1='176.1' x2='257.8' y2='181.5' stroke='#2E86AB' stroke-width='16' stroke-linecap='round'/><line x1='232.1' y1='176.1' x2='214.6' y2='195.6' stroke='#2E86AB' stroke-width='16' stroke-linecap='round'/><circle cx='387.5' cy='139.0' r='17' fill='#E07A5F'/> <path d='M 285.1,115.5 L 311.9,121.1' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path d='M 284.3,119.3 L 311.1,124.9' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path d='M 310.4,122.8 L 327.9,103.2' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path d='M 327.9,103.2 L 353.6,108.6' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path d='M 353.6,108.6 L 361.8,133.6' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path d='M 361.8,133.6 L 380.8,137.6' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path d='M 361.8,133.6 L 344.3,153.1' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path d='M 344.3,153.1 L 318.6,147.7' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path d='M 318.6,147.7 L 301.0,167.3' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path d='M 314.1,146.8 L 299.6,163.0' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path d='M 301.0,167.3 L 275.3,161.9' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path d='M 275.3,161.9 L 257.8,181.5' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path d='M 276.8,166.2 L 262.3,182.4' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path d='M 257.8,181.5 L 266.0,206.4' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path d='M 266.0,206.4 L 248.5,226.0' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path d='M 248.5,226.0 L 222.8,220.6' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path d='M 222.8,220.6 L 214.6,195.6' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path d='M 214.6,195.6 L 195.1,213.2' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path d='M 214.6,195.6 L 190.6,185.0' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path d='M 190.6,185.0 L 167.9,198.2' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path d='M 167.9,198.2 L 167.9,224.4' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path d='M 167.9,198.2 L 145.1,185.1' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path d='M 145.1,185.1 L 122.4,198.3' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path d='M 122.4,198.3 L 99.6,185.2' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path d='M 99.6,185.2 L 76.9,198.4' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path d='M 76.9,198.4 L 54.1,185.3' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path d='M 76.9,198.4 L 76.9,224.6' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path d='M 190.6,185.0 L 193.3,158.9' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path d='M 193.3,158.9 L 218.9,153.3' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path d='M 218.9,153.3 L 232.1,176.1' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path d='M 318.6,147.7 L 310.4,122.8' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path d='M 232.1,176.1 L 257.8,181.5' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path d='M 232.1,176.1 L 214.6,195.6' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path d='M 311.3,121.8 L 310.4,122.8 L 310.8,124.0' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' /> <path d='M 327.1,104.2 L 327.9,103.2 L 329.2,103.5' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' /> <path d='M 352.3,108.4 L 353.6,108.6 L 354.0,109.9' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' /> <path d='M 345.2,152.2 L 344.3,153.1 L 343.0,152.9' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' /> <path d='M 301.9,166.3 L 301.0,167.3 L 299.8,167.0' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' /> <path d='M 276.6,162.2 L 275.3,161.9 L 274.5,162.9' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' /> <path d='M 265.6,205.2 L 266.0,206.4 L 265.1,207.4' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' /> <path d='M 249.3,225.0 L 248.5,226.0 L 247.2,225.7' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' /> <path d='M 224.0,220.8 L 222.8,220.6 L 222.3,219.3' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' /> <path d='M 146.2,185.7 L 145.1,185.1 L 143.9,185.7' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' /> <path d='M 123.5,197.6 L 122.4,198.3 L 121.2,197.6' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' /> <path d='M 100.7,185.8 L 99.6,185.2 L 98.4,185.8' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' /> <path d='M 193.1,160.2 L 193.3,158.9 L 194.5,158.6' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' /> <path d='M 217.6,153.6 L 218.9,153.3 L 219.6,154.5' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' /> <path d='M 381.7 139.0 Q 381.7 136.0, 383.2 134.3 Q 384.7 132.5, 387.5 132.5 Q 390.3 132.5, 391.8 134.3 Q 393.4 136.0, 393.4 139.0 Q 393.4 142.1, 391.8 143.9 Q 390.3 145.6, 387.5 145.6 Q 384.7 145.6, 383.2 143.9 Q 381.7 142.1, 381.7 139.0 M 387.5 144.2 Q 389.4 144.2, 390.5 142.9 Q 391.6 141.6, 391.6 139.0 Q 391.6 136.5, 390.5 135.3 Q 389.4 134.0, 387.5 134.0 Q 385.6 134.0, 384.5 135.2 Q 383.5 136.5, 383.5 139.0 Q 383.5 141.6, 384.5 142.9 Q 385.6 144.2, 387.5 144.2 ' fill='#000000'/> <path d='M 395.3 132.7 L 397.1 132.7 L 397.1 138.1 L 403.6 138.1 L 403.6 132.7 L 405.3 132.7 L 405.3 145.4 L 403.6 145.4 L 403.6 139.6 L 397.1 139.6 L 397.1 145.4 L 395.3 145.4 L 395.3 132.7 ' fill='#000000'/> </g></svg>",
+        "alt": "Formules du rétinol et du cholécalciférol : un seul groupe –OH en corail, grand squelette apolaire en bleu",
+        "legende": "Corail : polaire (–OH). Bleu : apolaire (squelette de C et H).",
+        "masquer_en_partiel": false
+      }
+    },
+    {
+      "savoir": "vit-hydrosoluble",
+      "titre": "Lire la structure pour prédire la solubilité · Hydrosoluble",
+      "essentiel": "Beaucoup de groupes [[polaires]] (–OH, O) pour peu de carbones : la molécule ressemble à l'eau → [[hydrosoluble]].",
+      "unites": "Vitamine [[C]] et vitamines [[B]]. Dissoutes dans l'eau du corps, elles sont [[peu ou pas stockées]] : l'excès part dans les [[urines]], il faut en apporter [[chaque jour]].",
+      "exemple": "Vitamine C (acide ascorbique, C₆H₈O₆) : [[4 groupes –OH]] et un ester pour seulement 6 carbones. La partie polaire domine : très soluble dans l'eau (environ 333 g/L).",
+      "piege": "« Peu stockée » ne veut pas dire sans danger : à très forte dose, la vitamine C peut donner des troubles digestifs.",
+      "schema": {
+        "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 290'><text x='240.0' y='26' text-anchor='middle' font-family='Arial, sans-serif' font-size='24' font-weight='bold'>Vitamine C (acide ascorbique) · C₆H₈O₆</text><g transform='translate(70,25)'><line x1='65.6' y1='162.1' x2='100.7' y2='141.9' stroke='#E07A5F' stroke-width='16' stroke-linecap='round'/><line x1='100.7' y1='141.9' x2='135.6' y2='162.2' stroke='#2E86AB' stroke-width='16' stroke-linecap='round'/><line x1='135.6' y1='162.2' x2='135.6' y2='202.6' stroke='#E07A5F' stroke-width='16' stroke-linecap='round'/><line x1='135.6' y1='162.2' x2='170.7' y2='142.0' stroke='#2E86AB' stroke-width='16' stroke-linecap='round'/><line x1='170.7' y1='142.0' x2='174.9' y2='101.8' stroke='#E07A5F' stroke-width='16' stroke-linecap='round'/><line x1='174.9' y1='101.8' x2='214.5' y2='93.5' stroke='#E07A5F' stroke-width='16' stroke-linecap='round'/><line x1='214.5' y1='93.5' x2='230.9' y2='56.5' stroke='#E07A5F' stroke-width='16' stroke-linecap='round'/><line x1='214.5' y1='93.5' x2='234.6' y2='128.5' stroke='#2E86AB' stroke-width='16' stroke-linecap='round'/><line x1='234.6' y1='128.5' x2='274.8' y2='132.7' stroke='#E07A5F' stroke-width='16' stroke-linecap='round'/><line x1='234.6' y1='128.5' x2='207.6' y2='158.5' stroke='#2E86AB' stroke-width='16' stroke-linecap='round'/><line x1='207.6' y1='158.5' x2='215.9' y2='198.0' stroke='#E07A5F' stroke-width='16' stroke-linecap='round'/><line x1='207.6' y1='158.5' x2='170.7' y2='142.0' stroke='#2E86AB' stroke-width='16' stroke-linecap='round'/><circle cx='65.6' cy='162.1' r='17' fill='#E07A5F'/><circle cx='135.6' cy='202.6' r='17' fill='#E07A5F'/><circle cx='174.9' cy='101.8' r='17' fill='#E07A5F'/><circle cx='230.9' cy='56.5' r='17' fill='#E07A5F'/><circle cx='274.8' cy='132.7' r='17' fill='#E07A5F'/><circle cx='215.9' cy='198.0' r='17' fill='#E07A5F'/> <path d='M 74.9,156.8 L 100.7,141.9' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path d='M 100.7,141.9 L 135.6,162.2' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path d='M 135.6,162.2 L 135.6,192.6' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path d='M 135.6,162.2 L 170.7,142.0' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path d='M 170.7,142.0 L 173.8,112.1' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path d='M 184.1,99.9 L 214.5,93.5' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path d='M 216.3,96.7 L 229.1,68.1' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path d='M 210.8,94.2 L 223.6,65.6' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path d='M 214.5,93.5 L 234.6,128.5' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path d='M 234.6,128.5 L 265.6,131.8' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path d='M 234.6,128.5 L 207.6,158.5' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path d='M 227.2,127.7 L 206.0,151.2' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path d='M 207.6,158.5 L 213.8,188.0' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path d='M 207.6,158.5 L 170.7,142.0' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /> <path d='M 99.4,142.7 L 100.7,141.9 L 102.4,142.9' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' /> <path d='M 212.9,93.8 L 214.5,93.5 L 215.5,95.2' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' /> <path d='M 40.8 153.6 L 43.1 153.6 L 43.1 160.9 L 51.9 160.9 L 51.9 153.6 L 54.2 153.6 L 54.2 170.8 L 51.9 170.8 L 51.9 162.8 L 43.1 162.8 L 43.1 170.8 L 40.8 170.8 L 40.8 153.6 ' fill='#000000'/> <path d='M 57.8 162.1 Q 57.8 158.0, 59.8 155.7 Q 61.8 153.4, 65.6 153.4 Q 69.4 153.4, 71.5 155.7 Q 73.5 158.0, 73.5 162.1 Q 73.5 166.3, 71.5 168.7 Q 69.4 171.0, 65.6 171.0 Q 61.9 171.0, 59.8 168.7 Q 57.8 166.3, 57.8 162.1 M 65.6 169.1 Q 68.3 169.1, 69.7 167.4 Q 71.1 165.6, 71.1 162.1 Q 71.1 158.8, 69.7 157.1 Q 68.3 155.3, 65.6 155.3 Q 63.0 155.3, 61.6 157.0 Q 60.2 158.7, 60.2 162.1 Q 60.2 165.6, 61.6 167.4 Q 63.0 169.1, 65.6 169.1 ' fill='#000000'/> <path d='M 127.7 202.6 Q 127.7 198.5, 129.7 196.2 Q 131.8 193.9, 135.6 193.9 Q 139.4 193.9, 141.4 196.2 Q 143.5 198.5, 143.5 202.6 Q 143.5 206.8, 141.4 209.2 Q 139.3 211.5, 135.6 211.5 Q 131.8 211.5, 129.7 209.2 Q 127.7 206.8, 127.7 202.6 M 135.6 209.6 Q 138.2 209.6, 139.6 207.8 Q 141.0 206.1, 141.0 202.6 Q 141.0 199.3, 139.6 197.6 Q 138.2 195.8, 135.6 195.8 Q 133.0 195.8, 131.5 197.5 Q 130.1 199.2, 130.1 202.6 Q 130.1 206.1, 131.5 207.8 Q 133.0 209.6, 135.6 209.6 ' fill='#000000'/> <path d='M 146.1 194.1 L 148.5 194.1 L 148.5 201.4 L 157.2 201.4 L 157.2 194.1 L 159.6 194.1 L 159.6 211.3 L 157.2 211.3 L 157.2 203.3 L 148.5 203.3 L 148.5 211.3 L 146.1 211.3 L 146.1 194.1 ' fill='#000000'/> <path d='M 167.0 101.9 Q 167.0 97.7, 169.1 95.4 Q 171.1 93.1, 174.9 93.1 Q 178.7 93.1, 180.8 95.4 Q 182.8 97.7, 182.8 101.9 Q 182.8 106.0, 180.7 108.4 Q 178.7 110.8, 174.9 110.8 Q 171.1 110.8, 169.1 108.4 Q 167.0 106.0, 167.0 101.9 M 174.9 108.8 Q 177.5 108.8, 178.9 107.1 Q 180.4 105.3, 180.4 101.9 Q 180.4 98.5, 178.9 96.8 Q 177.5 95.1, 174.9 95.1 Q 172.3 95.1, 170.9 96.8 Q 169.5 98.5, 169.5 101.9 Q 169.5 105.3, 170.9 107.1 Q 172.3 108.8, 174.9 108.8 ' fill='#000000'/> <path d='M 223.1 56.6 Q 223.1 52.5, 225.1 50.2 Q 227.1 47.9, 230.9 47.9 Q 234.7 47.9, 236.8 50.2 Q 238.8 52.5, 238.8 56.6 Q 238.8 60.8, 236.8 63.1 Q 234.7 65.5, 230.9 65.5 Q 227.2 65.5, 225.1 63.1 Q 223.1 60.8, 223.1 56.6 M 230.9 63.6 Q 233.6 63.6, 235.0 61.8 Q 236.4 60.0, 236.4 56.6 Q 236.4 53.2, 235.0 51.5 Q 233.6 49.8, 230.9 49.8 Q 228.3 49.8, 226.9 51.5 Q 225.5 53.2, 225.5 56.6 Q 225.5 60.1, 226.9 61.8 Q 228.3 63.6, 230.9 63.6 ' fill='#000000'/> <path d='M 266.9 132.8 Q 266.9 128.7, 269.0 126.4 Q 271.0 124.1, 274.8 124.1 Q 278.6 124.1, 280.7 126.4 Q 282.7 128.7, 282.7 132.8 Q 282.7 137.0, 280.6 139.3 Q 278.6 141.7, 274.8 141.7 Q 271.0 141.7, 269.0 139.3 Q 266.9 137.0, 266.9 132.8 M 274.8 139.8 Q 277.4 139.8, 278.8 138.0 Q 280.3 136.2, 280.3 132.8 Q 280.3 129.4, 278.8 127.7 Q 277.4 126.0, 274.8 126.0 Q 272.2 126.0, 270.8 127.7 Q 269.4 129.4, 269.4 132.8 Q 269.4 136.3, 270.8 138.0 Q 272.2 139.8, 274.8 139.8 ' fill='#000000'/> <path d='M 285.4 124.3 L 287.7 124.3 L 287.7 131.6 L 296.5 131.6 L 296.5 124.3 L 298.8 124.3 L 298.8 141.4 L 296.5 141.4 L 296.5 133.5 L 287.7 133.5 L 287.7 141.4 L 285.4 141.4 L 285.4 124.3 ' fill='#000000'/> <path d='M 208.0 198.1 Q 208.0 193.9, 210.1 191.6 Q 212.1 189.3, 215.9 189.3 Q 219.7 189.3, 221.8 191.6 Q 223.8 193.9, 223.8 198.1 Q 223.8 202.2, 221.7 204.6 Q 219.7 207.0, 215.9 207.0 Q 212.1 207.0, 210.1 204.6 Q 208.0 202.3, 208.0 198.1 M 215.9 205.0 Q 218.5 205.0, 219.9 203.3 Q 221.4 201.5, 221.4 198.1 Q 221.4 194.7, 219.9 193.0 Q 218.5 191.3, 215.9 191.3 Q 213.3 191.3, 211.9 193.0 Q 210.5 194.7, 210.5 198.1 Q 210.5 201.5, 211.9 203.3 Q 213.3 205.0, 215.9 205.0 ' fill='#000000'/> <path d='M 226.5 189.5 L 228.8 189.5 L 228.8 196.8 L 237.6 196.8 L 237.6 189.5 L 239.9 189.5 L 239.9 206.7 L 237.6 206.7 L 237.6 198.8 L 228.8 198.8 L 228.8 206.7 L 226.5 206.7 L 226.5 189.5 ' fill='#000000'/> </g></svg>",
+        "alt": "Formule de l'acide ascorbique : quatre groupes –OH et un ester en corail, petit squelette en bleu",
+        "legende": "Corail : polaire (–OH, O). Bleu : apolaire (squelette de C et H).",
+        "masquer_en_partiel": false
+      }
+    },
+    {
+      "savoir": "vit-besoins",
+      "titre": "Besoins journaliers",
+      "essentiel": "Besoins d'un adulte : vitamine C ≈ [[110 mg]] par jour, vitamine D ≈ [[15 µg]] par jour (ordres de grandeur).",
+      "unites": "1 mg = [[1000 µg]]. Part du besoin couverte (%) = [[masse apportée / besoin × 100]].",
+      "exemple": "Un verre apportant 55 mg de vitamine C couvre 55 / 110 × 100 = [[50 %]] du besoin.",
+      "piege": "Mettre la masse et le besoin dans la même unité avant de diviser (µg avec µg, mg avec mg).",
+      "schema": {
+        "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 430 356' font-family='Arial, sans-serif'><rect x='2' y='2' width='426' height='40' rx='8' fill='#1F5F8B'/><text x='40.0' y='28' font-size='16' fill='#fff' font-weight='bold' text-anchor='middle'>Vit.</text><text x='152.5' y='28' font-size='16' fill='#fff' font-weight='bold' text-anchor='middle'>Besoin / jour</text><text x='327.5' y='28' font-size='16' fill='#fff' font-weight='bold' text-anchor='middle'>Où la trouver ?</text><rect x='2' y='42' width='426' height='78' fill='#F2F6F9'/><circle cx='40.0' cy='81.0' r='22' fill='#E07A5F'/><text x='40.0' y='90.0' font-size='26' font-weight='bold' fill='#fff' text-anchor='middle'>C</text><text x='152.5' y='88.0' font-size='19' font-weight='bold' fill='#1b2a38' text-anchor='middle'>≈ 110 mg</text><text x='327.5' y='78' font-size='28' text-anchor='middle'>🍊 🥝 🥦</text><text x='327.5' y='106' font-size='14' fill='#4a5866' text-anchor='middle'>agrumes, kiwi, brocoli</text><rect x='2' y='120' width='426' height='78' fill='#ffffff'/><circle cx='40.0' cy='159.0' r='22' fill='#2E86AB'/><text x='40.0' y='168.0' font-size='26' font-weight='bold' fill='#fff' text-anchor='middle'>E</text><text x='152.5' y='166.0' font-size='19' font-weight='bold' fill='#1b2a38' text-anchor='middle'>≈ 10 à 12 mg</text><text x='327.5' y='156' font-size='28' text-anchor='middle'>🌻 🥜</text><text x='327.5' y='184' font-size='14' fill='#4a5866' text-anchor='middle'>huiles, amandes</text><rect x='2' y='198' width='426' height='78' fill='#F2F6F9'/><circle cx='40.0' cy='237.0' r='22' fill='#2E86AB'/><text x='40.0' y='246.0' font-size='26' font-weight='bold' fill='#fff' text-anchor='middle'>A</text><text x='152.5' y='244.0' font-size='19' font-weight='bold' fill='#1b2a38' text-anchor='middle'>≈ 0,7 à 0,8 mg</text><text x='327.5' y='234' font-size='28' text-anchor='middle'>🥕 🧈</text><text x='327.5' y='262' font-size='14' fill='#4a5866' text-anchor='middle'>carotte, beurre, foie</text><rect x='2' y='276' width='426' height='78' fill='#ffffff'/><circle cx='40.0' cy='315.0' r='22' fill='#2E86AB'/><text x='40.0' y='324.0' font-size='26' font-weight='bold' fill='#fff' text-anchor='middle'>D</text><text x='152.5' y='322.0' font-size='19' font-weight='bold' fill='#1b2a38' text-anchor='middle'>≈ 15 µg</text><text x='327.5' y='312' font-size='28' text-anchor='middle'>🐟 🥚 ☀️</text><text x='327.5' y='340' font-size='14' fill='#4a5866' text-anchor='middle'>poissons gras, œuf, soleil</text><line x1='80' y1='42' x2='80' y2='354' stroke='#cfd9e2'/><line x1='225' y1='42' x2='225' y2='354' stroke='#cfd9e2'/></svg>",
+        "alt": "Tableau : vitamine C environ 110 mg par jour (agrumes, kiwi, brocoli) ; E 10 à 12 mg (huiles, amandes) ; A 0,7 à 0,8 mg (carotte, beurre, foie) ; D 15 µg (poissons gras, œuf, soleil)",
+        "legende": "Besoins d'un adulte et principales sources (ordres de grandeur, ANSES). Corail : hydrosoluble ; bleu : liposoluble.",
+        "masquer_en_partiel": true
+      }
+    },
+    {
+      "savoir": "vit-carences",
+      "titre": "Carences et surdosages",
+      "essentiel": "Carence en C : [[scorbut]]. Carence en D : [[rachitisme]] (enfant). Carence en A : vision nocturne altérée. Excès de D (stockée) : [[surdosage]] (trop de calcium dans le sang).",
+      "unites": "Sources : C → agrumes, kiwi, poivron ; D → poissons gras, œuf, [[soleil]] ; A → foie, beurre, carotte ; E → huiles végétales, amandes.",
+      "exemple": "Mehdi mange peu de fruits et légumes et sort peu : risque de carence en [[C]] et en [[D]].",
+      "piege": "Un complément pris sans besoin n'est pas toujours sans danger."
+    }
+  ],
+  "cartes": [
+    {
+      "id": "vit-k001",
+      "savoir": "vit-definition",
+      "competence": "restituer",
+      "recto": "Qu'est-ce qu'une vitamine ?",
+      "verso": "Une molécule nécessaire en très petite quantité, apportée par l'alimentation",
+      "faux": [
+        "Une molécule fabriquée en grande quantité par l'organisme",
+        "Un minéral nécessaire en grande quantité chaque jour"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "vit-k002",
+      "savoir": "vit-definition",
+      "competence": "restituer",
+      "recto": "D'où viennent principalement les vitamines ?",
+      "verso": "De l'alimentation",
+      "faux": [
+        "Du foie, qui les fabrique toutes",
+        "De l'eau du robinet"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "vit-k003",
+      "savoir": "vit-definition",
+      "competence": "restituer",
+      "recto": "Comment appelle-t-on une carence en vitamine ?",
+      "verso": "Une avitaminose",
+      "faux": [
+        "Une hypervitaminose",
+        "Une déshydratation"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "vit-k004",
+      "savoir": "vit-definition",
+      "competence": "restituer",
+      "recto": "Que signifie l'origine du mot « vitamine » ?",
+      "verso": "« Amine vitale » (Funk, 1912)",
+      "faux": [
+        "« Molécule de la vitesse »",
+        "« Vitre aminée » (Pasteur, 1860)"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "vit-k005",
+      "savoir": "vit-definition",
+      "competence": "restituer",
+      "recto": "Les vitamines A, C, D et E contiennent-elles de l'azote ?",
+      "verso": "Non, aucune ne contient d'azote",
+      "faux": [
+        "Oui, toutes contiennent un groupe amine",
+        "Seule la vitamine C en contient"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "vit-k006",
+      "savoir": "vit-definition",
+      "competence": "restituer",
+      "recto": "Pourquoi les vitamines portent-elles des lettres ?",
+      "verso": "Les lettres suivent l'ordre de leur découverte",
+      "faux": [
+        "Les lettres suivent leur masse molaire",
+        "Les lettres suivent leur besoin journalier"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "vit-k007",
+      "savoir": "vit-definition",
+      "competence": "restituer",
+      "recto": "Combien existe-t-il de vitamines ?",
+      "verso": "13",
+      "faux": [
+        "4",
+        "26"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "vit-k008",
+      "savoir": "vit-definition",
+      "competence": "restituer",
+      "recto": "Combien de vitamines dans le groupe B ?",
+      "verso": "8",
+      "faux": [
+        "12",
+        "2"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "vit-k009",
+      "savoir": "vit-definition",
+      "competence": "restituer",
+      "recto": "Quelles lettres désignent les vitamines ?",
+      "verso": "A, B, C, D, E et K",
+      "faux": [
+        "A, B, C, D et E seulement",
+        "De A à Z"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "vit-k010",
+      "savoir": "vit-definition",
+      "competence": "restituer",
+      "recto": "Le groupe B est-il hydrosoluble ou liposoluble ?",
+      "verso": "Hydrosoluble",
+      "faux": [
+        "Liposoluble"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "vit-k011",
+      "savoir": "vit-definition",
+      "competence": "restituer",
+      "recto": "Nom de la vitamine B9 ?",
+      "verso": "L'acide folique",
+      "faux": [
+        "L'acide ascorbique",
+        "Le rétinol"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "vit-k012",
+      "savoir": "vit-definition",
+      "competence": "restituer",
+      "recto": "La vitamine K est…",
+      "verso": "liposoluble",
+      "faux": [
+        "hydrosoluble"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "vit-k013",
+      "savoir": "vit-hydrosoluble",
+      "competence": "analyser",
+      "recto": "Le groupe –OH est-il polaire ou apolaire ?",
+      "verso": "Polaire",
+      "faux": [
+        "Apolaire"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "vit-k014",
+      "savoir": "vit-liposoluble",
+      "competence": "analyser",
+      "recto": "Une chaîne de carbones et d'hydrogènes est…",
+      "verso": "apolaire",
+      "faux": [
+        "polaire"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "vit-k015",
+      "savoir": "vit-hydrosoluble",
+      "competence": "analyser",
+      "recto": "Formule brute de la vitamine C (acide ascorbique) ?",
+      "verso": "C₆H₈O₆",
+      "faux": [
+        "C₂₀H₃₀O",
+        "C₂₇H₄₄O"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "vit-k016",
+      "savoir": "vit-liposoluble",
+      "competence": "analyser",
+      "recto": "Formule brute de la vitamine A (rétinol) ?",
+      "verso": "C₂₀H₃₀O",
+      "faux": [
+        "C₆H₈O₆",
+        "C₂₉H₅₀O₂"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "vit-k017",
+      "savoir": "vit-liposoluble",
+      "competence": "analyser",
+      "recto": "Formule brute de la vitamine D3 (cholécalciférol) ?",
+      "verso": "C₂₇H₄₄O",
+      "faux": [
+        "C₆H₈O₆",
+        "C₂₀H₃₀O"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "vit-k018",
+      "savoir": "vit-liposoluble",
+      "competence": "analyser",
+      "recto": "Combien de groupes –OH dans la vitamine A ?",
+      "verso": "1 seul",
+      "faux": [
+        "4",
+        "Aucun"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "vit-k019",
+      "savoir": "vit-hydrosoluble",
+      "competence": "analyser",
+      "recto": "Combien de groupes –OH dans la vitamine C ?",
+      "verso": "4",
+      "faux": [
+        "1 seul",
+        "Aucun"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "vit-k020",
+      "savoir": "vit-hydrosoluble",
+      "competence": "analyser",
+      "recto": "La vitamine C est-elle surtout polaire ou surtout apolaire ?",
+      "verso": "Surtout polaire",
+      "faux": [
+        "Surtout apolaire"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "vit-k021",
+      "savoir": "vit-liposoluble",
+      "competence": "analyser",
+      "recto": "La vitamine A est-elle surtout polaire ou surtout apolaire ?",
+      "verso": "Surtout apolaire",
+      "faux": [
+        "Surtout polaire"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "vit-k022",
+      "savoir": "vit-hydrosoluble",
+      "competence": "analyser",
+      "recto": "Formule C₆H₈O₆ : beaucoup ou peu d'oxygène par carbone ?",
+      "verso": "Beaucoup : 6 O pour 6 C",
+      "faux": [
+        "Peu : 6 O pour 20 C",
+        "Aucun oxygène"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "vit-k023",
+      "savoir": "vit-liposoluble",
+      "competence": "restituer",
+      "recto": "Que veut dire « liposoluble » ?",
+      "verso": "Soluble dans les graisses",
+      "faux": [
+        "Soluble dans l'eau",
+        "Insoluble partout"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "vit-k024",
+      "savoir": "vit-hydrosoluble",
+      "competence": "restituer",
+      "recto": "Que veut dire « hydrosoluble » ?",
+      "verso": "Soluble dans l'eau",
+      "faux": [
+        "Soluble dans les graisses",
+        "Soluble dans l'alcool seulement"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "vit-k025",
+      "savoir": "vit-liposoluble",
+      "competence": "restituer",
+      "recto": "Quelles vitamines sont liposolubles ?",
+      "verso": "A, D, E et K",
+      "faux": [
+        "C et B",
+        "A, C et D"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "vit-k026",
+      "savoir": "vit-hydrosoluble",
+      "competence": "restituer",
+      "recto": "Quelles vitamines sont hydrosolubles ?",
+      "verso": "C et les vitamines B",
+      "faux": [
+        "A, D, E et K",
+        "D et E"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "vit-k027",
+      "savoir": "vit-hydrosoluble",
+      "competence": "analyser",
+      "recto": "La vitamine C est…",
+      "verso": "hydrosoluble",
+      "faux": [
+        "liposoluble"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "vit-k028",
+      "savoir": "vit-liposoluble",
+      "competence": "analyser",
+      "recto": "La vitamine D est…",
+      "verso": "liposoluble",
+      "faux": [
+        "hydrosoluble"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "vit-k029",
+      "savoir": "vit-liposoluble",
+      "competence": "analyser",
+      "recto": "La vitamine A est…",
+      "verso": "liposoluble",
+      "faux": [
+        "hydrosoluble"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "vit-k030",
+      "savoir": "vit-liposoluble",
+      "competence": "restituer",
+      "recto": "Quelle règle relie structure et solubilité ?",
+      "verso": "Ce qui se ressemble se dissout",
+      "faux": [
+        "Ce qui est lourd se dissout",
+        "Tout se dissout dans l'eau"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "vit-k031",
+      "savoir": "vit-liposoluble",
+      "competence": "analyser",
+      "recto": "À quelle molécule la vitamine D ressemble-t-elle ?",
+      "verso": "Au cholestérol",
+      "faux": [
+        "À l'acide ascorbique",
+        "Au glucose"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "vit-k032",
+      "savoir": "vit-liposoluble",
+      "competence": "restituer",
+      "recto": "Qu'est-ce qui permet à la peau de fabriquer de la vitamine D ?",
+      "verso": "Les UV du soleil",
+      "faux": [
+        "L'eau bue",
+        "La vitamine C"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "vit-k033",
+      "savoir": "vit-hydrosoluble",
+      "competence": "restituer",
+      "recto": "Une vitamine hydrosoluble est-elle stockée par l'organisme ?",
+      "verso": "Peu ou pas : l'excès part dans les urines",
+      "faux": [
+        "Oui : elle s'accumule dans les graisses",
+        "Oui : elle s'accumule dans les os"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "vit-k034",
+      "savoir": "vit-liposoluble",
+      "competence": "restituer",
+      "recto": "Où sont stockées les vitamines liposolubles ?",
+      "verso": "Dans le tissu gras et le foie",
+      "faux": [
+        "Dans la vessie et les reins",
+        "Elles ne sont jamais stockées"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "vit-k035",
+      "savoir": "vit-hydrosoluble",
+      "competence": "restituer",
+      "recto": "Quelles vitamines faut-il apporter chaque jour ?",
+      "verso": "Les hydrosolubles (C, B)",
+      "faux": [
+        "Les liposolubles (A, D, E, K)",
+        "Aucune, elles sont toutes stockées"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "vit-k036",
+      "savoir": "vit-liposoluble",
+      "competence": "restituer",
+      "recto": "Quel type de vitamine peut s'accumuler jusqu'à intoxiquer ?",
+      "verso": "Une vitamine liposoluble",
+      "faux": [
+        "Une vitamine hydrosoluble",
+        "Aucune vitamine"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "vit-k037",
+      "savoir": "vit-besoins",
+      "competence": "restituer",
+      "recto": "Besoin journalier d'un adulte en vitamine C ?",
+      "verso": "Environ 110 mg",
+      "faux": [
+        "Environ 15 µg",
+        "Environ 110 g"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "vit-k038",
+      "savoir": "vit-besoins",
+      "competence": "restituer",
+      "recto": "Besoin journalier d'un adulte en vitamine D ?",
+      "verso": "Environ 15 µg",
+      "faux": [
+        "Environ 15 mg",
+        "Environ 110 mg"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "vit-k039",
+      "savoir": "vit-besoins",
+      "competence": "unites",
+      "recto": "1 mg = … µg",
+      "verso": "1000 µg",
+      "faux": [
+        "100 µg",
+        "0,001 µg"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "vit-k040",
+      "savoir": "vit-besoins",
+      "competence": "unites",
+      "recto": "15 µg = … mg",
+      "verso": "0,015 mg",
+      "faux": [
+        "15 000 mg",
+        "1,5 mg"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "vit-k041",
+      "savoir": "vit-carences",
+      "competence": "restituer",
+      "recto": "Carence en vitamine C ?",
+      "verso": "Le scorbut",
+      "faux": [
+        "Le rachitisme",
+        "La cécité nocturne"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "vit-k042",
+      "savoir": "vit-carences",
+      "competence": "restituer",
+      "recto": "Carence en vitamine D chez l'enfant ?",
+      "verso": "Le rachitisme",
+      "faux": [
+        "Le scorbut",
+        "Le diabète"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "vit-k043",
+      "savoir": "vit-carences",
+      "competence": "restituer",
+      "recto": "Carence en vitamine A ?",
+      "verso": "Une vision nocturne altérée",
+      "faux": [
+        "Le scorbut",
+        "Le rachitisme"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "vit-k044",
+      "savoir": "vit-carences",
+      "competence": "restituer",
+      "recto": "Une bonne source de vitamine C ?",
+      "verso": "Kiwi, agrumes, poivron",
+      "faux": [
+        "Beurre, huile, foie",
+        "Sucre, pâtes, riz"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "vit-k045",
+      "savoir": "vit-carences",
+      "competence": "restituer",
+      "recto": "Une bonne source de vitamine D ?",
+      "verso": "Poissons gras, œuf, soleil",
+      "faux": [
+        "Agrumes, kiwi, poivron",
+        "Pain, pâtes, riz"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "vit-k046",
+      "savoir": "vit-carences",
+      "competence": "restituer",
+      "recto": "Risque d'un excès de vitamine D pendant des mois ?",
+      "verso": "Trop de calcium dans le sang",
+      "faux": [
+        "Le scorbut",
+        "Aucun, elle est éliminée"
+      ],
+      "sessions": [
+        2,
+        5,
+        10
+      ]
+    }
+  ],
+  "exercices": [
+    {
+      "id": "vit-e001",
+      "savoir": "vit-definition",
+      "competence": "restituer",
+      "type": "qcm",
+      "sessions": [
+        2,
+        5,
+        10
+      ],
+      "enonce": "Parmi ces listes, laquelle ne contient que des vitamines hydrosolubles ?",
+      "choix": [
+        {
+          "texte": "C, B1, B9, B12",
+          "juste": true
+        },
+        {
+          "texte": "A, D, E, K",
+          "erreur": "S1"
+        },
+        {
+          "texte": "C, D, B6, K",
+          "erreur": "S1"
+        },
+        {
+          "texte": "A, C, B2, E",
+          "erreur": "S1"
+        }
+      ],
+      "messages": {
+        "S1": "Repère les quatre liposolubles A, D, E, K : en reste-t-il une dans ta liste ?"
+      },
+      "correction": "Hydrosolubles : la C et les 8 vitamines B. Liposolubles : A, D, E et K."
+    },
+    {
+      "id": "vit-e002",
+      "savoir": "vit-hydrosoluble",
+      "competence": "analyser",
+      "type": "qcm",
+      "sessions": [
+        2,
+        5,
+        10
+      ],
+      "enonce": "Dans la molécule de vitamine C, quels groupes rendent la molécule polaire ?",
+      "choix": [
+        {
+          "texte": "Les 4 groupes –OH et l'ester du cycle",
+          "juste": true
+        },
+        {
+          "texte": "La double liaison C=C",
+          "erreur": "S1"
+        },
+        {
+          "texte": "Les atomes d'hydrogène liés au carbone",
+          "erreur": "S1"
+        },
+        {
+          "texte": "Les 6 atomes de carbone",
+          "erreur": "S1"
+        }
+      ],
+      "correction": "Les groupes contenant de l'oxygène (–OH et ester) sont polaires. Les liaisons C–C, C=C et C–H sont apolaires."
+    },
+    {
+      "id": "vit-e003",
+      "savoir": "vit-liposoluble",
+      "competence": "analyser",
+      "type": "qcm",
+      "sessions": [
+        2,
+        5,
+        10
+      ],
+      "enonce": "Le rétinol (vitamine A, C₂₀H₃₀O) possède un groupe –OH. Pourquoi n'est-il pourtant pas soluble dans l'eau ?",
+      "choix": [
+        {
+          "texte": "Son unique –OH est noyé dans un grand squelette apolaire",
+          "juste": true
+        },
+        {
+          "texte": "Le groupe –OH est apolaire",
+          "erreur": "S1"
+        },
+        {
+          "texte": "Il contient trop d'atomes d'oxygène",
+          "erreur": "S1"
+        },
+        {
+          "texte": "Il contient de l'azote",
+          "erreur": "faux"
+        }
+      ],
+      "messages": {
+        "faux": "Regarde la formule brute : y a-t-il un N ?"
+      },
+      "correction": "1 seul groupe polaire pour 20 carbones : la partie apolaire domine, la molécule va vers les graisses."
+    },
+    {
+      "id": "vit-e004",
+      "savoir": "vit-liposoluble",
+      "competence": "analyser",
+      "type": "qcm",
+      "sessions": [
+        2,
+        5,
+        10
+      ],
+      "enonce": "Une vitamine possède un seul groupe –OH, trois cycles et une longue chaîne carbonée ramifiée. Elle est…",
+      "choix": [
+        {
+          "texte": "liposoluble, comme la vitamine D",
+          "juste": true
+        },
+        {
+          "texte": "hydrosoluble, comme la vitamine C",
+          "erreur": "S1"
+        },
+        {
+          "texte": "soluble dans l'eau grâce à son –OH",
+          "erreur": "S1"
+        }
+      ],
+      "correction": "Grand squelette apolaire et un seul –OH : la molécule se dissout dans les graisses. C'est le cas de la vitamine D3."
+    },
+    {
+      "id": "vit-e005",
+      "savoir": "vit-hydrosoluble",
+      "competence": "extraire",
+      "type": "qcm",
+      "sessions": [
+        2,
+        5,
+        10
+      ],
+      "enonce": "La solubilité de la vitamine C dans l'eau vaut environ 333 g/L ; celle de la vitamine A dans l'eau est quasi nulle, mais elle se dissout bien dans l'huile. Que conclure ?",
+      "choix": [
+        {
+          "texte": "C hydrosoluble, A liposoluble",
+          "juste": true
+        },
+        {
+          "texte": "C liposoluble, A hydrosoluble",
+          "erreur": "S1"
+        },
+        {
+          "texte": "Les deux sont hydrosolubles",
+          "erreur": "S1"
+        },
+        {
+          "texte": "Les deux sont liposolubles",
+          "erreur": "S1"
+        }
+      ],
+      "correction": "333 g/L : la vitamine C se dissout très bien dans l'eau (hydrosoluble). La A va dans l'huile (liposoluble)."
+    },
+    {
+      "id": "vit-e006",
+      "savoir": "vit-liposoluble",
+      "competence": "argumenter",
+      "type": "qcm",
+      "sessions": [
+        2,
+        5,
+        10
+      ],
+      "enonce": "Pourquoi la vitamine D, de structure voisine du cholestérol, est-elle liposoluble ?",
+      "choix": [
+        {
+          "texte": "Comme le cholestérol, son squelette carboné apolaire domine",
+          "juste": true
+        },
+        {
+          "texte": "Elle possède beaucoup de groupes –OH",
+          "erreur": "S1"
+        },
+        {
+          "texte": "Elle est fabriquée dans la peau par les UV",
+          "erreur": "faux"
+        }
+      ],
+      "messages": {
+        "faux": "La fabrication par les UV est vraie, mais explique-t-elle la solubilité ? Regarde plutôt la structure."
+      },
+      "correction": "Cycles et chaîne de C et H, un seul –OH : la molécule est surtout apolaire, donc liposoluble, comme le cholestérol."
+    },
+    {
+      "id": "vit-e007",
+      "savoir": "vit-hydrosoluble",
+      "competence": "argumenter",
+      "type": "qcm",
+      "sessions": [
+        2,
+        5,
+        10
+      ],
+      "enonce": "Pourquoi faut-il apporter de la vitamine C tous les jours, alors qu'une réserve de vitamine D peut durer ?",
+      "choix": [
+        {
+          "texte": "La C, hydrosoluble, est peu stockée et éliminée dans les urines",
+          "juste": true
+        },
+        {
+          "texte": "La C, liposoluble, est détruite par les graisses",
+          "erreur": "S1"
+        },
+        {
+          "texte": "La D, hydrosoluble, reste dans le sang",
+          "erreur": "S1"
+        },
+        {
+          "texte": "Le besoin en C est plus petit que celui en D",
+          "erreur": "faux"
+        }
+      ],
+      "messages": {
+        "faux": "Compare 110 mg et 15 µg : lequel est le plus grand ?"
+      },
+      "correction": "Hydrosoluble : peu ou pas stockée, éliminée par les urines → apport quotidien. Liposoluble (D) : stockée dans les graisses et le foie."
+    },
+    {
+      "id": "vit-e008",
+      "savoir": "vit-besoins",
+      "competence": "unites",
+      "type": "conversion",
+      "sessions": [
+        2,
+        5,
+        10
+      ],
+      "variables": {
+        "x": [
+          5,
+          50,
+          5
+        ]
+      },
+      "enonce": "Convertir {x} µg en mg.",
+      "reponse": "x / 1000",
+      "unite": "mg",
+      "chiffres_significatifs": 3,
+      "erreurs": {
+        "U1": [
+          "x * 1000",
+          "x / 100"
+        ]
+      },
+      "correction": "1 mg = 1000 µg, donc {x} µg = {x} / 1000 = {reponse} mg"
+    },
+    {
+      "id": "vit-e009",
+      "savoir": "vit-besoins",
+      "competence": "calculer",
+      "type": "numerique",
+      "sessions": [
+        5,
+        10
+      ],
+      "variables": {
+        "m": [
+          20,
+          100,
+          5
+        ]
+      },
+      "enonce": "Un fruit apporte {m} mg de vitamine C. Le besoin d'un adulte est 110 mg par jour. Quel pourcentage du besoin journalier ce fruit couvre-t-il ?",
+      "reponse": "m / 110 * 100",
+      "unite": "%",
+      "chiffres_significatifs": 3,
+      "erreurs": {
+        "P1": "m / 110",
+        "K1": [
+          "110 / m * 100"
+        ]
+      },
+      "correction": "Part couverte = masse apportée / besoin × 100 = {m} / 110 × 100 = {reponse} %"
+    },
+    {
+      "id": "vit-e010",
+      "savoir": "vit-besoins",
+      "competence": "calculer",
+      "type": "numerique",
+      "sessions": [
+        5,
+        10
+      ],
+      "variables": {
+        "c": [
+          300,
+          600,
+          50
+        ]
+      },
+      "enonce": "Un jus d'orange contient {c} mg de vitamine C par litre. Quel volume de jus faut-il boire pour couvrir le besoin journalier de 110 mg ? Répondre en mL.",
+      "reponse": "110 / c * 1000",
+      "unite": "mL",
+      "chiffres_significatifs": 3,
+      "erreurs": {
+        "U1": "110 / c",
+        "K1": [
+          "c / 110 * 1000",
+          "110 * c"
+        ]
+      },
+      "correction": "V = besoin / concentration = 110 / {c} = {=110/c} L, soit {reponse} mL"
+    },
+    {
+      "id": "vit-e011",
+      "savoir": "vit-besoins",
+      "competence": "calculer",
+      "type": "numerique",
+      "sessions": [
+        5,
+        10
+      ],
+      "variables": {
+        "g": [
+          2.5,
+          7.5,
+          2.5
+        ]
+      },
+      "enonce": "Une solution buvable de vitamine D apporte {g} µg par goutte. Combien de gouttes faut-il pour couvrir le besoin journalier de 15 µg ?",
+      "reponse": "15 / g",
+      "unite": "",
+      "chiffres_significatifs": 2,
+      "erreurs": {
+        "K1": [
+          "g / 15",
+          "15 * g"
+        ]
+      },
+      "correction": "Nombre de gouttes = besoin / masse par goutte = 15 / {g} = {reponse}"
+    },
+    {
+      "id": "vit-e012",
+      "savoir": "vit-besoins",
+      "competence": "calculer",
+      "type": "numerique",
+      "sessions": [
+        5,
+        10
+      ],
+      "variables": {
+        "m": [
+          500,
+          2000,
+          250
+        ]
+      },
+      "enonce": "Un complément alimentaire contient {m} mg de vitamine C par comprimé. Combien de fois le besoin journalier (110 mg) un comprimé représente-t-il ?",
+      "reponse": "m / 110",
+      "unite": "",
+      "chiffres_significatifs": 2,
+      "erreurs": {
+        "K1": [
+          "110 / m"
+        ],
+        "P1": "m / 110 * 100"
+      },
+      "messages": {
+        "P1": "On demande « combien de fois », pas un pourcentage."
+      },
+      "correction": "{m} / 110 = {reponse} fois le besoin journalier"
+    },
+    {
+      "id": "vit-e013",
+      "savoir": "vit-besoins",
+      "competence": "calculer",
+      "type": "enchainement",
+      "sessions": [
+        5,
+        10
+      ],
+      "variables": {
+        "c": [
+          300,
+          600,
+          50
+        ],
+        "v": [
+          150,
+          250,
+          50
+        ]
+      },
+      "enonce": "Un jus d'orange frais contient {c} mg de vitamine C par litre. Un lycéen en boit un verre de {v} mL. Quelle part de son besoin journalier (110 mg) couvre-t-il ?",
+      "etapes": [
+        {
+          "titre": "Volume en litres",
+          "question": "Convertir le volume du verre en L.",
+          "nom": "V",
+          "reponse": "v / 1000",
+          "unite": "L",
+          "erreurs": {
+            "U1": [
+              "v / 100",
+              "v * 1000"
+            ]
+          }
+        },
+        {
+          "titre": "Masse de vitamine C",
+          "question": "Calculer la masse de vitamine C dans le verre.",
+          "nom": "mv",
+          "reponse": "c * V",
+          "unite": "mg",
+          "erreurs": {
+            "U1": "c * v",
+            "K1": [
+              "c / V"
+            ]
+          }
+        },
+        {
+          "titre": "Part du besoin",
+          "question": "Calculer le pourcentage du besoin journalier couvert.",
+          "nom": "p",
+          "reponse": "mv / 110 * 100",
+          "unite": "%",
+          "erreurs": {
+            "P1": "mv / 110",
+            "K1": [
+              "110 / mv * 100"
+            ]
+          }
+        }
+      ],
+      "leurres": [
+        "Multiplier par la masse molaire de la vitamine C",
+        "Diviser le volume par le besoin journalier"
+      ],
+      "question_finale": "Donne directement le pourcentage du besoin journalier couvert par le verre.",
+      "chiffres_significatifs": 3,
+      "tolerance": 0.02,
+      "correction": "V = {v} mL = {=v/1000} L ; m = {c} × {=v/1000} = {=c*v/1000} mg ; part = {=c*v/1000} / 110 × 100 = {reponse} %"
+    },
+    {
+      "id": "vit-e014",
+      "savoir": "vit-besoins",
+      "competence": "calculer",
+      "type": "enchainement",
+      "sessions": [
+        5,
+        10
+      ],
+      "variables": {
+        "t": [
+          40,
+          120,
+          10
+        ],
+        "p": [
+          50,
+          200,
+          25
+        ]
+      },
+      "enonce": "Un aliment contient {t} mg de vitamine C pour 100 g. On en mange une portion de {p} g. Quelle part du besoin journalier (110 mg) cette portion couvre-t-elle ?",
+      "etapes": [
+        {
+          "titre": "Masse de vitamine C",
+          "question": "Calculer la masse de vitamine C dans la portion.",
+          "nom": "mv",
+          "reponse": "t * p / 100",
+          "unite": "mg",
+          "erreurs": {
+            "K1": [
+              "t * 100 / p",
+              "t * p"
+            ]
+          }
+        },
+        {
+          "titre": "Part du besoin",
+          "question": "Calculer le pourcentage du besoin journalier couvert.",
+          "nom": "q",
+          "reponse": "mv / 110 * 100",
+          "unite": "%",
+          "erreurs": {
+            "P1": "mv / 110",
+            "K1": [
+              "110 / mv * 100"
+            ]
+          }
+        }
+      ],
+      "leurres": [
+        "Convertir la portion en kilogrammes",
+        "Diviser la teneur par 110"
+      ],
+      "question_finale": "Donne directement le pourcentage du besoin journalier couvert par la portion.",
+      "chiffres_significatifs": 3,
+      "tolerance": 0.02,
+      "correction": "m = {t} × {p} / 100 = {=t*p/100} mg ; part = {=t*p/100} / 110 × 100 = {reponse} %"
+    },
+    {
+      "id": "vit-e015",
+      "savoir": "vit-besoins",
+      "competence": "calculer",
+      "type": "enchainement",
+      "sessions": [
+        5,
+        10
+      ],
+      "variables": {
+        "d": [
+          25,
+          100,
+          25
+        ],
+        "n": [
+          2,
+          4,
+          1
+        ]
+      },
+      "enonce": "Paul prend chaque jour {n} gélules contenant chacune {d} µg de vitamine D, depuis des mois. Le besoin journalier est 15 µg. Combien de fois le besoin avale-t-il chaque jour ?",
+      "etapes": [
+        {
+          "titre": "Masse par jour",
+          "question": "Calculer la masse de vitamine D avalée par jour.",
+          "nom": "mj",
+          "reponse": "n * d",
+          "unite": "µg",
+          "erreurs": {
+            "K1": [
+              "d / n"
+            ],
+            "U1": "n * d / 1000"
+          }
+        },
+        {
+          "titre": "Comparaison au besoin",
+          "question": "Calculer combien de fois le besoin journalier cela représente.",
+          "nom": "f",
+          "reponse": "mj / 15",
+          "unite": "",
+          "erreurs": {
+            "K1": [
+              "15 / mj"
+            ],
+            "P1": "mj / 15 * 100"
+          }
+        }
+      ],
+      "leurres": [
+        "Convertir le besoin en grammes",
+        "Diviser par 110 mg"
+      ],
+      "question_finale": "Donne directement le nombre de fois le besoin journalier avalé chaque jour.",
+      "chiffres_significatifs": 2,
+      "tolerance": 0.02,
+      "messages": {
+        "P1": "On demande « combien de fois », pas un pourcentage."
+      },
+      "correction": "m = {n} × {d} = {=n*d} µg par jour ; {=n*d} / 15 = {reponse} fois le besoin. Liposoluble, la vitamine D est stockée : risque de surdosage."
+    },
+    {
+      "id": "vit-e016",
+      "savoir": "vit-carences",
+      "competence": "argumenter",
+      "type": "qcm",
+      "sessions": [
+        2,
+        5,
+        10
+      ],
+      "enonce": "Léa prend 2 g de vitamine C par jour « pour éviter le rhume ». Que dire ?",
+      "choix": [
+        {
+          "texte": "Hydrosoluble : l'excès part surtout dans les urines, mais une forte dose peut gêner la digestion",
+          "juste": true
+        },
+        {
+          "texte": "Liposoluble : elle s'accumule et Léa risque l'intoxication",
+          "erreur": "S1"
+        },
+        {
+          "texte": "Aucun intérêt d'en parler : 2 g est inférieur au besoin",
+          "erreur": "U1"
+        }
+      ],
+      "correction": "2 g = 2000 mg, soit environ 18 fois le besoin. L'excès est surtout éliminé ; à très forte dose : troubles digestifs. L'effet sur le rhume n'est pas prouvé."
+    },
+    {
+      "id": "vit-e017",
+      "savoir": "vit-carences",
+      "competence": "argumenter",
+      "type": "qcm",
+      "sessions": [
+        2,
+        5,
+        10
+      ],
+      "enonce": "Pendant des mois, Mehdi mange peu de fruits et légumes et sort très peu de chez lui. Quel risque ?",
+      "choix": [
+        {
+          "texte": "Une carence en vitamines C et D",
+          "juste": true
+        },
+        {
+          "texte": "Un surdosage en vitamine D",
+          "erreur": "faux"
+        },
+        {
+          "texte": "Aucun : les vitamines sont fabriquées par le corps",
+          "erreur": "faux"
+        }
+      ],
+      "messages": {
+        "faux": "Fruits et légumes apportent quelle vitamine ? Et que fabrique la peau au soleil ?"
+      },
+      "correction": "Peu de fruits et légumes → risque de carence en C (scorbut). Peu de soleil → moins de vitamine D fabriquée par la peau."
+    },
+    {
+      "id": "vit-e018",
+      "savoir": "vit-carences",
+      "competence": "restituer",
+      "type": "qcm",
+      "sessions": [
+        2,
+        5,
+        10
+      ],
+      "enonce": "Associer la maladie à la carence : le rachitisme de l'enfant est dû à un manque de…",
+      "choix": [
+        {
+          "texte": "vitamine D",
+          "juste": true
+        },
+        {
+          "texte": "vitamine C",
+          "erreur": "faux"
+        },
+        {
+          "texte": "vitamine A",
+          "erreur": "faux"
+        }
+      ],
+      "messages": {
+        "faux": "Le rachitisme touche les os : quelle vitamine aide à fixer le calcium ?"
+      },
+      "correction": "Rachitisme : carence en vitamine D. Scorbut : carence en vitamine C. Vision nocturne altérée : carence en vitamine A."
+    }
+  ]
+}
