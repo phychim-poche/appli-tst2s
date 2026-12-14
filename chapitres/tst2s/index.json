@@ -80,6 +80,14 @@
       "sous_titre": "Dilution d'une solution"
     },
     {
+      "id": "tst2s-vitamines",
+      "titre": "Vitamines",
+      "ordre": 3,
+      "version": 1,
+      "groupe": "theme-3",
+      "sous_titre": "Vitamines"
+    },
+    {
       "id": "tst2s-additifs",
       "titre": "Additifs alimentaires",
       "ordre": 5,
