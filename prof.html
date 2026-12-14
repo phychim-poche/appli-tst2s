@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Page professeur — Physique-chimie de poche</title>
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<style>
+  main { max-width: 1100px; }
+  .tableau { width: 100%; border-collapse: collapse; font-size: .9em; margin: .6em 0 1.2em; }
+  .tableau th, .tableau td { border-bottom: 1px solid var(--bord); padding: .35em .5em; text-align: left; vertical-align: top; }
+  .tableau th { background: var(--bleu-clair); }
+  .tableau td.n { text-align: right; font-variant-numeric: tabular-nums; }
+  .ok { color: var(--vert); font-weight: 700; } .ko { color: #b3261e; font-weight: 700; }
+  details { margin: .3em 0 .8em; } summary { cursor: pointer; font-weight: 600; }
+  .defile { overflow-x: auto; }
+  .bloc { background: var(--carte); border: 1px solid var(--bord); border-radius: var(--rayon); padding: .4em 1em 1em; margin: 1em 0; }
+  input#secret { font: inherit; padding: .4em; border: 1px solid var(--bord); border-radius: 8px; width: 16em; }
+</style>
+</head>
+<body>
+<header class="barre"><span class="marque">⚗️ Page professeur</span></header>
+<main id="app">
+  <section class="bloc">
+    <h2>Lire les envois des élèves</h2>
+    <p><button class="btn large" id="lire-formulaire" hidden>📥 Lire les réponses du formulaire</button></p>
+    <details><summary>Ou coller des codes à la main</summary>
+      <p class="note">Colle des messages ou une colonne de tableur : codes de la semaine (« K7M-4QX-S2650-… ») et codes de sauvegarde (« PCDP1Z.… »).</p>
+      <textarea id="codes" rows="6"></textarea>
+      <p><button class="btn" id="lire">Lire les codes collés</button></p>
+    </details>
+    <p><button class="btn secondaire" id="csv" hidden>Exporter le suivi en CSV</button></p>
+    <div id="resultats"></div>
+  </section>
+  <section class="bloc">
+    <h2>Ma classe : clés élèves</h2>
+    <p class="note">La liste « clé ; élève » et le mot secret restent dans ce navigateur, sur cet ordinateur. Exporte la liste pour la garder ; avec le même mot secret, la page repère une clé qui n'a pas été donnée par toi.</p>
+    <p><label>Mot secret : <input id="secret" type="password" autocomplete="off"></label></p>
+    <p class="note">Nouveaux élèves (un nom par ligne), puis « Générer les clés » :</p>
+    <textarea id="noms" rows="4" placeholder="Martin Léa&#10;Durand Tom"></textarea>
+    <p><button class="btn" id="generer">Générer les clés</button></p>
+    <p class="note">Liste de classe (modifiable, une ligne « clé ; élève » par élève) :</p>
+    <textarea id="classe" rows="8"></textarea>
+    <p><button class="btn secondaire" id="exporter-classe">Exporter la liste en CSV</button></p>
+  </section>
+</main>
+<script src="prof.js"></script>
+</body>
+</html>

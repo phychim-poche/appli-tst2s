@@ -198,7 +198,8 @@
       reglages: { grandTexte: false, interligne: false, voix: false, qcmChoix: 4 },
       items: {}, erreurs: {}, score: 0,
       serie: { jours: 0, dernier: '', jokers: 0 },
-      derniereSession: null, sessionEnCours: null, verifDuJour: ''
+      derniereSession: null, sessionEnCours: null, verifDuJour: '',
+      journal: {}, dernierEnvoi: ''   // journal : 'AAAA-MM-JJ' -> {s: sessions, q: questions, ok: réussites, min: minutes}
     };
   }
   function charger() {
@@ -435,14 +436,25 @@
       '<h3>' + esc(c.titre) + voixBouton(c.titre + '. ' + nettoyer(c.essentiel) + '. ' + nettoyer(c.unites) + '. Exemple : ' + nettoyer(c.exemple) + '. Piège : ' + c.piege) + '</h3>' +
       (c.essentiel ? '<p class="essentiel">' + champ(c.essentiel) + '</p>' : '') +
       (c.unites ? '<p class="unites">' + champ(c.unites) + '</p>' : '') +
+      rendreSchema(c.schema, partiel) +
       (c.exemple ? '<p class="exemple"><span class="etiquette">Exemple</span> ' + champ(c.exemple) + '</p>' : '') +
       (c.piege ? '<p class="piege"><span class="etiquette">⚠️ Piège</span> ' + esc(c.piege) + '</p>' : '') +
       '</article>';
   }
   function nettoyer(t) { return String(t || '').replace(/\[\[|\]\]/g, ''); }
+  // Schéma facultatif d'une carte de cours : {"svg": "<svg…>", "alt": "…", "legende": "…", "masquer_en_partiel": true}
+  // Le SVG est affiché comme une image (aucun script possible). Masqué derrière un bouton en affichage « Partiel » si demandé.
+  function rendreSchema(sc, partiel) {
+    if (!sc || !sc.svg) return '';
+    var fig = '<figure class="schema"><img src="data:image/svg+xml;charset=utf-8,' + encodeURIComponent(sc.svg) + '" alt="' + esc(sc.alt || sc.legende || 'Schéma') + '">' +
+      (sc.legende ? '<figcaption>' + esc(sc.legende) + '</figcaption>' : '') + '</figure>';
+    if (partiel && sc.masquer_en_partiel) return '<button class="masque masque-schema" type="button" data-schema="' + esc(fig) + '">Afficher le schéma</button>';
+    return fig;
+  }
   function brancherMasques(racine) {
     $$('.masque', racine).forEach(function (b) {
       b.addEventListener('click', function () {
+        if (b.hasAttribute('data-schema')) { var d = document.createElement('div'); d.innerHTML = b.getAttribute('data-schema'); b.replaceWith(d.firstChild); return; }
         var s = document.createElement('strong'); s.className = 'devoile'; s.textContent = b.getAttribute('data-texte');
         b.replaceWith(s);
       });
@@ -876,6 +888,8 @@
     var s = etat.sessionEnCours;
     finirSerie();
     etat.derniereSession = { date: aujourdhui(), duree: s.duree, bonnes: s.bonnes, faites: s.faites, chap: s.chap };
+    var jr = etat.journal[aujourdhui()] || (etat.journal[aujourdhui()] = { s: 0, q: 0, ok: 0, min: 0 });
+    jr.s += 1; jr.q += s.faites || 0; jr.ok += s.bonnes || 0; jr.min += s.duree || 0;
     etat.sessionEnCours = null; sauver();
     var reste = dus(Object.keys(ITEMS)).length;
     rendre('<section class="fin"><p class="gros-emoji">🎯</p><h1>Objectif du jour atteint</h1>' +
@@ -913,7 +927,7 @@
       '<h2>Erreurs les plus fréquentes</h2>' + (errs.length ? '<ul class="points">' + errs.slice(0, 5).map(function (c) {
         return '<li><span><strong>' + esc(c) + '</strong> · ' + esc(messageErreur(c, null, null)) + '</span><span>' + etat.erreurs[c] + '×</span></li>';
       }).join('') + '</ul>' : '<p class="note">Aucune pour l\'instant.</p>') +
-      '<p class="note">Le bilan détaillé (compétences, code de la semaine) arrive dans une prochaine version.</p>';
+      '<p><a class="btn" href="#/sauvegarde">💾 Envoyer mon travail à mon professeur</a></p>';
     rendre(h);
   }
 
@@ -931,24 +945,148 @@
       '<label class="reglage"><span>Nombre de propositions dans les QCM</span><select id="qcm">' +
       [2, 3, 4].map(function (n) { return '<option' + (r.qcmChoix === n ? ' selected' : '') + '>' + n + '</option>'; }).join('') + '</select></label>' +
       '<p class="note">Pas de chronomètre dans cette version : on prend le temps qu\'il faut.</p>' +
-      '<h2>Ma clé élève</h2><p class="note">Donnée par ton professeur (par exemple K7M-4QX). Elle sert à tirer tes valeurs d\'exercices. Facultative pour l\'instant.</p>' +
-      '<div class="saisie"><input id="cle" value="' + esc(etat.cle) + '" autocapitalize="characters" autocomplete="off" placeholder="XXX-XXX"><button class="btn" id="cle-ok">Enregistrer</button></div>' +
-      '<h2>Données</h2><p class="note">Tout reste sur cet appareil. Installe l\'appli sur l\'écran d\'accueil pour éviter que le navigateur n\'efface ta progression.</p>' +
-      '<button class="btn rouge" id="effacer">Effacer ma progression</button>');
+      '');
     $$('[data-reglage]').forEach(function (c) {
       c.onchange = function () { r[c.getAttribute('data-reglage')] = c.checked; sauver(); appliquerReglages(); };
     });
     $('#qcm').onchange = function () { r.qcmChoix = +this.value; sauver(); };
-    $('#cle-ok').onclick = function () {
-      var v = $('#cle').value.trim().toUpperCase();
-      if (v && !/^[A-Z0-9]{3}-?[A-Z0-9]{3,4}$/.test(v)) { alerteDouce('Format attendu : 3 caractères, un tiret, 3 caractères.'); return; }
-      etat.cle = v; sauver(); alerteDouce('Clé enregistrée.');
+  }
+
+
+  // ---------------------------------------------------------------- Sauvegarde et codes
+  // Code de sauvegarde : « PCDP1Z. » + progression complète compressée (deflate) en base64url
+  // (« PCDP1J. » si le navigateur ne sait pas compresser). Sert à restaurer et à informer le professeur.
+  function b64url(octets) {
+    var bin = ''; for (var i = 0; i < octets.length; i++) bin += String.fromCharCode(octets[i]);
+    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function deB64url(t) {
+    t = t.replace(/-/g, '+').replace(/_/g, '/'); while (t.length % 4) t += '=';
+    var bin = atob(t), o = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) o[i] = bin.charCodeAt(i); return o;
+  }
+  function fluxVersOctets(flux) { return new Response(flux).arrayBuffer().then(function (b) { return new Uint8Array(b); }); }
+  function encoderSauvegarde(donnees) {
+    var copie = JSON.parse(JSON.stringify(donnees)); copie.sessionEnCours = null; copie.exporte = aujourdhui();
+    var octets = new TextEncoder().encode(JSON.stringify(copie));
+    if (window.CompressionStream) {
+      return fluxVersOctets(new Blob([octets]).stream().pipeThrough(new CompressionStream('deflate-raw')))
+        .then(function (z) { return 'PCDP1Z.' + b64url(z); });
+    }
+    return Promise.resolve('PCDP1J.' + b64url(octets));
+  }
+  function decoderSauvegarde(code) {
+    var m = String(code || '').replace(/\s+/g, '').match(/PCDP1([ZJ])\.([A-Za-z0-9_-]+)/);
+    if (!m) return Promise.reject(new Error('format'));
+    var octets = deB64url(m[2]);
+    var p = m[1] === 'Z'
+      ? (window.DecompressionStream ? fluxVersOctets(new Blob([octets]).stream().pipeThrough(new DecompressionStream('deflate-raw'))) : Promise.reject(new Error('navigateur')))
+      : Promise.resolve(octets);
+    return p.then(function (o) {
+      var d = JSON.parse(new TextDecoder().decode(o));
+      if (!d || d.version !== 1 || typeof d.items !== 'object') throw new Error('contenu');
+      return d;
+    });
+  }
+  // Code de la semaine : <clé élève>-S<année><semaine>-<sessions>-<questions>-<réussites>-<minutes>-<notions acquises>-<contrôle>
+  function semaineIso(d) {
+    var t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())); var j = t.getUTCDay() || 7;
+    t.setUTCDate(t.getUTCDate() + 4 - j); var an = t.getUTCFullYear();
+    return { an: an, sem: Math.ceil(((t - Date.UTC(an, 0, 1)) / 864e5 + 1) / 7) };
+  }
+  function controle(t) { return ('000' + (hash(t + '|pcdp-semaine') % 46656).toString(36).toUpperCase()).slice(-3); }
+  function codeSemaine() {
+    var ici = semaineIso(new Date()), tot = { s: 0, q: 0, ok: 0, min: 0 };
+    Object.keys(etat.journal || {}).forEach(function (j) {
+      var p = j.split('-'), w = semaineIso(new Date(+p[0], +p[1] - 1, +p[2]));
+      if (w.an === ici.an && w.sem === ici.sem) { var e = etat.journal[j]; tot.s += e.s; tot.q += e.q; tot.ok += e.ok; tot.min += e.min; }
+    });
+    var acquis = Object.keys(SAVOIRS).filter(function (sid) { return niveauSavoir(sid) === 'acquis'; }).length;
+    var corps = (etat.cle || 'SANS-CLE') + '-S' + String(ici.an).slice(-2) + ('0' + ici.sem).slice(-2) + '-' + [tot.s, tot.q, tot.ok, tot.min, acquis].join('-');
+    return { code: corps + '-' + controle(corps), tot: tot, acquis: acquis, sem: ici.sem };
+  }
+  function copier(texte, quoi) {
+    function secours() {
+      var z = document.createElement('textarea'); z.value = texte; document.body.appendChild(z); z.select();
+      try { document.execCommand('copy'); alerteDouce(quoi + ' copié.'); } catch (e) { alerteDouce('Sélectionne le texte et copie-le.'); }
+      z.remove();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(texte).then(function () { alerteDouce(quoi + ' copié.'); }, secours);
+    else secours();
+  }
+  function cleValide(v) { return /^[A-Z0-9]{3}-?[A-Z0-9]{3,4}$/.test(v); }
+  // Collecte par formulaire Google : réglage « collecte » du parcours (index.json)
+  // {"formulaire": "https://docs.google.com/forms/d/e/<id>/formResponse", "champs": {"cle": "entry.1", "semaine": "entry.2", "sauvegarde": "entry.3"}}
+  function envoyerAuProfesseur() {
+    var col = PARCOURS_INFO.collecte;
+    if (!navigator.onLine) return Promise.reject(new Error('hors-ligne'));
+    var cs = codeSemaine();
+    return encoderSauvegarde(etat).then(function (code) {
+      var corps = new URLSearchParams();
+      corps.append(col.champs.cle, etat.cle); corps.append(col.champs.semaine, cs.code); corps.append(col.champs.sauvegarde, code);
+      return fetch(col.formulaire, { method: 'POST', mode: 'no-cors', body: corps });
+    }).then(function () { etat.dernierEnvoi = aujourdhui(); sauver(); });
+  }
+  function ecranSauvegarde() {
+    var cs = codeSemaine(), t = cs.tot, col = PARCOURS_INFO.collecte && PARCOURS_INFO.collecte.formulaire ? PARCOURS_INFO.collecte : null;
+    var aCle = cleValide(etat.cle || '');
+    rendre('<h1>Sauvegarde et envoi</h1>' +
+      '<h2>Ma clé élève</h2><p class="note">Donnée par ton professeur (par exemple K7M-4QX). Tous tes codes sont faits à partir d\'elle, et elle sert aussi à tirer les valeurs de tes exercices.</p>' +
+      '<div class="saisie"><input id="cle-s" value="' + esc(etat.cle) + '" autocapitalize="characters" autocomplete="off" placeholder="XXX-XXX"><button class="btn" id="cle-s-ok">Enregistrer</button></div>' +
+      (aCle ? (
+        '<h2>Envoyer mon travail à mon professeur</h2>' +
+        (col ? '<p class="note">Envoie ton travail de la semaine et ta sauvegarde en un geste (il faut être connecté). ' +
+          (etat.dernierEnvoi ? 'Dernier envoi : ' + etat.dernierEnvoi.split('-').reverse().join('/') + '.' : 'Aucun envoi pour l\'instant.') + '</p>' +
+          '<button class="btn large" id="envoyer">📤 Envoyer à mon professeur</button><p class="note">Ou, si l\'envoi ne marche pas, copie le code ci-dessous et envoie-le dans un message.</p>'
+          : '<p class="note">Copie ce code et envoie-le à ton professeur (message École Directe).</p>') +
+        '<h3>Mon code de la semaine</h3><p class="note">Semaine ' + cs.sem + ' : ' + t.s + ' session' + (t.s > 1 ? 's' : '') + ', ' + t.q + ' question' + (t.q > 1 ? 's' : '') +
+        (t.q ? ' (' + Math.round(100 * t.ok / t.q) + ' % de réussite)' : '') + ', ' + t.min + ' min, ' + cs.acquis + ' notion' + (cs.acquis > 1 ? 's' : '') + ' acquise' + (cs.acquis > 1 ? 's' : '') + '.</p>' +
+        '<p class="code-semaine">' + esc(cs.code) + '</p><button class="btn" id="copier-semaine">📋 Copier le code à envoyer</button>' +
+        '<h2>Mon code de sauvegarde</h2><p class="note">Il contient toute ta progression. Garde-le : il permet de tout retrouver sur un autre téléphone ou après un effacement.</p>' +
+        '<button class="btn secondaire" id="creer">Créer mon code de sauvegarde</button><div id="zone-code"></div>'
+      ) : '<div class="encadre-cle"><p><strong>Entre d\'abord ta clé élève</strong> (donnée par ton professeur), puis appuie sur « Enregistrer ».</p><p>Ton code à envoyer et ta sauvegarde apparaîtront alors ici.</p></div>') +
+      '<h2>Restaurer une sauvegarde</h2><p class="note">Colle ici un code de sauvegarde. Il remplace la progression de cet appareil.</p>' +
+      '<textarea id="code-in" rows="3" placeholder="PCDP1Z.…"></textarea><button class="btn secondaire" id="restaurer">Restaurer</button>' +
+      '<h2>Mes données</h2><p class="note">Tout reste sur cet appareil. Installe l\'appli sur l\'écran d\'accueil pour éviter que le navigateur n\'efface ta progression, et envoie régulièrement ton travail à ton professeur : c\'est aussi ta sauvegarde.</p>' +
+      '<button class="btn rouge" id="effacer">Effacer ma progression</button><p class="note">Ta clé élève est gardée.</p>');
+    $('#cle-s-ok').onclick = function () {
+      var v = $('#cle-s').value.trim().toUpperCase();
+      if (!cleValide(v)) { alerteDouce('Format attendu : 3 caractères, un tiret, 3 caractères.'); return; }
+      etat.cle = v; sauver(); alerteDouce('Clé enregistrée.'); ecranSauvegarde();
     };
+    if (aCle) {
+      if (col) $('#envoyer').onclick = function () {
+        var b = this; b.disabled = true; b.textContent = 'Envoi…';
+        envoyerAuProfesseur().then(function () { alerteDouce('Envoyé à ton professeur ✅'); ecranSauvegarde(); }, function (e) {
+          b.disabled = false; b.textContent = '📤 Envoyer à mon professeur';
+          alerteDouce(e && e.message === 'hors-ligne' ? 'Pas de connexion : réessaie quand tu seras connecté.' : 'L\'envoi n\'a pas marché : réessaie plus tard.');
+        });
+      };
+      $('#copier-semaine').onclick = function () { copier(cs.code, 'Code de la semaine'); };
+      $('#creer').onclick = function () {
+        encoderSauvegarde(etat).then(function (code) {
+          $('#zone-code').innerHTML = '<textarea id="code-out" rows="4" readonly></textarea><button class="btn" id="copier-code">Copier le code de sauvegarde</button>' +
+            '<p class="note">' + code.length + ' caractères. Garde-le en entier.</p>';
+          $('#code-out').value = code;
+          $('#copier-code').onclick = function () { copier(code, 'Code de sauvegarde'); };
+        });
+      };
+    }
     $('#effacer').onclick = function () {
       if (confirm('Effacer toute ta progression sur cet appareil ?')) {
         var garde = { cle: etat.cle, reglages: etat.reglages }; etat = etatVide(); etat.cle = garde.cle; etat.reglages = garde.reglages;
-        sauver(); alerteDouce('Progression effacée.');
+        sauver(); alerteDouce('Progression effacée.'); ecranSauvegarde();
       }
+    };
+    $('#restaurer').onclick = function () {
+      decoderSauvegarde($('#code-in').value).then(function (d) {
+        var date = d.exporte ? ' du ' + d.exporte.split('-').reverse().join('/') : '';
+        if (!confirm('Remplacer la progression de cet appareil par la sauvegarde' + date + (d.cle ? ' (clé ' + d.cle + ')' : '') + ' ?')) return;
+        var vide = etatVide(); for (var k in vide) if (!(k in d)) d[k] = vide[k];
+        d.sessionEnCours = null; delete d.exporte; delete d.nom; etat = d; sauver(); appliquerReglages();
+        alerteDouce('Progression restaurée.'); location.hash = '#/';
+      }, function (e) {
+        alerteDouce(e && e.message === 'navigateur' ? 'Ce navigateur ne sait pas lire ce code : essaie avec un autre navigateur.' : 'Code non reconnu : vérifie qu\'il est complet (il commence par PCDP1).');
+      });
     };
   }
 
@@ -962,6 +1100,7 @@
     else if (h[0] === 'session') ecranSession();
     else if (h[0] === 'bilan') ecranBilan();
     else if (h[0] === 'reglages') ecranReglages();
+    else if (h[0] === 'sauvegarde') ecranSauvegarde();
     else ecranAccueil();
     $('#app').focus({ preventScroll: true });
   }

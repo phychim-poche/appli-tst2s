@@ -78,6 +78,10 @@ main { max-width: 640px; margin: 0 auto; padding: 1em 1em 4em; outline: none; }
   min-width: 3em; padding: 0 .5em; cursor: pointer;
 }
 .devoile { color: var(--vert); }
+.schema { margin: .6em 0; text-align: center; }
+.schema img { display: block; width: 100%; max-width: 480px; max-height: 75vh; height: auto; margin: 0 auto; background: #fff; border-radius: 10px; }
+.schema figcaption { font-size: .85em; color: var(--gris); margin-top: .3em; }
+.masque-schema { display: block; margin: .6em auto; padding: .5em 1em; }
 
 .points li, .lien-point {
   display: flex; justify-content: space-between; align-items: center; gap: .6em; width: 100%;
@@ -138,3 +142,10 @@ main { max-width: 640px; margin: 0 auto; padding: 1em 1em 4em; outline: none; }
 .toast { position: fixed; bottom: 1.2em; left: 50%; transform: translateX(-50%); background: var(--texte); color: #fff; padding: .7em 1.1em; border-radius: 99px; z-index: 20; margin: 0; max-width: 90vw; }
 
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+
+/* Sauvegarde et codes */
+textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: .85em; padding: .5em; border: 1px solid var(--bord); border-radius: 10px; margin: .4em 0; word-break: break-all; }
+.code-semaine { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 1.25em; font-weight: 700; letter-spacing: .04em; background: var(--bleu-clair); padding: .5em .7em; border-radius: 10px; text-align: center; }
+
+.encadre-cle { background: var(--bleu-clair); border-radius: 12px; padding: .6em 1em; margin: .8em 0; }
+.encadre-cle p { margin: .3em 0; }

@@ -21,6 +21,12 @@
       "titre": "Acides aminés",
       "ordre": 1,
       "version": 1
+    },
+    {
+      "id": "tst2s-additifs",
+      "titre": "Additifs alimentaires",
+      "ordre": 5,
+      "version": 1
     }
   ]
 }
