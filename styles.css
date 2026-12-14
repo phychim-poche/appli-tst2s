@@ -60,6 +60,18 @@ main { max-width: 640px; margin: 0 auto; padding: 1em 1em 4em; outline: none; }
 }
 .liste-chapitres .titre { display: block; font-weight: 600; }
 .liste-chapitres .sous { font-size: .85em; color: var(--gris); }
+details.groupe { background: var(--carte); border: 1px solid var(--bord); border-radius: var(--rayon); margin-bottom: .6em; }
+details.groupe > summary { list-style: none; cursor: pointer; padding: .8em 2.4em .8em 1em; position: relative; }
+details.groupe > summary::-webkit-details-marker { display: none; }
+details.groupe > summary::after { content: '▸'; position: absolute; right: 1em; top: .8em; color: var(--bleu); font-size: 1.1em; transition: transform .15s; }
+details.groupe[open] > summary::after { transform: rotate(90deg); }
+details.groupe > summary .titre { display: block; font-weight: 700; color: var(--bleu); }
+details.groupe[open] { padding-bottom: .6em; }
+.sous-chapitres { padding: 0 .6em !important; }
+.sous-chapitres li a { background: var(--fond); }
+details.groupe .note, details.groupe .sessions { margin-left: .6em; margin-right: .6em; }
+.groupe-du-chapitre { margin: .8em 0 0; font-size: .85em; font-weight: 700; color: var(--gris); text-transform: uppercase; letter-spacing: .03em; }
+@media (prefers-reduced-motion: reduce) { details.groupe > summary::after { transition: none; } }
 .barre-prog, .prog-session { display: block; height: 8px; background: var(--bord); border-radius: 4px; overflow: hidden; margin: .4em 0 .2em; }
 .barre-prog span, .prog-session span { display: block; height: 100%; background: var(--vert); }
 

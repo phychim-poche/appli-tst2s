@@ -246,7 +246,15 @@
   }
   function indexer(chaps) {
     BOITES = conf('boites');
+    // Champs de rangement donnés par index.json (groupe, sous_titre, ordre) : ils complètent ceux du fichier de chapitre
+    var entrees = {};
+    ((PARCOURS_INFO && PARCOURS_INFO.chapitres) || []).forEach(function (e) { if (e && e.id) entrees[e.id] = e; });
+    chaps.filter(Boolean).forEach(function (ch) {
+      var e = entrees[ch.id] || {};
+      ['groupe', 'sous_titre', 'ordre'].forEach(function (k) { if (e[k] != null) ch[k] = e[k]; });
+    });
     CHAPITRES = chaps.filter(Boolean).sort(function (a, b) { return (a.ordre || 0) - (b.ordre || 0); });
+    indexerGroupes();
     CHAPITRES.forEach(function (ch) {
       (ch.savoirs || []).forEach(function (s, i) { SAVOIRS[s.id] = { savoir: s, chap: ch, rang: i }; });
       (ch.cartes_cours || []).forEach(function (c) { COURS[c.savoir] = c; c._chap = ch; });
@@ -285,6 +293,35 @@
     ids.forEach(function (id) { var t = etat.items[id]; if (t && t.b >= 0) total += (t.b + 1) / BOITES.length; });
     return Math.round(100 * total / ids.length);
   }
+  // ---------------------------------------------------------------- Groupes de chapitres (moteur 1.2.0)
+  // index.json : "groupes": [{"id": "theme-3", "titre": "Thème 3 · …", "ordre": 6}] ; chaque chapitre : "groupe": "theme-3"
+  // (l'id ou le titre du groupe). Un chapitre sans groupe connu s'affiche seul, comme avant.
+  var GROUPES = [];
+  function indexerGroupes() {
+    var defs = ((PARCOURS_INFO && PARCOURS_INFO.groupes) || []).slice().sort(function (a, b) { return (a.ordre || 0) - (b.ordre || 0); });
+    GROUPES = defs.map(function (g) { return { id: g.id, titre: g.titre || g.id, ordre: g.ordre || 0, chapitres: [] }; });
+    CHAPITRES.forEach(function (ch) {
+      ch._groupe = null;
+      if (!ch.groupe) return;
+      var g = GROUPES.filter(function (x) { return x.id === ch.groupe || x.titre === ch.groupe; })[0];
+      if (g) { g.chapitres.push(ch); ch._groupe = g; }
+    });
+  }
+  function groupeParId(id) { return GROUPES.filter(function (g) { return g.id === id; })[0]; }
+  function itemsDuGroupe(g) { return g.chapitres.reduce(function (t, ch) { return t.concat(itemsDuChapitre(ch)); }, []); }
+  function progressionIds(ids) {
+    if (!ids.length) return 0;
+    var total = 0;
+    ids.forEach(function (id) { var t = etat.items[id]; if (t && t.b >= 0) total += (t.b + 1) / BOITES.length; });
+    return Math.round(100 * total / ids.length);
+  }
+  // Titre court d'un chapitre dans son groupe : sous_titre, sinon le titre sans « Groupe · »
+  function titreCourt(ch) {
+    if (ch.sous_titre) return ch.sous_titre;
+    var t = ch.titre || '', k = t.indexOf(' · ');
+    return ch._groupe && k > 0 ? t.slice(k + 3) : t;
+  }
+  var groupesOuverts = {};
   function dus(ids) {
     var j = aujourdhui();
     return ids.filter(function (id) { var t = etat.items[id]; return t && t.b >= 0 && t.due <= j; });
@@ -300,7 +337,9 @@
     });
   }
   function composerSession(duree, chapId) {
-    var pool = chapId ? itemsDuChapitre(CHAPITRES.filter(function (c) { return c.id === chapId; })[0])
+    var grp = chapId && chapId.indexOf('g:') === 0 ? groupeParId(chapId.slice(2)) : null;
+    var pool = grp ? itemsDuGroupe(grp)
+      : chapId ? itemsDuChapitre(CHAPITRES.filter(function (c) { return c.id === chapId; })[0])
       : Object.keys(ITEMS);
     pool = eligibles(pool, duree);
     var chapSession = chapId ? CHAPITRES.filter(function (c) { return c.id === chapId; })[0] : null;
@@ -505,17 +544,41 @@
       (d ? '<p class="note">Dernière session : ' + dateLisible(d.date) + ', ' + d.duree + ' min, ' + d.bonnes + '/' + d.faites + ' réussies.</p>' : '<p class="note">Bienvenue ! Commence par une session de 2 ou 5 minutes.</p>') +
       reprise +
       '<h2>S\'entraîner (tous chapitres)</h2>' + boutonsSession(null) +
-      '<h2>Chapitres</h2><ul class="liste-chapitres">' +
-      CHAPITRES.map(function (ch) {
-        var p = progressionChapitre(ch), nd = dus(itemsDuChapitre(ch)).length;
-        return '<li><a href="#/chapitre/' + esc(ch.id) + '"><span class="titre">' + esc(ch.titre) + '</span>' +
-          '<span class="barre-prog" aria-label="Progression ' + p + ' %"><span style="width:' + p + '%"></span></span>' +
-          '<span class="sous">' + p + ' %' + (nd ? ' · ' + nd + ' à revoir' : '') + '</span></a></li>';
-      }).join('') + '</ul>';
+      '<h2>Chapitres</h2>' + listeChapitres();
     rendre(h);
     brancherBoutonsSession();
+    $$('details.groupe').forEach(function (d) {
+      d.addEventListener('toggle', function () { groupesOuverts[d.getAttribute('data-groupe')] = d.open; });
+    });
     var r = $('[data-action=reprendre]');
     if (r) r.onclick = function () { location.hash = '#/session'; };
+  }
+  function ligneChapitre(ch, titre) {
+    var p = progressionChapitre(ch), nd = dus(itemsDuChapitre(ch)).length;
+    return '<li><a href="#/chapitre/' + esc(ch.id) + '"><span class="titre">' + esc(titre) + '</span>' +
+      '<span class="barre-prog" aria-label="Progression ' + p + ' %"><span style="width:' + p + '%"></span></span>' +
+      '<span class="sous">' + p + ' %' + (nd ? ' · ' + nd + ' à revoir' : '') + '</span></a></li>';
+  }
+  function blocGroupe(g) {
+    var ids = itemsDuGroupe(g), p = progressionIds(ids), nd = dus(ids).length;
+    return '<li><details class="groupe" data-groupe="' + esc(g.id) + '"' + (groupesOuverts[g.id] ? ' open' : '') + '>' +
+      '<summary><span class="titre">' + esc(g.titre) + '</span>' +
+      '<span class="barre-prog" aria-label="Progression ' + p + ' %"><span style="width:' + p + '%"></span></span>' +
+      '<span class="sous">' + g.chapitres.length + ' chapitre' + (g.chapitres.length > 1 ? 's' : '') + ' · ' + p + ' %' + (nd ? ' · ' + nd + ' à revoir' : '') + '</span></summary>' +
+      '<ul class="liste-chapitres sous-chapitres">' + g.chapitres.map(function (ch) { return ligneChapitre(ch, titreCourt(ch)); }).join('') + '</ul>' +
+      (g.chapitres.length > 1 ? '<p class="note">S\'entraîner sur tout le groupe :</p>' + boutonsSession('g:' + g.id) : '') +
+      '</details></li>';
+  }
+  // Liste de l'accueil : les groupes (dans leur ordre, sans les groupes vides), puis les chapitres sans groupe
+  function listeChapitres() {
+    var blocs = GROUPES.filter(function (g) { return g.chapitres.length; })
+      .map(function (g) { return { ordre: g.ordre, html: blocGroupe(g) }; });
+    if (!GROUPES.length) blocs = [];
+    CHAPITRES.filter(function (ch) { return !ch._groupe; }).forEach(function (ch) {
+      blocs.push({ ordre: GROUPES.length ? 1e6 + (ch.ordre || 0) : (ch.ordre || 0), html: ligneChapitre(ch, ch.titre) });
+    });
+    blocs.sort(function (a, b) { return a.ordre - b.ordre; });
+    return '<ul class="liste-chapitres">' + blocs.map(function (b) { return b.html; }).join('') + '</ul>';
   }
   function dateLisible(j) {
     var e = ecartJours(j, aujourdhui());
@@ -557,7 +620,7 @@
     var h = '<nav class="ariane"><a href="#/">← Chapitres</a><span>' +
       (prec ? '<a href="#/chapitre/' + esc(prec.id) + '">‹ Précédent</a>' : '') +
       (suiv ? '<a href="#/chapitre/' + esc(suiv.id) + '">Suivant ›</a>' : '') + '</span></nav>' +
-      '<h1>' + esc(ch.titre) + '</h1>' +
+      (ch._groupe ? '<p class="groupe-du-chapitre">' + esc(ch._groupe.titre) + '</p><h1>' + esc(titreCourt(ch)) + '</h1>' : '<h1>' + esc(ch.titre) + '</h1>') +
       (cartes.length ? '<section class="carrousel" aria-roledescription="carrousel">' +
         '<div class="carrousel-haut"><button class="btn petit" id="bascule-partiel" aria-pressed="' + partielCours + '">' + (partielCours ? 'Tout afficher' : 'Partiel') + '</button>' +
         '<span id="pos-carte"></span></div>' +
@@ -891,12 +954,13 @@
     var jr = etat.journal[aujourdhui()] || (etat.journal[aujourdhui()] = { s: 0, q: 0, ok: 0, min: 0 });
     jr.s += 1; jr.q += s.faites || 0; jr.ok += s.bonnes || 0; jr.min += s.duree || 0;
     etat.sessionEnCours = null; sauver();
+    if (s.chap && s.chap.indexOf('g:') === 0) groupesOuverts[s.chap.slice(2)] = true;
     var reste = dus(Object.keys(ITEMS)).length;
     rendre('<section class="fin"><p class="gros-emoji">🎯</p><h1>Objectif du jour atteint</h1>' +
       '<p>' + s.bonnes + ' réussite' + (s.bonnes > 1 ? 's' : '') + ' sur ' + s.faites + ' questions.</p>' +
       '<p>Série : ' + etat.serie.jours + ' jour' + (etat.serie.jours > 1 ? 's' : '') + ' · ' + etat.score + ' points de progrès</p>' +
       (reste ? '<p class="note">Encore ' + reste + ' carte' + (reste > 1 ? 's' : '') + ' à revoir aujourd\'hui, si tu as le temps.</p>' : '<p class="note">Tout est à jour. À demain !</p>') +
-      '<a class="btn large" href="' + (s.chap ? '#/chapitre/' + esc(s.chap) : '#/') + '">Terminer</a></section>');
+      '<a class="btn large" href="' + (s.chap && s.chap.indexOf('g:') !== 0 ? '#/chapitre/' + esc(s.chap) : '#/') + '">Terminer</a></section>');
   }
 
   // ---------------------------------------------------------------- Écran : bilan (version simple V1)

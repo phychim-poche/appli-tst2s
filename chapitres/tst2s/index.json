@@ -9,47 +9,6 @@
     }
   },
   "messages_erreurs": {},
-  "chapitres": [
-    {
-      "id": "tst2s-outils-maths",
-      "titre": "Outils maths pour la chimie",
-      "ordre": 0,
-      "version": 1
-    },
-    {
-      "id": "tst2s-acides-amines",
-      "titre": "Acides aminés",
-      "ordre": 1,
-      "version": 1
-    },
-    {
-      "id": "tst2s-dilution",
-      "titre": "Cours général · Dilution d'une solution",
-      "ordre": 2,
-      "version": 1,
-      "groupe": "Cours général"
-    },
-    {
-      "id": "tst2s-additifs",
-      "titre": "Additifs alimentaires",
-      "ordre": 5,
-      "version": 1
-    },
-    {
-      "id": "tst2s-ta-ccm",
-      "titre": "Techniques analytiques · CCM",
-      "ordre": 7,
-      "version": 1,
-      "groupe": "Techniques analytiques"
-    },
-    {
-      "id": "tst2s-ta-etalonnage",
-      "titre": "Techniques analytiques · Dosage par étalonnage",
-      "ordre": 8,
-      "version": 1,
-      "groupe": "Techniques analytiques"
-    }
-  ],
   "collecte": {
     "formulaire": "https://docs.google.com/forms/d/e/1FAIpQLSfJee1rLgdh90OgoOEFYYW5KaZUHYNNxTh83q245i18GcfyvQ/formResponse",
     "champs": {
@@ -57,5 +16,92 @@
       "sauvegarde": "entry.1554300665"
     },
     "feuille_csv": "https://docs.google.com/spreadsheets/d/e/2PACX-1vRJveLrEVtKPYpplTjwGO_1ezv0UBmhaf4S6KUfIdVGMsHTdLKtpDQdwu7JXeA27aIP_IfGm7EdkGL-/pub?gid=181800160&single=true&output=csv"
-  }
+  },
+  "groupes": [
+    {
+      "id": "outils-maths",
+      "titre": "Outils mathématiques",
+      "ordre": 1
+    },
+    {
+      "id": "revisions-1re",
+      "titre": "Révisions de 1re",
+      "ordre": 2
+    },
+    {
+      "id": "cours-general",
+      "titre": "Cours général",
+      "ordre": 3
+    },
+    {
+      "id": "theme-1",
+      "titre": "Thème 1 · Prévenir et sécuriser",
+      "ordre": 4
+    },
+    {
+      "id": "theme-2",
+      "titre": "Thème 2 · Analyser et diagnostiquer",
+      "ordre": 5
+    },
+    {
+      "id": "theme-3",
+      "titre": "Thème 3 · Faire des choix autonomes et responsables",
+      "ordre": 6
+    },
+    {
+      "id": "techniques-analytiques",
+      "titre": "Techniques analytiques",
+      "ordre": 7
+    }
+  ],
+  "chapitres": [
+    {
+      "id": "tst2s-outils-maths",
+      "titre": "Outils maths pour la chimie",
+      "ordre": 0,
+      "version": 1,
+      "groupe": "outils-maths",
+      "sous_titre": "Outils maths pour la chimie"
+    },
+    {
+      "id": "tst2s-acides-amines",
+      "titre": "Acides aminés",
+      "ordre": 1,
+      "version": 1,
+      "groupe": "theme-3",
+      "sous_titre": "Acides aminés"
+    },
+    {
+      "id": "tst2s-dilution",
+      "titre": "Cours général · Dilution d'une solution",
+      "ordre": 2,
+      "version": 1,
+      "groupe": "cours-general",
+      "sous_titre": "Dilution d'une solution"
+    },
+    {
+      "id": "tst2s-additifs",
+      "titre": "Additifs alimentaires",
+      "ordre": 5,
+      "version": 1,
+      "groupe": "theme-3",
+      "sous_titre": "Additifs alimentaires"
+    },
+    {
+      "id": "tst2s-ta-ccm",
+      "titre": "Techniques analytiques · CCM",
+      "ordre": 7,
+      "version": 1,
+      "groupe": "techniques-analytiques",
+      "sous_titre": "CCM"
+    },
+    {
+      "id": "tst2s-ta-etalonnage",
+      "titre": "Techniques analytiques · Dosage par étalonnage",
+      "ordre": 8,
+      "version": 1,
+      "groupe": "techniques-analytiques",
+      "sous_titre": "Dosage par étalonnage"
+    }
+  ]
 }
