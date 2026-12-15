@@ -5,10 +5,10 @@
  "groupe": "Techniques analytiques",
  "sous_titre": "CCM",
  "ordre": 7,
- "version": 1,
+ "version": 2,
  "pearltrees": "",
  "messages_erreurs": {
-  "R1": "Un Rf est toujours inférieur ou égal à 1 : quelle distance va au dénominateur ?"
+  "RF": "Un Rf est toujours inférieur ou égal à 1 : quelle distance va au dénominateur ?"
  },
  "savoirs": [
   {
@@ -60,7 +60,13 @@
    "essentiel": "Entraînées par [[l'éluant]] le long de [[la phase fixe]] (la plaque), les espèces d'un mélange migrent plus ou moins haut : elles se séparent.",
    "unites": "Ligne de dépôt au [[crayon à papier]], [[au-dessus]] du niveau de l'éluant. Espèces incolores : révélation aux [[UV]] ou au [[diiode]].",
    "exemple": "Une boisson verte donne [[2 taches]], une jaune et une bleue : c'est un mélange de deux colorants.",
-   "piege": "Au stylo, l'encre migre aussi ; si la ligne trempe dans l'éluant, les dépôts se dissolvent. Cuve fermée, front marqué dès la sortie."
+   "piege": "Au stylo, l'encre migre aussi ; si la ligne trempe dans l'éluant, les dépôts se dissolvent. Cuve fermée, front marqué dès la sortie.",
+   "schema": {
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 455\" font-family=\"Arial, sans-serif\"><rect x=\"10\" y=\"44\" width=\"186\" height=\"20\" rx=\"4\" fill=\"#9aa5b1\" stroke=\"#555\" stroke-width=\"2\"/><rect x=\"20\" y=\"64\" width=\"166\" height=\"330\" rx=\"6\" fill=\"#fff\" stroke=\"#555\" stroke-width=\"3\"/><rect x=\"23\" y=\"345\" width=\"160\" height=\"46\" fill=\"#cfe6f7\"/><line x1=\"23\" y1=\"345\" x2=\"183\" y2=\"345\" stroke=\"#4a90c2\" stroke-width=\"2\"/><rect x=\"60\" y=\"88\" width=\"86\" height=\"296\" fill=\"#f7f7f2\" stroke=\"#888\" stroke-width=\"2\"/><rect x=\"61\" y=\"140\" width=\"84\" height=\"243\" fill=\"#e8f2fa\"/><line x1=\"60\" y1=\"140\" x2=\"146\" y2=\"140\" stroke=\"#4a90c2\" stroke-width=\"3\" stroke-dasharray=\"8 5\"/><line x1=\"60\" y1=\"322\" x2=\"146\" y2=\"322\" stroke=\"#333\" stroke-width=\"2.5\"/><circle cx=\"103\" cy=\"322\" r=\"4\" fill=\"#333\"/><ellipse cx=\"103\" cy=\"195\" rx=\"14\" ry=\"10\" fill=\"#E5B800\"/><ellipse cx=\"103\" cy=\"255\" rx=\"14\" ry=\"10\" fill=\"#2563EB\"/><line x1=\"166\" y1=\"330\" x2=\"166\" y2=\"162\" stroke=\"#4a90c2\" stroke-width=\"3.5\"/><polygon points=\"158,166 174,166 166,150\" fill=\"#4a90c2\"/><text x=\"214\" y=\"48\" font-size=\"19\" fill=\"#222\">couvercle :</text><text x=\"214\" y=\"70\" font-size=\"19\" fill=\"#222\">cuve fermée</text><line x1=\"210\" y1=\"42\" x2=\"196\" y2=\"54\" stroke=\"#999\" stroke-width=\"1.5\"/><text x=\"214\" y=\"134\" font-size=\"19\" fill=\"#2a6f9e\" font-weight=\"bold\">front de</text><text x=\"214\" y=\"156\" font-size=\"19\" fill=\"#2a6f9e\" font-weight=\"bold\">l'éluant</text><line x1=\"210\" y1=\"128\" x2=\"148\" y2=\"140\" stroke=\"#999\" stroke-width=\"1.5\"/><text x=\"214\" y=\"222\" font-size=\"19\" fill=\"#222\">taches :</text><text x=\"214\" y=\"244\" font-size=\"19\" fill=\"#222\">espèces</text><text x=\"214\" y=\"266\" font-size=\"19\" fill=\"#222\">séparées</text><line x1=\"210\" y1=\"216\" x2=\"120\" y2=\"200\" stroke=\"#999\" stroke-width=\"1.5\"/><text x=\"214\" y=\"318\" font-size=\"19\" fill=\"#222\" font-weight=\"bold\">ligne de dépôt</text><text x=\"214\" y=\"340\" font-size=\"19\" fill=\"#222\" font-weight=\"bold\">au crayon</text><line x1=\"210\" y1=\"312\" x2=\"148\" y2=\"322\" stroke=\"#999\" stroke-width=\"1.5\"/><text x=\"214\" y=\"382\" font-size=\"19\" fill=\"#2a6f9e\" font-weight=\"bold\">éluant</text><line x1=\"210\" y1=\"376\" x2=\"184\" y2=\"372\" stroke=\"#999\" stroke-width=\"1.5\"/><text x=\"214\" y=\"404\" font-size=\"17\" fill=\"#2a6f9e\">(phase mobile)</text><text x=\"62\" y=\"420\" font-size=\"19\" fill=\"#222\" font-weight=\"bold\">plaque</text><text x=\"62\" y=\"442\" font-size=\"17\" fill=\"#555\">(phase fixe)</text><line x1=\"90\" y1=\"406\" x2=\"90\" y2=\"386\" stroke=\"#999\" stroke-width=\"1.5\"/></svg>",
+    "alt": "Cuve de CCM fermée par un couvercle. L'éluant (phase mobile) est au fond, sous la ligne de dépôt tracée au crayon sur la plaque (phase fixe). L'éluant est monté jusqu'au front, marqué au crayon ; le dépôt s'est séparé en une tache jaune et une tache bleue.",
+    "legende": "Une CCM pendant l'élution",
+    "masquer_en_partiel": true
+   }
   },
   {
    "savoir": "ta-ccm-rf",
@@ -272,6 +278,22 @@
     5,
     10
    ]
+  },
+  {
+   "id": "ta-k014",
+   "savoir": "ta-ccm-rf",
+   "competence": "interpreter",
+   "recto": "Une tache du mélange est à la hauteur de la référence E133. Conclusion ?",
+   "verso": "Le mélange contient du E133",
+   "faux": [
+    "Le mélange ne contient pas de E133",
+    "On ne peut rien conclure"
+   ],
+   "sessions": [
+    2,
+    5,
+    10
+   ]
   }
  ],
  "exercices": [
@@ -303,10 +325,10 @@
    "tolerance": 0.02,
    "chiffres_significatifs": 2,
    "erreurs": {
-    "R1": "D / d",
     "K2": [
      "D - d"
-    ]
+    ],
+    "RF": "D / d"
    },
    "correction": "Rf = d / D = {d} / {D} = {reponse} (sans unité)"
   },
@@ -362,7 +384,7 @@
     5,
     10
    ],
-   "enonce": "Le dépôt d'un comprimé de médicament ne laisse aucune tache visible après l'élution. Que faire ?",
+   "enonce": "💊 Le dépôt d'un comprimé de médicament ne laisse aucune tache visible après l'élution. Que faire ?",
    "choix": [
     {
      "texte": "Révéler la plaque sous lampe UV ou au diiode",
@@ -430,7 +452,7 @@
      0.5
     ]
    },
-   "enonce": "Le dépôt d'un bonbon donne deux taches, à {d1} cm et {d2} cm de la ligne de dépôt. Le front de l'éluant est à {D} cm. Calculer le Rf de chaque tache.",
+   "enonce": "🍬 Le dépôt d'un bonbon donne deux taches, à {d1} cm et {d2} cm de la ligne de dépôt. Le front de l'éluant est à {D} cm. Calculer le Rf de chaque tache.",
    "etapes": [
     {
      "titre": "Tache la plus basse",
@@ -439,7 +461,7 @@
      "reponse": "d1 / D",
      "unite": "",
      "erreurs": {
-      "R1": "D / d1"
+      "RF": "D / d1"
      }
     },
     {
@@ -449,10 +471,10 @@
      "reponse": "d2 / D",
      "unite": "",
      "erreurs": {
-      "R1": "D / d2",
       "K2": [
        "d2 / d1"
-      ]
+      ],
+      "RF": "D / d2"
      }
     }
    ],
@@ -465,6 +487,65 @@
    "tolerance": 0.02,
    "correction": "Rf₁ = {d1} / {D} = {=d1/D} ; Rf₂ = {d2} / {D} = {reponse}",
    "id": "ta-e005"
+  },
+  {
+   "id": "ta-e006",
+   "savoir": "ta-ccm-rf",
+   "competence": "interpreter",
+   "type": "qcm",
+   "sessions": [
+    2,
+    5,
+    10
+   ],
+   "enonce": "🥤 Le dépôt d'un sirop vert donne deux taches, à la même hauteur que les références E102 (jaune) et E133 (bleu). Le sirop contient…",
+   "choix": [
+    {
+     "texte": "du E102 et du E133",
+     "juste": true
+    },
+    {
+     "texte": "un seul colorant vert"
+    },
+    {
+     "texte": "du E102 seulement"
+    },
+    {
+     "texte": "ni E102 ni E133"
+    }
+   ],
+   "correction": "Deux taches = au moins deux espèces ; chacune est à la hauteur d'une référence : le sirop contient E102 et E133 (jaune + bleu = vert)."
+  },
+  {
+   "id": "ta-e007",
+   "savoir": "ta-ccm-rf",
+   "competence": "interpreter",
+   "type": "qcm",
+   "sessions": [
+    2,
+    5,
+    10
+   ],
+   "enonce": "🍬 Le dépôt d'un bonbon marron donne trois taches de Rf 0,74 ; 0,52 et 0,33. Références sur la même plaque : E110 (Rf 0,74), E102 (Rf 0,62), E131 (Rf 0,52), E129 (Rf 0,33). Quels colorants contient le bonbon ?",
+   "choix": [
+    {
+     "texte": "E110, E131 et E129",
+     "juste": true
+    },
+    {
+     "texte": "E110, E102 et E129"
+    },
+    {
+     "texte": "E102 et E131 seulement"
+    },
+    {
+     "texte": "Un seul colorant marron"
+    }
+   ],
+   "messages": {
+    "faux": "Associe chaque tache à la référence qui a le même Rf."
+   },
+   "correction": "0,74 = E110 (orange), 0,52 = E131 (bleu), 0,33 = E129 (rouge) : trois colorants mélangés donnent le marron."
   }
  ]
 }

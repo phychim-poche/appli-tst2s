@@ -107,7 +107,7 @@
       "id": "tst2s-additifs",
       "titre": "Additifs alimentaires",
       "ordre": 5,
-      "version": 1,
+      "version": 2,
       "groupe": "theme-3",
       "sous_titre": "Additifs alimentaires"
     },
@@ -123,7 +123,7 @@
       "id": "tst2s-ta-ccm",
       "titre": "Techniques analytiques · CCM",
       "ordre": 7,
-      "version": 1,
+      "version": 2,
       "groupe": "techniques-analytiques",
       "sous_titre": "CCM"
     },

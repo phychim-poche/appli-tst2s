@@ -3,7 +3,7 @@
  "parcours": "tst2s",
  "titre": "Additifs alimentaires",
  "ordre": 5,
- "version": 1,
+ "version": 2,
  "pearltrees": "",
  "messages_erreurs": {
   "D1": "La DJA est donnée pour 1 kg de masse corporelle : as-tu tenu compte de la masse de la personne ?",
@@ -28,7 +28,7 @@
   },
   {
    "id": "add-colorants",
-   "titre": "Origine, effets, réglementation et identification des colorants",
+   "titre": "Origine, effets et réglementation des colorants",
    "nature": "declaratif",
    "partie": "III. Les colorants",
    "prerequis": []
@@ -571,22 +571,6 @@
    ]
   },
   {
-   "id": "add-k034",
-   "savoir": "add-colorants",
-   "competence": "interpreter",
-   "recto": "Une tache du mélange est à la hauteur de la référence E133. Conclusion ?",
-   "verso": "Le mélange contient du E133",
-   "faux": [
-    "Le mélange ne contient pas de E133",
-    "On ne peut rien conclure"
-   ],
-   "sessions": [
-    2,
-    5,
-    10
-   ]
-  },
-  {
    "id": "add-k035",
    "savoir": "add-texturants",
    "competence": "restituer",
@@ -995,34 +979,6 @@
    "correction": "E330 (acide citrique) est à la fois antioxydant et acidifiant : c'est pour cela que l'étiquette précise la fonction."
   },
   {
-   "id": "add-e011",
-   "savoir": "add-colorants",
-   "competence": "interpreter",
-   "type": "qcm",
-   "sessions": [
-    2,
-    5,
-    10
-   ],
-   "enonce": "Le dépôt d'un sirop vert donne deux taches, à la même hauteur que les références E102 (jaune) et E133 (bleu). Le sirop contient…",
-   "choix": [
-    {
-     "texte": "du E102 et du E133",
-     "juste": true
-    },
-    {
-     "texte": "un seul colorant vert"
-    },
-    {
-     "texte": "du E102 seulement"
-    },
-    {
-     "texte": "ni E102 ni E133"
-    }
-   ],
-   "correction": "Deux taches = au moins deux espèces ; chacune est à la hauteur d'une référence : le sirop contient E102 et E133 (jaune + bleu = vert)."
-  },
-  {
    "id": "add-e012",
    "savoir": "add-couleur",
    "competence": "interpreter",
@@ -1296,37 +1252,6 @@
    "chiffres_significatifs": 3,
    "tolerance": 0.02,
    "correction": "m max = 0,7 × {p} = {=0.7*p} mg ; N = {=0.7*p} / {m} = {reponse} macarons"
-  },
-  {
-   "id": "add-e020",
-   "savoir": "add-colorants",
-   "competence": "interpreter",
-   "type": "qcm",
-   "sessions": [
-    2,
-    5,
-    10
-   ],
-   "enonce": "Le dépôt d'un bonbon marron donne trois taches de Rf 0,74 ; 0,52 et 0,33. Références sur la même plaque : E110 (Rf 0,74), E102 (Rf 0,62), E131 (Rf 0,52), E129 (Rf 0,33). Quels colorants contient le bonbon ?",
-   "choix": [
-    {
-     "texte": "E110, E131 et E129",
-     "juste": true
-    },
-    {
-     "texte": "E110, E102 et E129"
-    },
-    {
-     "texte": "E102 et E131 seulement"
-    },
-    {
-     "texte": "Un seul colorant marron"
-    }
-   ],
-   "messages": {
-    "faux": "Associe chaque tache à la référence qui a le même Rf."
-   },
-   "correction": "0,74 = E110 (orange), 0,52 = E131 (bleu), 0,33 = E129 (rouge) : trois colorants mélangés donnent le marron."
   }
  ]
 }
