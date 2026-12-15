@@ -3,7 +3,7 @@
   "parcours": "tst2s",
   "titre": "Vitamines",
   "ordre": 3,
-  "version": 2,
+  "version": 3,
   "pearltrees": "",
   "messages_erreurs": {
     "S1": "Les groupes –OH sont polaires, comme l'eau. Beaucoup de –OH : la molécule va-t-elle vers l'eau ou vers les graisses ?",
@@ -94,7 +94,7 @@
       "essentiel": "Définition : molécule organique nécessaire en [[très petite quantité]], que l'organisme [[ne sait pas fabriquer]] (ou pas assez) : elle vient de l'[[alimentation]].",
       "unites": "Groupes : [[13 vitamines]], désignées par des lettres dans l'ordre de leur découverte : A, [[B (8 vitamines, de B1 à B12)]], C, D, E et K.",
       "exemple": "Une lettre peut regrouper plusieurs formes : D2 et [[D3]] ; B9 = acide folique, B12 = cobalamine. Une carence s'appelle une [[avitaminose]].",
-      "piege": "« Vitamine » vient de « amine vitale » (Funk, 1912), mais A, C, D et E ne contiennent pas d'azote. Et les numéros des B ne se suivent pas (pas de B4, B10, B11…)."
+      "piege": "« Vitamine » vient de « amine vitale » (Funk, 1912), mais A, C, D et E ne contiennent pas d'azote. Et les numéros des B ne se suivent pas (pas de B4, B10, B11…). La K fait exception à l'ordre des lettres : K vient de « Koagulation »."
     },
     {
       "savoir": "vit-liposoluble",
@@ -233,7 +233,7 @@
       "savoir": "vit-definition",
       "competence": "restituer",
       "recto": "Pourquoi les vitamines portent-elles des lettres ?",
-      "verso": "Les lettres suivent l'ordre de leur découverte",
+      "verso": "Surtout l'ordre de leur découverte (sauf K, pour coagulation)",
       "faux": [
         "Les lettres suivent leur masse molaire",
         "Les lettres suivent leur besoin journalier"

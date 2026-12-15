@@ -5,7 +5,7 @@
  "groupe": "Techniques analytiques",
  "sous_titre": "Dosage par étalonnage",
  "ordre": 8,
- "version": 1,
+ "version": 2,
  "pearltrees": "",
  "messages_erreurs": {
   "F1": "La mesure porte sur la solution diluée. L'échantillon de départ est-il plus ou moins concentré ?",
@@ -438,7 +438,7 @@
     "m": [
      2,
      3,
-     4
+     1
     ]
    },
    "enonce": "Une solution a une absorbance A = {A}. On prépare une solution du même colorant {m} fois plus concentrée. Quelle est sa nouvelle absorbance ?",
@@ -493,7 +493,8 @@
     "C0": [
      20,
      40,
-     80
+     50,
+     100
     ],
     "C1": [
      2,
@@ -593,7 +594,8 @@
     "F": [
      5,
      10,
-     20
+     20,
+     25
     ],
     "C1": [
      2.0,
@@ -654,6 +656,7 @@
    "variables": {
     "C0": [
      20,
+     40,
      50,
      100
     ],
@@ -712,11 +715,13 @@
     "kt": [
      0.0431,
      0.0487,
-     0.0503
+     0.0503,
+     0.052
     ],
     "Ce": [
      4,
-     5,
+     6,
+     8,
      10
     ],
     "A": [
@@ -767,6 +772,7 @@
    ],
    "variables": {
     "kt": [
+     0.0431,
      0.048,
      0.0503,
      0.052
@@ -774,7 +780,8 @@
     "F": [
      5,
      10,
-     20
+     20,
+     25
     ],
     "A1": [
      0.15,
@@ -848,6 +855,7 @@
      5
     ],
     "mc": [
+     20,
      25,
      30,
      40

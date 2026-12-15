@@ -5,7 +5,7 @@
  "groupe": "techniques-analytiques",
  "sous_titre": "Titrage",
  "ordre": 6,
- "version": 1,
+ "version": 2,
  "pearltrees": "",
  "messages_erreurs": {
   "T1": "Lequel est dans la burette, et lequel a une concentration connue ?",
@@ -1249,7 +1249,7 @@
      "texte": "Pour que la couleur soit plus foncée"
     }
    ],
-   "correction": "L'indicateur de pH est lui-même un couple acide/base : on en met très peu pour qu'il ne fausse pas VE.",
+   "correction": "L'indicateur réagit lui aussi avec le titrant : on en met très peu pour qu'il ne fausse pas VE.",
    "id": "ta-e217"
   },
   {
@@ -1338,7 +1338,10 @@
    "chiffres_significatifs": 2,
    "tolerance": 0.02,
    "correction": "n = 1,00×10⁻¹ × {=VE/1000} = {=0.1*VE/1000} mol ; C(S) = {=0.1*VE/1000} / 20,0×10⁻³ = {=0.1*VE/20} mol/L ; C = 100 × C(S) = {reponse} mol/L, à comparer aux 3,08 mol/L de l'étiquette.",
-   "id": "ta-e219"
+   "id": "ta-e219",
+   "messages": {
+    "K3": "Le Destop a été dilué 100 fois pour obtenir S : est-il plus ou moins concentré que S ?"
+   }
   },
   {
    "savoir": "ta-tit-exploiter",
@@ -1865,7 +1868,10 @@
    "chiffres_significatifs": 3,
    "tolerance": 0.02,
    "correction": "n = 5,00×10⁻² × {=VE/1000} = {=0.05*VE/1000} mol ; C = {=0.05*VE/1000} / 20,0×10⁻³ = {=0.0025*VE} mol/L ; Cm = {=0.0025*VE} × 90,0 = {=0.225*VE} g/L ; acidité = {reponse} °D (frais entre 15 et 18 °D).",
-   "id": "ta-e227"
+   "id": "ta-e227",
+   "messages": {
+    "K3": "1 °D = 0,1 g/L : le nombre de °D est-il plus grand ou plus petit que Cm en g/L ?"
+   }
   },
   {
    "savoir": "ta-tit-exploiter",

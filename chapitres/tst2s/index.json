@@ -75,7 +75,7 @@
       "id": "tst2s-dilution",
       "titre": "Cours général · Dilution d'une solution",
       "ordre": 2,
-      "version": 1,
+      "version": 2,
       "groupe": "cours-general",
       "sous_titre": "Dilution d'une solution"
     },
@@ -83,7 +83,7 @@
       "id": "tst2s-polarite",
       "titre": "Cours général · Polarité des molécules",
       "ordre": 2.2,
-      "version": 1,
+      "version": 2,
       "groupe": "cours-general",
       "sous_titre": "Polarité des molécules"
     },
@@ -99,7 +99,7 @@
       "id": "tst2s-vitamines",
       "titre": "Vitamines",
       "ordre": 3,
-      "version": 2,
+      "version": 3,
       "groupe": "theme-3",
       "sous_titre": "Vitamines"
     },
@@ -115,7 +115,7 @@
       "id": "tst2s-ta-titrage",
       "titre": "Techniques analytiques · Titrage",
       "ordre": 6,
-      "version": 1,
+      "version": 2,
       "groupe": "techniques-analytiques",
       "sous_titre": "Titrage"
     },
@@ -131,7 +131,7 @@
       "id": "tst2s-ta-etalonnage",
       "titre": "Techniques analytiques · Dosage par étalonnage",
       "ordre": 8,
-      "version": 1,
+      "version": 2,
       "groupe": "techniques-analytiques",
       "sous_titre": "Dosage par étalonnage"
     }

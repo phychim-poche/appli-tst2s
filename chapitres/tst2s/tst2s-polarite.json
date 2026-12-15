@@ -3,7 +3,7 @@
   "parcours": "tst2s",
   "titre": "Cours général · Polarité des molécules",
   "ordre": 2.2,
-  "version": 1,
+  "version": 2,
   "pearltrees": "",
   "messages_erreurs": {
     "E1": "Le doublet est attiré par l'atome au χ le plus grand. Lequel est-ce ici ?",
@@ -77,8 +77,8 @@
     {
       "savoir": "pol-molecule",
       "titre": "Molécule polaire, molécule apolaire",
-      "essentiel": "Une molécule qui possède une liaison polarisée (O—H par exemple) est [[polaire]]. Une molécule sans liaison polarisée est [[apolaire]].",
-      "unites": "Polaires : eau H₂O ([[deux liaisons O—H]], molécule coudée), éthanol C₂H₆O. Apolaires : H₂, hexane C₆H₁₄, chaînes des huiles et graisses : [[uniquement C—C et C—H]].",
+      "essentiel": "Une molécule qui possède des liaisons polarisées (O—H par exemple) est en général [[polaire]]. Une molécule sans liaison polarisée est [[apolaire]].",
+      "unites": "Polaires : eau H₂O ([[deux liaisons O—H]], molécule coudée), éthanol C₂H₆O. Apolaires : H₂, hexane C₆H₁₄, chaînes des huiles et graisses : [[uniquement C—C et C—H]]. Exception : CO₂ a deux liaisons C=O polarisées, mais il est linéaire : leurs effets [[se compensent]], il est apolaire.",
       "exemple": "Liaison O—H : χ(O) = 3,44 > χ(H) = 2,20 → doublet attiré par O : [[δ− sur O]], δ+ sur H. L'eau est donc polaire.",
       "piege": "Une longue chaîne carbonée est apolaire même si elle contient beaucoup d'atomes : seules les liaisons comptent.",
       "schema": {
@@ -283,7 +283,7 @@
       "savoir": "pol-molecule",
       "competence": "restituer",
       "recto": "Quand une molécule est-elle polaire ?",
-      "verso": "Quand elle possède une liaison polarisée, comme O—H",
+      "verso": "En général quand elle possède une liaison polarisée, comme O—H",
       "faux": [
         "Quand elle ne contient que des liaisons C—C et C—H",
         "Quand elle porte une charge entière"
@@ -299,7 +299,7 @@
       "savoir": "pol-molecule",
       "competence": "restituer",
       "recto": "Quand une molécule est-elle apolaire ?",
-      "verso": "Quand elle ne possède aucune liaison polarisée",
+      "verso": "Sans liaison polarisée, ou si elles se compensent (CO₂)",
       "faux": [
         "Quand elle possède au moins une liaison O—H",
         "Quand elle contient un atome d'oxygène"
