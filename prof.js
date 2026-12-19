@@ -21,7 +21,28 @@
   function decoderSauvegarde(lettre, corps) {
     var o = deB64url(corps);
     var p = lettre === 'Z' ? new Response(new Blob([o]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer().then(function (b) { return new Uint8Array(b); }) : Promise.resolve(o);
-    return p.then(function (x) { return JSON.parse(new TextDecoder().decode(x)); });
+    return p.then(function (x) { return nettoyerSauvegarde(JSON.parse(new TextDecoder().decode(x))); });
+  }
+  // Un code de sauvegarde vient d'un formulaire public : on ne garde que des valeurs du bon type
+  // (nombres, dates AAAA-MM-JJ, textes courts) avant de l'afficher, pour qu'aucun code trafiqué
+  // ne puisse injecter du HTML ou du script dans la page professeur.
+  function nettoyerSauvegarde(d) {
+    if (!d || typeof d !== 'object' || d.version !== 1 || !d.items || typeof d.items !== 'object') throw new Error('contenu');
+    function nb(v) { v = +v; return isFinite(v) ? v : 0; }
+    function jour(v) { return /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : ''; }
+    function txt(v, n) { return typeof v === 'string' ? v.slice(0, n || 20) : ''; }
+    var e = { version: 1, cle: txt(d.cle, 12), exporte: jour(d.exporte), items: {}, erreurs: {}, journal: {},
+      serie: { jours: nb(d.serie && d.serie.jours) },
+      derniereSession: d.derniereSession ? { date: jour(d.derniereSession.date) } : null };
+    Object.keys(d.items).forEach(function (id) {
+      var t = d.items[id] || {};
+      e.items[String(id).slice(0, 60)] = { b: nb(t.b), n: nb(t.n), ok: nb(t.ok), err: nb(t.err), niv3ok: t.niv3ok === true, dernierOk: t.dernierOk === true ? true : t.dernierOk === false ? false : undefined };
+    });
+    Object.keys(d.erreurs || {}).forEach(function (k) { if (/^[A-Z][0-9]{1,2}$/.test(k)) e.erreurs[k] = nb(d.erreurs[k]); });
+    Object.keys(d.journal || {}).forEach(function (j) {
+      var x = d.journal[j] || {}; if (jour(j)) e.journal[j] = { s: nb(x.s), q: nb(x.q), ok: nb(x.ok), min: nb(x.min) };
+    });
+    return e;
   }
   function semaineIso(j) {
     var p = j.split('-'), t = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])), d = t.getUTCDay() || 7;
@@ -53,7 +74,7 @@
       var pid = (l.parcours || l)[0].id;
       return fetch('chapitres/' + pid + '/index.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (idx) {
         INFO = Array.isArray(idx) ? {} : idx;
-        return Promise.all((idx.chapitres || idx).map(function (c) {
+        return Promise.all((idx.chapitres || idx).filter(function (c) { return !c.a_venir; }).map(function (c) {
           return fetch('chapitres/' + pid + '/' + (c.fichier || c.id + '.json'), { cache: 'no-cache' }).then(function (r) { return r.json(); });
         }));
       });
@@ -156,7 +177,8 @@
     });
   }
   function telecharger(nom, lignes) {
-    var csv = lignes.map(function (l) { return l.map(function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(';'); }).join('\n');
+    // une cellule qui commence par = + - @ serait lue comme une formule par le tableur : on la préfixe d'une apostrophe
+    var csv = lignes.map(function (l) { return l.map(function (v) { v = String(v); if (/^[=+\-@]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; }).join(';'); }).join('\n');
     var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv' })); a.download = nom; a.click();
   }
 

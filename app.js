@@ -1165,7 +1165,56 @@
     else if (h[0] === 'reglages') ecranReglages();
     else if (h[0] === 'sauvegarde') ecranSauvegarde();
     else ecranAccueil();
+    bandeauNoel(h[0]);
     $('#app').focus({ preventScroll: true });
+  }
+
+  // ---------------------------------------------------------------- Vacances de Noël (du 15/12 au 6/01)
+  // Message « Bonnes vacances » montré une fois, décompte jusqu'à Noël, petit bandeau sur l'accueil.
+  // Disparaît tout seul après le 6 janvier. ?noel=1 pour tester hors saison.
+  var NOEL_ID = 'noel-2026';
+  function periodeNoel() {
+    if (/[?&]noel=1/.test(location.search)) return true;
+    var d = new Date(), m = d.getMonth() + 1, j = d.getDate();
+    return (m === 12 && j >= 15) || (m === 1 && j <= 6);
+  }
+  function decompteNoel() {
+    var now = new Date(), an = now.getMonth() === 0 ? now.getFullYear() - 1 : now.getFullYear();
+    var noel = new Date(an, 11, 25), ms = noel - now;
+    if (ms <= 0) return now.getMonth() === 11 && now.getDate() === 25 ? '🎅 Joyeux Noël !' : '✨ Bonne année !';
+    var j = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5), mn = Math.floor(ms % 36e5 / 6e4);
+    return '🎄 Noël dans ' + (j ? j + ' jour' + (j > 1 ? 's' : '') + ', ' : '') + h + ' h ' + ('0' + mn).slice(-2) + ' min';
+  }
+  var minuteurNoel = null;
+  function animerDecompte() {
+    clearInterval(minuteurNoel);
+    function maj() {
+      var el = document.querySelectorAll('.decompte-noel');
+      for (var i = 0; i < el.length; i++) el[i].textContent = decompteNoel();
+      if (!el.length) clearInterval(minuteurNoel);
+    }
+    maj(); minuteurNoel = setInterval(maj, 20000);
+  }
+  function bandeauNoel(ecran) {
+    if (!periodeNoel() || (ecran && ecran !== 'accueil')) return;
+    var b = document.createElement('button'); b.className = 'bandeau-noel'; b.type = 'button';
+    b.innerHTML = '<span class="decompte-noel"></span>';
+    b.onclick = function () { messageNoel(true); };
+    $('#app').insertBefore(b, $('#app').firstChild); animerDecompte();
+  }
+  function messageNoel(forcer) {
+    if (!periodeNoel() || (!forcer && etat.noelVu === NOEL_ID)) return;
+    var m = $('#modale');
+    m.innerHTML = '<div class="modale-boite message-noel" role="dialog" aria-modal="true" aria-labelledby="noel-titre">' +
+      '<p class="guirlande" aria-hidden="true">🎄 ✨ 🎁 ❄️ ⭐ ❄️ 🎁 ✨ 🎄</p>' +
+      '<h2 id="noel-titre">Bonnes vacances !</h2>' +
+      '<p class="decompte-noel grand"></p>' +
+      '<p>Profite bien de tes vacances et repose-toi. Si tu as cinq minutes, une petite série de temps en temps suffit pour garder tes cartes au chaud.</p>' +
+      '<p>Ta progression est bien gardée sur ton téléphone.</p>' +
+      '<p class="actions"><button class="btn large" id="noel-ok">Merci, à bientôt !</button></p></div>';
+    m.hidden = false;
+    $('#noel-ok').onclick = function () { etat.noelVu = NOEL_ID; sauver(); m.hidden = true; m.innerHTML = ''; };
+    $('#noel-ok').focus(); animerDecompte();
   }
 
   // ---------------------------------------------------------------- Démarrage
@@ -1174,6 +1223,7 @@
     indexer(chaps);
     window.addEventListener('hashchange', router);
     router();
+    messageNoel();
   }).catch(function (e) {
     console.error(e);
     rendre('<p class="rate">Impossible de charger les chapitres. Vérifie ta connexion pour la première ouverture.</p>');
