@@ -80,7 +80,7 @@
         },
         {
           "chapitre": "tst2s-ta-ccm",
-          "type": "commun",
+          "type": "prerequis",
           "texte": "chromatographie des acides aminés"
         }
       ]
@@ -152,7 +152,7 @@
         },
         {
           "chapitre": "tst2s-ta-titrage",
-          "type": "commun",
+          "type": "prerequis",
           "texte": "dosage de la vitamine C"
         }
       ]
@@ -173,12 +173,12 @@
         },
         {
           "chapitre": "tst2s-ta-etalonnage",
-          "type": "commun",
-          "texte": "couleur et absorbance"
+          "type": "prerequis",
+          "texte": "doser un colorant"
         },
         {
           "chapitre": "tst2s-ta-ccm",
-          "type": "commun",
+          "type": "prerequis",
           "texte": "identifier des colorants"
         }
       ]
