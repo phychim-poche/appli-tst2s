@@ -61,7 +61,8 @@
       "ordre": 0,
       "version": 1,
       "groupe": "outils-maths",
-      "sous_titre": "Outils maths pour la chimie"
+      "sous_titre": "Outils maths pour la chimie",
+      "categorie": "rappel"
     },
     {
       "id": "tst2s-acides-amines",
@@ -69,7 +70,20 @@
       "ordre": 1,
       "version": 1,
       "groupe": "theme-3",
-      "sous_titre": "Acides aminés"
+      "sous_titre": "Acides aminés",
+      "categorie": "thematique",
+      "liens": [
+        {
+          "chapitre": "tst2s-structure",
+          "type": "prerequis",
+          "texte": "carbone asymétrique"
+        },
+        {
+          "chapitre": "tst2s-ta-ccm",
+          "type": "commun",
+          "texte": "chromatographie des acides aminés"
+        }
+      ]
     },
     {
       "id": "tst2s-dilution",
@@ -77,7 +91,15 @@
       "ordre": 2,
       "version": 2,
       "groupe": "cours-general",
-      "sous_titre": "Dilution d'une solution"
+      "sous_titre": "Dilution d'une solution",
+      "categorie": "general",
+      "liens": [
+        {
+          "chapitre": "tst2s-outils-maths",
+          "type": "prerequis",
+          "texte": "conversions de volumes"
+        }
+      ]
     },
     {
       "id": "tst2s-polarite",
@@ -85,7 +107,8 @@
       "ordre": 2.2,
       "version": 2,
       "groupe": "cours-general",
-      "sous_titre": "Polarité des molécules"
+      "sous_titre": "Polarité des molécules",
+      "categorie": "general"
     },
     {
       "id": "tst2s-lipides",
@@ -93,7 +116,20 @@
       "ordre": 2.5,
       "version": 1,
       "groupe": "theme-3",
-      "sous_titre": "Lipides"
+      "sous_titre": "Lipides",
+      "categorie": "thematique",
+      "liens": [
+        {
+          "chapitre": "tst2s-polarite",
+          "type": "prerequis",
+          "texte": "hydrophile, lipophile"
+        },
+        {
+          "chapitre": "tst2s-acides-amines",
+          "type": "commun",
+          "texte": "condensation et hydrolyse"
+        }
+      ]
     },
     {
       "id": "tst2s-vitamines",
@@ -101,7 +137,25 @@
       "ordre": 3,
       "version": 3,
       "groupe": "theme-3",
-      "sous_titre": "Vitamines"
+      "sous_titre": "Vitamines",
+      "categorie": "thematique",
+      "liens": [
+        {
+          "chapitre": "tst2s-polarite",
+          "type": "prerequis",
+          "texte": "liposoluble ou hydrosoluble"
+        },
+        {
+          "chapitre": "tst2s-lipides",
+          "type": "commun",
+          "texte": "vitamines liposolubles"
+        },
+        {
+          "chapitre": "tst2s-ta-titrage",
+          "type": "commun",
+          "texte": "dosage de la vitamine C"
+        }
+      ]
     },
     {
       "id": "tst2s-additifs",
@@ -109,7 +163,25 @@
       "ordre": 5,
       "version": 2,
       "groupe": "theme-3",
-      "sous_titre": "Additifs alimentaires"
+      "sous_titre": "Additifs alimentaires",
+      "categorie": "thematique",
+      "liens": [
+        {
+          "chapitre": "tst2s-polarite",
+          "type": "prerequis",
+          "texte": "émulsifiants amphiphiles"
+        },
+        {
+          "chapitre": "tst2s-ta-etalonnage",
+          "type": "commun",
+          "texte": "couleur et absorbance"
+        },
+        {
+          "chapitre": "tst2s-ta-ccm",
+          "type": "commun",
+          "texte": "identifier des colorants"
+        }
+      ]
     },
     {
       "id": "tst2s-ta-titrage",
@@ -117,7 +189,15 @@
       "ordre": 6,
       "version": 2,
       "groupe": "techniques-analytiques",
-      "sous_titre": "Titrage"
+      "sous_titre": "Titrage",
+      "categorie": "general",
+      "liens": [
+        {
+          "chapitre": "tst2s-outils-maths",
+          "type": "prerequis",
+          "texte": "puissances de 10"
+        }
+      ]
     },
     {
       "id": "tst2s-ta-ccm",
@@ -125,7 +205,15 @@
       "ordre": 7,
       "version": 2,
       "groupe": "techniques-analytiques",
-      "sous_titre": "CCM"
+      "sous_titre": "CCM",
+      "categorie": "general",
+      "liens": [
+        {
+          "chapitre": "tst2s-polarite",
+          "type": "prerequis",
+          "texte": "polarité et migration"
+        }
+      ]
     },
     {
       "id": "tst2s-ta-etalonnage",
@@ -133,7 +221,23 @@
       "ordre": 8,
       "version": 2,
       "groupe": "techniques-analytiques",
-      "sous_titre": "Dosage par étalonnage"
+      "sous_titre": "Dosage par étalonnage",
+      "categorie": "general",
+      "liens": [
+        {
+          "chapitre": "tst2s-dilution",
+          "type": "prerequis",
+          "texte": "préparer une gamme par dilution"
+        }
+      ]
+    },
+    {
+      "id": "tst2s-structure",
+      "titre": "Structure électronique et stéréoisomérie",
+      "ordre": 0.5,
+      "a_venir": true,
+      "groupe": "cours-general",
+      "categorie": "general"
     }
   ]
 }
