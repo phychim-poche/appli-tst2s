@@ -2,7 +2,7 @@
  * - Coquille de l'appli : cache d'abord (changer VERSION à chaque mise à jour du moteur).
  * - Chapitres : réseau d'abord, puis cache, pour que les nouveaux chapitres arrivent à la prochaine ouverture avec réseau.
  */
-var VERSION = 'pcdp-moteur-1.2.2';
+var VERSION = 'pcdp-moteur-1.3.0';
 var COQUILLE = ['./', 'index.html', 'styles.css', 'app.js', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 // Met en cache tous les chapitres de tous les parcours du dépôt (lus dans chapitres/parcours.json)
@@ -11,7 +11,8 @@ function cacherChapitres(cache) {
     return Promise.all((l.parcours || l).map(function (pa) {
       var base = 'chapitres/' + pa.id + '/';
       return fetch(base + 'index.json').then(function (r) { return r.json(); }).then(function (idx) {
-        return cache.addAll(['chapitres/parcours.json', base + 'index.json'].concat((idx.chapitres || idx).map(function (c) { return base + (c.fichier || c.id + '.json'); })));
+        // fichier par fichier : un chapitre manquant n'empêche pas les autres d'être gardés hors ligne
+        return Promise.all(['chapitres/parcours.json', base + 'index.json'].concat((idx.chapitres || idx).filter(function (c) { return !c.a_venir; }).map(function (c) { return base + (c.fichier || c.id + '.json'); })).map(function (u) { return cache.add(u).catch(function () {}); }));
       });
     }));
   }).catch(function (e) { console.warn('Chapitres non mis en cache', e); });
@@ -30,13 +31,13 @@ self.addEventListener('fetch', function (e) {
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
   if (req.url.indexOf('/chapitres/') >= 0) {
     e.respondWith(fetch(req).then(function (r) {
-      var copie = r.clone(); caches.open(VERSION).then(function (c) { c.put(req, copie); }); return r;
+      if (r.ok) { var copie = r.clone(); caches.open(VERSION).then(function (c) { c.put(req, copie); }); } return r;
     }).catch(function () { return caches.match(req, { ignoreSearch: true }); }));
     return;
   }
   e.respondWith(caches.match(req, { ignoreSearch: true }).then(function (r) {
     return r || fetch(req).then(function (rep) {
-      var copie = rep.clone(); caches.open(VERSION).then(function (c) { c.put(req, copie); }); return rep;
+      if (rep.ok) { var copie = rep.clone(); caches.open(VERSION).then(function (c) { c.put(req, copie); }); } return rep;
     });
   }));
 });
