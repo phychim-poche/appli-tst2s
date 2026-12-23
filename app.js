@@ -18,7 +18,12 @@
     succes_pour_monter: 2,                  // réussites pour passer au niveau suivant d'un enchaînement
     choix_flashcards: 2,                    // nombre de réponses proposées pour une flashcard
     choix_qcm: 4,                           // nombre maximal de propositions d'un QCM
-    tolerance: 0.02                         // écart relatif accepté sur une réponse numérique
+    tolerance: 0.02,                        // écart relatif accepté sur une réponse numérique
+    // Vacances scolaires (premier et dernier jour sans cours), zone C 2026-2027, calendrier officiel.
+    // Pendant ces jours, Ato ne s'abîme pas : pas d'atchoum, pas d'électron qui file, jauge 🔥 gelée.
+    // À remplacer chaque année (ou par parcours dans index.json : "reglages": {"vacances": [...]}).
+    vacances: [['2026-10-17', '2026-11-01'], ['2026-12-19', '2027-01-03'], ['2027-02-06', '2027-02-21'],
+               ['2027-04-03', '2027-04-18'], ['2027-07-03', '2027-08-31']]
   };
   var PARCOURS_INFO = {};
   function conf(cle, chap) {
@@ -67,6 +72,15 @@
   function ajouterJours(jour, n) {
     var p = jour.split('-'); var d = new Date(+p[0], +p[1] - 1, +p[2] + n);
     return aujourdhui(d);
+  }
+  function enVacances(j) {
+    var v = conf('vacances') || [];
+    return v.some(function (p) { return p && j >= p[0] && j <= p[1]; });
+  }
+  function ecartActif(a, b) { // comme ecartJours, sans compter les jours de vacances (pour Ato)
+    var n = 0, t = a, tours = 0;
+    while (t < b && tours++ < 800) { t = ajouterJours(t, 1); if (!enVacances(t)) n++; }
+    return n;
   }
   function ecartJours(a, b) { // b - a en jours
     var pa = a.split('-'), pb = b.split('-');
@@ -1579,7 +1593,7 @@
       if (!c.attente) c.attente = aujourdhui();
     }
     if (c.z + c.neutrons > Z_MAX) c.neutrons = Math.max(0, Z_MAX - c.z);
-    if (c.neutrons && c.attente && ecartJours(c.attente, aujourdhui()) >= JOURS_AVANT_ATCHOUM) {
+    if (c.neutrons && c.attente && ecartActif(c.attente, aujourdhui()) >= JOURS_AVANT_ATCHOUM) {
       r.atchoum = c.neutrons; c.perdus += c.neutrons; c.neutrons = 0; c.attente = ''; c.atchoum = r.atchoum; // annoncé jusqu'à la visite de sa page
     }
     if (!c.neutrons) c.attente = '';
@@ -1609,13 +1623,17 @@
   function appliquerFuites() {
     var c = comp(), d = dernierJourRevise(); if (!d) return 0;
     if (c.fuite.ref !== d) c.fuite = { ref: d, n: 0 };
-    var voulu = Math.min(3, Math.max(0, ecartJours(d, aujourdhui()) - 2)), perdus = 0;
+    var voulu = Math.min(3, Math.max(0, ecartActif(d, aujourdhui()) - 2)), perdus = 0;
     while (c.fuite.n < voulu && c.electrons > 1) { c.electrons--; c.fuite.n++; perdus++; }
     if (perdus) sauver();
     return perdus;
   }
   function humeur() {
     var j = joursSansReviser(), q = charge();
+    if (enVacances(aujourdhui())) { // jamais triste ni endormi pendant les vacances
+      if (j === 0 && !comp().neutrons && q <= 0) return 'bouquine';
+      if (j >= 3) return comp().neutrons ? 'lourd' : 'vacances';
+    }
     if (j >= 7) return 'endormi';
     if (j >= 3) return 'triste';
     if (j === -1 && !comp().neutrons) return 'nouveau';
@@ -1647,7 +1665,13 @@
       lourd: hasard(['J\'ai avalé ' + (c.neutrons > 1 ? c.neutrons + ' neutrons' : 'un neutron') + ' venu' + (c.neutrons > 1 ? 's' : '') + ' des étoiles. Je me sens lourd ☢️… une gemme pour le transformer ?',
         'Mon noyau gargouille ☢️. Transforme vite ce neutron en proton, sinon… atchoum !']),
       triste: 'Tu me manques… ' + (c.fuite.n ? 'Mes électrons en ont profité pour filer. ' : '') + 'Une petite session ?',
-      endormi: n + ' ronfle dans son nuage électronique. Une session suffit à le réveiller !'
+      endormi: n + ' ronfle dans son nuage électronique. Une session suffit à le réveiller !',
+      vacances: hasard(['En vacances 🏖️ ! Mes électrons bronzent. Rien ne s\'abîme pendant les vacances.',
+        'Lunettes de soleil, orbite tranquille… Une petite série quand tu veux, sans pression.',
+        'Pause vacances : pas d\'atchoum, pas de jauge qui baisse. Profite !']),
+      bouquine: hasard(['Je bouquine mes révisions au soleil 📖. Merci pour la série !',
+        'Un bon livre de chimie, une chaise longue : les vacances parfaites 📖',
+        'Révision faite, je me détends avec mon livre 📖'])
     }[h];
   }
   function hasard(t) { // phrase du jour : change d'un jour à l'autre, pas à chaque affichage
@@ -1660,7 +1684,7 @@
   // Fin de session : gemmes de participation, récompenses. Renvoie les nouveautés à annoncer.
   function jauge() { // niveau de la jauge aujourd'hui, avant la session du jour
     var c = comp(); if (!c.jaugeJour) return 0;
-    var manques = Math.max(0, ecartJours(c.jaugeJour, aujourdhui()) - 1);
+    var manques = Math.max(0, ecartActif(c.jaugeJour, aujourdhui()) - (enVacances(aujourdhui()) ? 0 : 1));
     return Math.max(0, (c.jauge || 0) - manques * PERTE_JAUGE);
   }
   function monterJauge() { // une fois par jour, à la première session terminée ; renvoie la baisse rattrapée
@@ -1710,7 +1734,7 @@
     var ne = opt.z ? Z : Math.min(Z, c.electrons);
     var R = Math.round(19 + 3 * Math.sqrt(Z)), h = opt.humeur || humeur(), porte = opt.porte || c.porte;
     var calme = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var vitesse = { nouveau: 1, ravi: 0.8, content: 1, affame: 1.2, lourd: 1.6, triste: 2.5, endormi: 0 }[h];
+    var vitesse = { nouveau: 1, ravi: 0.8, content: 1, affame: 1.2, lourd: 1.6, triste: 2.5, endormi: 0, vacances: 1.8, bouquine: 1.4 }[h] || 1;
     var couleur = FAMILLES[el[2]][1];
     if (h === 'triste' || h === 'endormi') couleur = griser(couleur);
     var conf_ = couches(Z), reste = ne, s = '', ecart = 11, rMax = R + 9 + conf_.length * ecart;
@@ -1731,6 +1755,9 @@
     porte.forEach(function (id) { var d = dessinAccessoire(id, R); dessous += d[0]; dessus += d[1]; });
     // à Noël, bonnet rouge… sauf s'il porte déjà quelque chose sur la tête
     if (periodeNoel() && !porte.some(function (id) { return ACCESSOIRES[id] && (ACCESSOIRES[id].place === 'tete' || id === 'casque'); })) dessus += bonnetNoel(R);
+    // en vacances : lunettes de soleil (sauf s'il a déjà quelque chose sur les yeux) ; livre s'il a révisé
+    if ((h === 'vacances' || h === 'bouquine') && !porte.some(function (id) { return ACCESSOIRES[id] && ACCESSOIRES[id].place === 'yeux'; })) dessus += lunettesSoleil(R);
+    if (h === 'bouquine') dessus += livre(R);
     s += dessous + '<circle r="' + R + '" fill="' + couleur + '" class="cp-corps"/>' +
       '<ellipse cx="' + (-R * 0.35) + '" cy="' + (-R * 0.45) + '" rx="' + (R * 0.28) + '" ry="' + (R * 0.16) + '" fill="#fff" opacity=".35" transform="rotate(-30 ' + (-R * 0.35) + ' ' + (-R * 0.45) + ')"/>' +
       visage(h, R) + dessus;
@@ -1755,6 +1782,7 @@
     return 'rgb(' + f(r) + ',' + f(g) + ',' + f(b) + ')';
   }
   function visage(h, R) {
+    if (h === 'vacances') h = 'ravi'; else if (h === 'bouquine') h = 'content'; // derrière les lunettes de soleil
     var ex = R * 0.36, ey = -R * 0.08, er = R * 0.13, my = R * 0.38, v = '';
     var joues = '<ellipse cx="' + (-R * 0.58) + '" cy="' + (R * 0.2) + '" rx="' + (R * 0.14) + '" ry="' + (R * 0.08) + '" fill="#ff7f9a" opacity=".55"/>' +
       '<ellipse cx="' + (R * 0.58) + '" cy="' + (R * 0.2) + '" rx="' + (R * 0.14) + '" ry="' + (R * 0.08) + '" fill="#ff7f9a" opacity=".55"/>';
@@ -1785,6 +1813,18 @@
     else v = arc(-ex, false) + arc(ex, false) +
       '<ellipse cx="0" cy="' + (my + R * 0.04) + '" rx="' + (R * 0.07) + '" ry="' + (R * 0.09) + '" fill="#7a2335"/>';
     return v;
+  }
+  function lunettesSoleil(R) {
+    var y = -R * 0.12, l = R * 0.3;
+    return '<g class="cp-acc"><rect x="' + (-R * 0.62) + '" y="' + (y - l * 0.55) + '" width="' + (l * 1.5) + '" height="' + l + '" rx="' + (l * 0.45) + '" fill="#1d2433"/>' +
+      '<rect x="' + (R * 0.17) + '" y="' + (y - l * 0.55) + '" width="' + (l * 1.5) + '" height="' + l + '" rx="' + (l * 0.45) + '" fill="#1d2433"/>' +
+      '<path d="M' + (-R * 0.17) + ',' + (y - l * 0.2) + ' Q0,' + (y - l * 0.5) + ' ' + (R * 0.17) + ',' + (y - l * 0.2) + '" stroke="#1d2433" stroke-width="' + (R * 0.07) + '" fill="none"/></g>';
+  }
+  function livre(R) { // petit livre ouvert tenu devant lui
+    var y = R * 0.55, w = R * 0.55, h = R * 0.42;
+    return '<g class="cp-acc"><path d="M0,' + (y + h * 0.1) + ' L' + (-w) + ',' + y + ' L' + (-w) + ',' + (y + h) + ' L0,' + (y + h * 1.1) + ' Z" fill="#3a7bd5"/>' +
+      '<path d="M0,' + (y + h * 0.1) + ' L' + w + ',' + y + ' L' + w + ',' + (y + h) + ' L0,' + (y + h * 1.1) + ' Z" fill="#2f6bc0"/>' +
+      '<path d="M' + (-w * 0.8) + ',' + (y + h * 0.3) + ' L' + (-w * 0.15) + ',' + (y + h * 0.4) + ' M' + (w * 0.15) + ',' + (y + h * 0.4) + ' L' + (w * 0.8) + ',' + (y + h * 0.3) + '" stroke="#fff" stroke-width="' + (R * 0.04) + '" opacity=".8"/></g>';
   }
   function bonnetNoel(R) {
     var t = -R;
@@ -1871,17 +1911,17 @@
       (c.neutrons ? 'Transformer un neutron en proton · 1 💎' : 'Gagne une étoile pour recevoir un neutron') + '</small></button>' +
       '<button class="btn" id="nourrir"' + (c.gemmes < 1 || q <= 0 ? ' disabled' : '') + '><span>+ e⁻</span><small>' +
       (q <= 0 ? 'Neutre : il n\'a plus faim' : 'Donner un électron · 1 💎') + '</small></button></div>' +
-      (c.neutrons && c.attente ? '<p class="note">☢️ Sans transformation, atchoum dans ' + Math.max(1, JOURS_AVANT_ATCHOUM - ecartJours(c.attente, aujourdhui())) + ' jour(s).</p>' : '') +
+      (c.neutrons && c.attente ? '<p class="note">☢️ Sans transformation, atchoum dans ' + Math.max(1, JOURS_AVANT_ATCHOUM - ecartActif(c.attente, aujourdhui())) + ' jour(s)' + (enVacances(aujourdhui()) ? ' de classe (pause pendant les vacances 🏖️)' : '') + '.</p>' : '') +
       '<p class="note">💎 ' + c.gemmes + ' gemme' + (c.gemmes > 1 ? 's' : '') + ' en réserve. Chaque série terminée en rapporte ' + GEMMES_SESSION + ', multipliées par ta jauge 🔥.</p>' + barreJauge() +
-      '<p class="note">Elle monte d\'un cran chaque jour où tu termines une série, et redescend doucement d\'un cran par jour sans révision. Tes gemmes, elles, restent à toi. ' +
+      '<p class="note">Elle monte d\'un cran chaque jour où tu termines une série, et redescend doucement d\'un cran par jour sans révision (sauf pendant les vacances 🏖️). Tes gemmes, elles, restent à toi. ' +
       MULTIPLICATEURS.filter(function (x) { return x[0] > 0; }).map(function (x) { return '×' + x[1] + ' dès ' + x[0] + ' crans'; }).join(', ') + '.</p>' +
       '<div class="saisie"><input id="nom-comp" maxlength="14" value="' + esc(c.nom) + '" aria-label="Nom de ton compagnon"><button class="btn secondaire" id="nom-ok">Renommer</button></div>' +
       '</section>' +
-      '<h2>Accessoires</h2><p class="note">Chaque chapitre terminé (1re étoile) donne un accessoire. Touche un accessoire gagné pour le mettre ou l\'enlever.</p>' +
+      '<h2>Accessoires</h2><p class="note">Chaque chapitre terminé (1re étoile) ouvre un cadeau surprise 🎁. Touche un accessoire gagné pour le mettre ou l\'enlever.</p>' +
       '<ul class="accessoires">' + listeAcc.map(function (a) {
         var A = ACCESSOIRES[a.id], ok = gagnes.indexOf(a.id) >= 0, mis = c.porte.indexOf(a.id) >= 0;
         return '<li><button class="acc' + (ok ? ' gagne' : '') + (mis ? ' porte' : '') + '" data-acc="' + a.id + '"' + (ok ? ' aria-pressed="' + mis + '"' : ' disabled') + '>' +
-          '<span class="acc-emoji">' + (ok ? A.emoji : '🔒') + '</span><span><strong>' + esc(A.nom) + '</strong><small>' + esc(a.pour) +
+          '<span class="acc-emoji">' + (ok ? A.emoji : '🎁') + '</span><span><strong>' + (ok ? esc(A.nom) : 'Surprise !') + '</strong><small>' + esc(a.pour) +
           (ok ? (mis ? ' · porté' : ' · gagné') : a.avance ? ' · ' + esc(a.avance) : '') + '</small></span></button></li>';
       }).join('') + '</ul>' +
       '<p class="note">Tout reste sur ton appareil. Tu peux masquer ' + esc(c.nom) + ' dans ⚙️ Affichage et confort.</p>');
@@ -1929,6 +1969,7 @@
     rendre(haut + '<h1>Croissance de ' + esc(c.nom) + '</h1>' +
       '<p class="note">Chaque étoile gagnée dans un chapitre envoie un <strong>neutron</strong> à ' + esc(c.nom) +
       '. Avec une gemme 💎, il le transforme en <strong>proton</strong> : son numéro atomique Z augmente et il avance d\'une case dans le tableau périodique. Une autre gemme lui donne l\'électron qui le rend neutre.</p>' +
+      '<p class="note">☢️ <strong>Pour de vrai ?</strong> Oui ! Dans certains noyaux instables, un neutron se transforme spontanément en proton en éjectant un électron : c\'est la <strong>radioactivité bêta moins (β⁻)</strong>. Le carbone 14, qui sert à dater les fossiles, devient ainsi de l\'azote 14. Pour ' + esc(c.nom) + ', c\'est ta gemme qui déclenche la transformation.</p>' +
       '<p class="cc-compteurs grand"><span>★ ' + et + (max ? ' / ' + max : '') + ' étoiles</span><span>Z = ' + Z + '</span></p>' +
       '<div class="tableau-perio" role="group" aria-label="Tableau périodique, 6 premières périodes">' + cases + '<span class="el-renvoi" style="grid-row:6;grid-column:3" aria-hidden="true">57-71</span></div>' +
       '<p class="legende-perio">' + Object.keys(FAMILLES).map(function (f) {
