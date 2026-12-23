@@ -3,6 +3,8 @@
  * - Chapitres : réseau d'abord, puis cache, pour que les nouveaux chapitres arrivent à la prochaine ouverture avec réseau.
  */
 var VERSION = 'pcdp-moteur-1.3.0';
+// cache: 'reload' : on prend les fichiers sur le serveur, jamais la copie du cache HTTP du navigateur
+// (sinon une mise à jour publiée il y a moins de 10 min pourrait garder l'ancien app.js).
 var COQUILLE = ['./', 'index.html', 'styles.css', 'app.js', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 // Met en cache tous les chapitres de tous les parcours du dépôt (lus dans chapitres/parcours.json)
@@ -12,14 +14,14 @@ function cacherChapitres(cache) {
       var base = 'chapitres/' + pa.id + '/';
       return fetch(base + 'index.json').then(function (r) { return r.json(); }).then(function (idx) {
         // fichier par fichier : un chapitre manquant n'empêche pas les autres d'être gardés hors ligne
-        return Promise.all(['chapitres/parcours.json', base + 'index.json'].concat((idx.chapitres || idx).filter(function (c) { return !c.a_venir; }).map(function (c) { return base + (c.fichier || c.id + '.json'); })).map(function (u) { return cache.add(u).catch(function () {}); }));
+        return Promise.all(['chapitres/parcours.json', base + 'index.json'].concat((idx.chapitres || idx).filter(function (c) { return !c.a_venir; }).map(function (c) { return base + (c.fichier || c.id + '.json'); })).map(function (u) { return cache.add(new Request(u, { cache: 'reload' })).catch(function () {}); }));
       });
     }));
   }).catch(function (e) { console.warn('Chapitres non mis en cache', e); });
 }
 
 self.addEventListener('install', function (e) {
-  e.waitUntil(caches.open(VERSION).then(function (c) { return c.addAll(COQUILLE).then(function () { return cacherChapitres(c); }); }).then(function () { return self.skipWaiting(); }));
+  e.waitUntil(caches.open(VERSION).then(function (c) { return c.addAll(COQUILLE.map(function (u) { return new Request(u, { cache: 'reload' }); })).then(function () { return cacherChapitres(c); }); }).then(function () { return self.skipWaiting(); }));
 });
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (cles) {
