@@ -170,3 +170,15 @@ details.secours { margin: 1em 0; } details.secours summary { cursor: pointer; co
 .message-noel .guirlande { font-size: 1.3em; letter-spacing: .1em; margin: 0 0 .3em; }
 .message-noel h2 { margin: .2em 0; color: #c62f3a; }
 .message-noel .decompte-noel.grand { font-size: 1.25em; font-weight: 700; color: #1f7a4a; }
+
+/* Flashcard qui se retourne après la réponse */
+.carte-flip-zone { perspective: 900px; margin-bottom: .8em; }
+.carte-flip { display: grid; transition: transform .55s cubic-bezier(.3, .7, .3, 1.15); transform-style: preserve-3d; }
+.carte-flip .face { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; background: var(--carte); border-radius: 16px; box-shadow: 0 3px 10px rgba(20, 30, 45, .12); padding: 1em; min-height: 6.5em; display: flex; flex-direction: column; justify-content: center; }
+.carte-flip .face-recto .enonce { margin: 0; }
+.carte-flip .face-verso { transform: rotateY(180deg); text-align: center; border: 3px solid var(--vert); }
+.carte-flip.fausse .face-verso { border-color: var(--rouge); }
+.carte-flip .rappel-recto { margin: 0 0 .4em; font-size: .85em; opacity: .7; }
+.carte-flip .reponse-verso { margin: 0; font-size: 1.2em; font-weight: 700; }
+.carte-flip.retournee { transform: rotateY(180deg); }
+@media (prefers-reduced-motion: reduce) { .carte-flip { transition: none; } }

@@ -184,6 +184,18 @@ details.secours { margin: 1em 0; } details.secours summary { cursor: pointer; co
 .message-noel h2 { margin: .2em 0; color: #c62f3a; }
 .message-noel .decompte-noel.grand { font-size: 1.25em; font-weight: 700; color: #1f7a4a; }
 
+/* Flashcard qui se retourne après la réponse */
+.carte-flip-zone { perspective: 900px; margin-bottom: .8em; }
+.carte-flip { display: grid; transition: transform .55s cubic-bezier(.3, .7, .3, 1.15); transform-style: preserve-3d; }
+.carte-flip .face { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; background: var(--carte); border-radius: 16px; box-shadow: 0 3px 10px rgba(20, 30, 45, .12); padding: 1em; min-height: 6.5em; display: flex; flex-direction: column; justify-content: center; }
+.carte-flip .face-recto .enonce { margin: 0; }
+.carte-flip .face-verso { transform: rotateY(180deg); text-align: center; border: 3px solid var(--vert); }
+.carte-flip.fausse .face-verso { border-color: var(--rouge); }
+.carte-flip .rappel-recto { margin: 0 0 .4em; font-size: .85em; opacity: .7; }
+.carte-flip .reponse-verso { margin: 0; font-size: 1.2em; font-weight: 700; }
+.carte-flip.retournee { transform: rotateY(180deg); }
+@media (prefers-reduced-motion: reduce) { .carte-flip { transition: none; } }
+
 </style>
 </head>
 <body>
@@ -914,7 +926,11 @@ window.CHAPITRES_INLINE = [{"id": "tst2s-outils-maths", "parcours": "tst2s", "ti
     var rnd = aleaGraine((etat.cle || etat.appareil) + '|' + c.id + '|' + t.n);
     var options = melanger([{ texte: c.verso, juste: true }].concat(
       leurresCarte(c, x.chap, rnd).slice(0, conf('choix_flashcards', x.chap) - 1).map(function (f) { return { texte: f }; })), rnd);
-    rendre(entete + '<section class="question flash"><p class="enonce">' + esc(c.recto) + voixBouton(c.recto) + '</p>' +
+    // la carte se retourne après la réponse : recto = question, verso = bonne réponse
+    rendre(entete + '<section class="question flash"><div class="carte-flip-zone"><div class="carte-flip" id="carte-flip">' +
+      '<div class="face face-recto"><p class="enonce">' + esc(c.recto) + voixBouton(c.recto) + '</p></div>' +
+      '<div class="face face-verso" aria-hidden="true"><p class="rappel-recto">' + esc(c.recto) + '</p><p class="reponse-verso">' + esc(c.verso) + '</p></div>' +
+      '</div></div>' +
       '<div class="choix">' + options.map(function (o, i) {
         return '<button class="btn choix-btn" data-i="' + i + '">' + esc(o.texte) + '</button>';
       }).join('') + '</div><div id="retour" aria-live="polite"></div></section>');
@@ -925,6 +941,9 @@ window.CHAPITRES_INLINE = [{"id": "tst2s-outils-maths", "parcours": "tst2s", "ti
         $$('.choix-btn').forEach(function (bb, i) { bb.disabled = true; if (options[i].juste) bb.classList.add('ok'); });
         if (!ok) b.classList.add('ko');
         enregistrer(c.id, ok);
+        var carte = $('#carte-flip');
+        carte.classList.add('retournee', ok ? 'juste' : 'fausse');
+        $('.face-verso', carte).removeAttribute('aria-hidden'); $('.face-recto', carte).setAttribute('aria-hidden', 'true');
         $('#retour').innerHTML = (ok ? '<p class="bravo">✅ Juste !</p>' : '<p class="rate">La bonne réponse : ' + esc(c.verso) + '</p>' + boutonRevoir(c.savoir)) +
           '<button class="btn large" id="continuer">Continuer</button>';
         brancherRevoir(); $('#continuer').focus();

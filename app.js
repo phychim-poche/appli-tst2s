@@ -712,7 +712,11 @@
     var rnd = aleaGraine((etat.cle || etat.appareil) + '|' + c.id + '|' + t.n);
     var options = melanger([{ texte: c.verso, juste: true }].concat(
       leurresCarte(c, x.chap, rnd).slice(0, conf('choix_flashcards', x.chap) - 1).map(function (f) { return { texte: f }; })), rnd);
-    rendre(entete + '<section class="question flash"><p class="enonce">' + esc(c.recto) + voixBouton(c.recto) + '</p>' +
+    // la carte se retourne après la réponse : recto = question, verso = bonne réponse
+    rendre(entete + '<section class="question flash"><div class="carte-flip-zone"><div class="carte-flip" id="carte-flip">' +
+      '<div class="face face-recto"><p class="enonce">' + esc(c.recto) + voixBouton(c.recto) + '</p></div>' +
+      '<div class="face face-verso" aria-hidden="true"><p class="rappel-recto">' + esc(c.recto) + '</p><p class="reponse-verso">' + esc(c.verso) + '</p></div>' +
+      '</div></div>' +
       '<div class="choix">' + options.map(function (o, i) {
         return '<button class="btn choix-btn" data-i="' + i + '">' + esc(o.texte) + '</button>';
       }).join('') + '</div><div id="retour" aria-live="polite"></div></section>');
@@ -723,6 +727,9 @@
         $$('.choix-btn').forEach(function (bb, i) { bb.disabled = true; if (options[i].juste) bb.classList.add('ok'); });
         if (!ok) b.classList.add('ko');
         enregistrer(c.id, ok);
+        var carte = $('#carte-flip');
+        carte.classList.add('retournee', ok ? 'juste' : 'fausse');
+        $('.face-verso', carte).removeAttribute('aria-hidden'); $('.face-recto', carte).setAttribute('aria-hidden', 'true');
         $('#retour').innerHTML = (ok ? '<p class="bravo">✅ Juste !</p>' : '<p class="rate">La bonne réponse : ' + esc(c.verso) + '</p>' + boutonRevoir(c.savoir)) +
           '<button class="btn large" id="continuer">Continuer</button>';
         brancherRevoir(); $('#continuer').focus();
