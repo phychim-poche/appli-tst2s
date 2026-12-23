@@ -2197,7 +2197,7 @@
     function fermer() { etat.nouveautesVues = NOUVEAUTES_ID; sauver(); m.hidden = true; m.innerHTML = ''; }
     $('#qdn-ok').onclick = fermer;
     if ($('#qdn-ato')) $('#qdn-ato').onclick = function () { fermer(); };
-    $('#qdn-ok').focus(); if (noel) animerDecompte();
+    $('#qdn-ok').focus({ preventScroll: true }); $('.quoi-de-neuf').scrollTop = 0; if (noel) animerDecompte();
   }
   // Flocons de neige (décor seulement, coupé si l'élève a demandé moins d'animations)
   function neige() {
